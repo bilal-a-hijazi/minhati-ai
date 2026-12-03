@@ -6478,7 +6478,10 @@ function checkSmartTextQuality(rawText, opts = {}) {
 
   // Detect keyboard smash sequences
   const lowerNoUrls = noUrls.toLowerCase();
-  if (KEYBOARD_SMASH_SEQS.some(seq => lowerNoUrls.includes(seq))) {
+  // Match complete tokens only; substring checks can reject legitimate words
+  // that happen to contain a keyboard-row sequence.
+  const keyboardTokens = lowerNoUrls.match(/[\u0600-\u06FFa-z]+/g) || [];
+  if (KEYBOARD_SMASH_SEQS.some(seq => keyboardTokens.includes(seq))) {
     return {
       ok: false,
       reasonAr: `النص في «${fieldAr}» يبدو كضغط عشوائي على لوحة المفاتيح. أدخل معلومات حقيقية واضحة.`,
