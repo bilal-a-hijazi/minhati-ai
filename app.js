@@ -4368,7 +4368,9 @@ function accountSetStatus(message, error = false) {
 function accountSetSyncStatus(message, error = false) {
   const el = $('accountSyncStatus');
   if (!el) return;
-  el.textContent = message;
+  // Never expose the internal cloud revision counter in the account UI.
+  const cleanMessage = String(message || '').replace(/\\s*[·،-]?\\s*(?:النسخة|revision)\\s*:\\s*\\d+/gi, '').trim();
+  el.textContent = cleanMessage;
   el.style.color = error ? 'var(--danger,#b42318)' : '';
 }
 function accountRender() {
