@@ -1509,21 +1509,16 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   }
 }
 
-/* Mobile-only document option presentation.
-   Desktop/tablet retain their original layout and dimensions. */
+/* Mobile-only compact rectangular document options.
+   Desktop/tablet styles remain unchanged. */
 @media (max-width: 640px) {
   [aria-label="اختر نوع السيرة الذاتية"].cv-type-picker,
   [aria-label="اختر نوع الرسالة"].cv-type-picker,
   [aria-label="اختر نوع رسالة التوصية"].cv-type-picker {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    margin: 16px 0 18px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    gap: 10px;
+    margin: 14px 0 16px;
   }
 
   [aria-label="اختر نوع السيرة الذاتية"].cv-type-picker > .cv-type-btn,
@@ -1531,39 +1526,39 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   [aria-label="اختر نوع رسالة التوصية"].cv-type-picker > .cv-type-btn {
     box-sizing: border-box;
     width: 100%;
-    min-height: 118px;
-    padding: 18px;
-    gap: 14px;
-    border-radius: 21px;
+    min-height: 82px;
+    padding: 10px 14px;
+    gap: 12px;
+    border-radius: 16px;
   }
 
   [aria-label="اختر نوع السيرة الذاتية"].cv-type-picker .picker-ico,
   [aria-label="اختر نوع الرسالة"].cv-type-picker .picker-ico,
   [aria-label="اختر نوع رسالة التوصية"].cv-type-picker .picker-ico {
-    width: 68px;
-    height: 68px;
-    min-width: 68px;
-    border-radius: 18px;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 13px;
   }
 
   [aria-label="اختر نوع السيرة الذاتية"].cv-type-picker .picker-ico .icon,
   [aria-label="اختر نوع الرسالة"].cv-type-picker .picker-ico .icon,
   [aria-label="اختر نوع رسالة التوصية"].cv-type-picker .picker-ico .icon {
-    width: 30px;
-    height: 30px;
+    width: 23px;
+    height: 23px;
   }
 
   [aria-label="اختر نوع السيرة الذاتية"].cv-type-picker b,
   [aria-label="اختر نوع الرسالة"].cv-type-picker b,
   [aria-label="اختر نوع رسالة التوصية"].cv-type-picker b {
-    font-size: 19px;
-    line-height: 1.4;
+    font-size: 16px;
+    line-height: 1.35;
   }
 
   [aria-label="اختر نوع السيرة الذاتية"].cv-type-picker small,
   [aria-label="اختر نوع الرسالة"].cv-type-picker small,
   [aria-label="اختر نوع رسالة التوصية"].cv-type-picker small {
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 12.5px;
+    line-height: 1.4;
   }
 }
