@@ -160,6 +160,7 @@ const get = (k, d = []) => {
 const put = (k, v) => {
   try {
     const raw = JSON.stringify(v);
+    if (localStorage.getItem(k) === raw) return true;
     localStorage.setItem(k, raw);
     if (localStorage.getItem(k) !== raw) throw new Error('لم يتم تأكيد الحفظ في المتصفح');
     // Every successful save of a cloud-supported field enters the sync queue.
@@ -4442,6 +4443,18 @@ function accountCollectLocalData() {
   return data;
 }
 function accountHasData(data) { return !!data && typeof data === 'object' && Object.keys(data).length > 0; }
+function accountStableStringify(value) {
+  const normalize = item => {
+    if (Array.isArray(item)) return item.map(normalize);
+    if (item && typeof item === 'object') {
+      const out = {};
+      Object.keys(item).sort().forEach(key => { out[key] = normalize(item[key]); });
+      return out;
+    }
+    return item;
+  };
+  return JSON.stringify(normalize(value));
+}
 function accountDataSize(data) { return new TextEncoder().encode(JSON.stringify(data)).byteLength; }
 function accountSaveLocalBackup(data, owner = '') {
   if (!accountHasData(data)) return;
@@ -4505,7 +4518,7 @@ async function accountSyncAfterLogin() {
         accountApplyCloudData(cloud.data || {});
         accountClearPendingFields();
         accountCloudRevision = Number(cloud.revision || 0);
-        accountSetSyncStatus('تم استرجاع بيانات حسابك تلقائياً بنجاح. النسخة: ' + accountCloudRevision);
+        accountSetSyncStatus('تم استرجاع بيانات حسابك ومزامنتها بنجاح.');
       }
     } else {
       // First account use: automatically attach this device's existing local data to the signed-in account.
@@ -4539,7 +4552,7 @@ async function accountRunSync(force = false) {
           accountApplyCloudData(cloud.data || {});
           accountCloudRevision = remoteRevision;
           accountClearPendingFields();
-          accountSetSyncStatus(remoteRevision ? 'تم تحديث بيانات الجهاز من السحابة. النسخة: ' + remoteRevision : 'لا توجد بيانات سحابية محفوظة بعد.');
+          accountSetSyncStatus(remoteRevision ? 'تم تحديث بيانات جهازك من السحابة بنجاح.' : 'لا توجد بيانات سحابية محفوظة بعد.');
         }
         return;
       }
@@ -4552,6 +4565,17 @@ async function accountRunSync(force = false) {
       if (!remoteRevision && !accountCloudRevision) merged = { ...localData };
       const size = accountDataSize(merged);
       if (size > 400 * 1024) throw new Error('حجم بياناتك يتجاوز حد Worker الحالي (400 كيلوبايت). قلّل حجم السجل أو المحادثات قبل المزامنة.');
+      const remoteData = cloud.data && typeof cloud.data === 'object' && !Array.isArray(cloud.data) ? cloud.data : {};
+      // A refresh or stale local pending flag must not create a new cloud revision
+      // when the effective payload is identical to the already-saved cloud data.
+      if (remoteRevision > 0 && accountStableStringify(merged) === accountStableStringify(remoteData)) {
+        accountApplyCloudData(remoteData);
+        accountCloudRevision = remoteRevision;
+        accountClearPendingFields();
+        accountSetOwner(accountUser.email);
+        accountSetSyncStatus('بياناتك متزامنة بالفعل، ولا توجد تغييرات جديدة للحفظ.');
+        return;
+      }
       // Bring this device up to date with untouched remote fields while retaining its pending edits.
       accountApplyCloudData(merged);
       try {
@@ -4561,7 +4585,7 @@ async function accountRunSync(force = false) {
         accountCloudRevision = Number(saved.revision || remoteRevision + 1);
         accountClearPendingFields();
         accountSetOwner(accountUser.email);
-        accountSetSyncStatus('تم الحفظ السحابي تلقائياً بنجاح. النسخة: ' + accountCloudRevision);
+        accountSetSyncStatus('تم حفظ بياناتك ومزامنتها سحابياً بنجاح.');
         return;
       } catch (e) {
         if (e.status === 409 && attempt < 2) continue;
@@ -4644,7 +4668,7 @@ async function accountCheckRemote() {
     if (revision !== accountCloudRevision) {
       accountApplyCloudData(cloud.data || {});
       accountCloudRevision = revision;
-      accountSetSyncStatus('تم استلام تحديثات حسابك من جهاز آخر. النسخة: ' + revision);
+      accountSetSyncStatus('تم استلام تحديثات حسابك من جهاز آخر ومزامنتها.');
     }
   } catch (e) {
     accountSetSyncStatus('تعذر فحص التحديثات السحابية حالياً: ' + e.message, true);
