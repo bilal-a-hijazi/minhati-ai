@@ -1509,34 +1509,15 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   }
 }
 
-/* Consistent container for document type selectors */
-.document-type-picker-shell {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  margin: 14px 0 16px;
-  padding: 14px;
-  border: 1px solid var(--line, #e2e8f0);
-  border-radius: 18px;
-  background: var(--surface-alt, #f8fafc);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
-}
-.document-type-picker-shell .cv-type-picker { margin: 0; }
-@media (max-width: 640px) {
-  .document-type-picker-shell { padding: 10px; border-radius: 16px; }
-}
-
-/* Document type selectors: shared large-card treatment across CV, letters and recommendations */
-.document-type-picker-shell {
-  padding: 22px;
-}
-.document-type-picker-shell .cv-type-picker {
+/* Shared large document-type cards — no enclosing panel */
+.cv-type-picker {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
-  margin: 0;
+  margin: 14px 0 16px;
+  align-items: stretch;
 }
-.document-type-picker-shell .cv-type-btn {
+.cv-type-btn {
   box-sizing: border-box;
   width: 100%;
   min-height: 104px;
@@ -1544,50 +1525,31 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   gap: 18px;
   border-radius: 20px;
 }
-.document-type-picker-shell .cv-type-btn .picker-ico {
+.cv-type-btn .picker-ico {
   width: 66px;
   height: 66px;
   border-radius: 17px;
 }
-.document-type-picker-shell .cv-type-btn .picker-ico .icon {
+.cv-type-btn .picker-ico .icon {
   width: 30px;
   height: 30px;
 }
-.document-type-picker-shell .cv-type-btn b {
-  font-size: 19px;
-  line-height: 1.4;
-}
-.document-type-picker-shell .cv-type-btn small {
-  font-size: 15px;
-  line-height: 1.5;
-}
+.cv-type-btn b { font-size: 19px; line-height: 1.4; }
+.cv-type-btn small { font-size: 15px; line-height: 1.5; }
 @media (max-width: 640px) {
-  .document-type-picker-shell {
-    padding: 16px;
-    border-radius: 20px;
-  }
-  .document-type-picker-shell .cv-type-picker {
-    gap: 12px;
-  }
-  .document-type-picker-shell .cv-type-btn {
+  .cv-type-picker { gap: 12px; }
+  .cv-type-btn {
     min-height: 100px;
     padding: 16px 18px;
     gap: 14px;
     border-radius: 18px;
   }
-  .document-type-picker-shell .cv-type-btn .picker-ico {
+  .cv-type-btn .picker-ico {
     width: 60px;
     height: 60px;
     border-radius: 15px;
   }
-  .document-type-picker-shell .cv-type-btn .picker-ico .icon {
-    width: 27px;
-    height: 27px;
-  }
-  .document-type-picker-shell .cv-type-btn b {
-    font-size: 18px;
-  }
-  .document-type-picker-shell .cv-type-btn small {
-    font-size: 14px;
-  }
+  .cv-type-btn .picker-ico .icon { width: 27px; height: 27px; }
+  .cv-type-btn b { font-size: 18px; }
+  .cv-type-btn small { font-size: 14px; }
 }
