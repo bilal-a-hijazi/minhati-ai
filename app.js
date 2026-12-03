@@ -6531,7 +6531,10 @@ function checkSmartTextQuality(rawText, opts = {}) {
     }
     // Detect noise made mostly of 1-2 character fragments (e.g. "با تا ثا جا حا")
     const shortTokens = normWords.filter(w => w.length <= 2).length;
-    if (normWords.length >= 4 && (shortTokens / normWords.length) > 0.65) {
+    // Arabic naturally uses many short particles (في، من، على، مع، لا).
+    // Only flag short-fragment noise when it dominates a sufficiently long,
+    // highly fragmented input rather than ordinary connected prose.
+    if (normWords.length >= 8 && shortTokens >= 6 && (shortTokens / normWords.length) > 0.78) {
       return {
         ok: false,
         reasonAr: `النص في «${fieldAr}» يبدو كمقاطع أو أحرف متفرقة غير مفهومة. اكتب جملاً واضحة.`,
@@ -6540,8 +6543,9 @@ function checkSmartTextQuality(rawText, opts = {}) {
     }
   }
 
-  // Detect single huge unspaced gibberish token (24+ letters with no spaces)
-  if (words.some(w => w.replace(/[^\u0600-\u06FFa-zA-Z]/g, '').length >= 24)) {
+  // Detect only clearly abnormal, very long unspaced strings.
+  // Arabic compounds and text extracted from documents can contain long words.
+  if (words.some(w => w.replace(/[^\u0600-\u06FFa-zA-Z]/g, '').length >= 36)) {
     return {
       ok: false,
       reasonAr: `النص في «${fieldAr}» يحتوي على سلسلة أحرف متلاصقة غير مفهومة. اكتب كلمات واضحة.`,
