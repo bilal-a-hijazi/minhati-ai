@@ -6483,7 +6483,17 @@ function checkSmartTextQuality(rawText, opts = {}) {
   // Match complete tokens only; substring checks can reject legitimate words
   // that happen to contain a keyboard-row sequence.
   const keyboardTokens = lowerNoUrls.match(/[\u0600-\u06FFa-z]+/g) || [];
-  if (KEYBOARD_SMASH_SEQS.some(seq => keyboardTokens.includes(seq))) {
+  const hasKeyboardMash = keyboardTokens.some(token => {
+    if (/[\u0600-\u06FF]/.test(token)) {
+      // Arabic sequences are rejected only as a whole token, never inside a word.
+      return KEYBOARD_SMASH_SEQS.some(seq => token === seq);
+    }
+    // Latin keyboard-row runs are recognizable even when typed as a longer
+    // uninterrupted run (e.g. qwertyuiop / asdfghjkl / zxcvbnm).
+    return token.length >= 5 && token.length <= 14 &&
+      /(?:qwertyuiop|asdfghjkl|zxcvbnm|qwerty|asdfgh|zxcvbn)/.test(token);
+  });
+  if (hasKeyboardMash) {
     return {
       ok: false,
       reasonAr: `النص في «${fieldAr}» يبدو كضغط عشوائي على لوحة المفاتيح. أدخل معلومات حقيقية واضحة.`,
