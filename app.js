@@ -266,8 +266,32 @@ function syncNavigationState(targetId) {
   });
 }
 
+const MINHATI_PRIVATE_WORKSPACE_PAGES = new Set(['profile', 'documents', 'sources']);
+const MINHATI_PENDING_WORKSPACE_KEY = 'minhati_pending_private_workspace_v1';
+
+function accountRestorePendingWorkspace() {
+  if (!accountUser) return false;
+  let target = '';
+  try {
+    target = sessionStorage.getItem(MINHATI_PENDING_WORKSPACE_KEY) || '';
+    sessionStorage.removeItem(MINHATI_PENDING_WORKSPACE_KEY);
+  } catch {}
+  if (MINHATI_PRIVATE_WORKSPACE_PAGES.has(target)) {
+    showPage(target, { instantScroll: true });
+    return true;
+  }
+  return false;
+}
+
 function showPage(id, opts = {}) {
   const validIds = new Set(Array.from(document.querySelectorAll('.section[id]')).map(s => s.id));
+  const requestedId = validIds.has(id) ? id : 'dashboard';
+  if (MINHATI_PRIVATE_WORKSPACE_PAGES.has(requestedId) && !accountUser) {
+    try { sessionStorage.setItem(MINHATI_PENDING_WORKSPACE_KEY, requestedId); } catch {}
+    id = 'account';
+  } else {
+    id = requestedId;
+  }
   const targetId = validIds.has(id) ? id : 'dashboard';
   try { sessionStorage.setItem('minhati_active_page_v1', targetId); } catch {}
   if (!opts.skipHash) {
@@ -4631,6 +4655,7 @@ async function accountSubmit() {
     accountRender();
     accountSetStatus(accountMode === 'register' ? 'تم إنشاء الحساب وتسجيل الدخول بنجاح.' : 'تم تسجيل الدخول بنجاح.');
     await accountSyncAfterLogin();
+    accountRestorePendingWorkspace();
   } catch (e) { accountSetStatus(e.message, true); }
   finally { if (btn) { btn.disabled = false; btn.textContent = accountMode === 'register' ? 'إنشاء حساب' : 'تسجيل الدخول'; } }
 }
@@ -4639,9 +4664,13 @@ async function accountRefresh() {
     const result = await accountApi('/api/auth/me', { method: 'GET' });
     accountUser = result.user || null; accountRender();
     accountSetStatus(accountUser ? 'جلسة الحساب صالحة.' : 'انتهت جلسة الحساب.');
-    if (accountUser) await accountSyncAfterLogin();
+    if (accountUser) {
+      await accountSyncAfterLogin();
+      accountRestorePendingWorkspace();
+    }
   } catch (e) {
     accountUser = null; accountSetToken(''); accountRender(); accountSetStatus(e.message, true);
+    if (MINHATI_PRIVATE_WORKSPACE_PAGES.has(getPersistedPageId())) showPage('account', { instantScroll: true });
   }
 }
 async function accountInit() {
@@ -4654,6 +4683,7 @@ async function accountLogout() {
   clearTimeout(accountSyncTimer); accountSyncTimer = null;
   accountSetToken(''); accountUser = null; accountCloudRevision = null; accountRender();
   accountSetSyncStatus('تم تسجيل الخروج. بيانات الجهاز محفوظة محلياً.');
+  if (MINHATI_PRIVATE_WORKSPACE_PAGES.has(getPersistedPageId())) showPage('account', { instantScroll: true });
   accountSetStatus('تم تسجيل الخروج. بيانات هذا الجهاز المحلية لم تُحذف.');
 }
 async function accountCheckRemote() {
@@ -5839,6 +5869,7 @@ async function handleGoogleCredentialResponse(response) {
     accountSetStatus('تم تسجيل الدخول عبر Google بنجاح.');
     toast('مرحباً بك! تم تسجيل الدخول عبر Google');
     if (typeof accountSyncAfterLogin === 'function') await accountSyncAfterLogin();
+    accountRestorePendingWorkspace();
   } catch (e) {
     accountSetStatus('تعذر تسجيل الدخول عبر Google: ' + e.message, true);
   } finally {
