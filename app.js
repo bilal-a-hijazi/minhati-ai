@@ -382,7 +382,7 @@ function profile() {
 function updateSidebarGoal() {
   const p = profile();
   const track = p.studyStage === 'job' ? (p.jobTitle || 'التوظيف') : p.studyStage === 'master' ? 'ماجستير' : p.studyStage === 'bachelor' ? 'بكالوريوس' : '';
-  const text = [track, p.studyStage === 'job' ? '' : p.major1, p.intake].filter(Boolean).join(' · ') || 'حدد هدفك في الملف الشخصي';
+  const text = [track, p.studyStage === 'job' ? '' : p.major1, p.studyStage === 'job' ? '' : p.intake].filter(Boolean).join(' · ') || 'حدد هدفك في الملف الشخصي';
   if ($('sidebarGoalText')) $('sidebarGoalText').textContent = text;
 }
 function loadProfile() {
@@ -403,6 +403,9 @@ function loadProfile() {
     }
   }
   updateProfileStageFields();
+  if (['bachelor','master','job'].includes($('studyStage')?.value)) {
+    setDocsTrack($('studyStage').value, false, false);
+  }
   updateSidebarGoal();
 }
 function updateProfileStageFields() {
@@ -484,7 +487,7 @@ function importProfileToCV() {
   const locVal = [p.residence, p.origin].filter(Boolean).join(' — ');
   if (!$('cvLocation').value.trim() && locVal) $('cvLocation').value = locVal;
   const qualification = p.studyStage === 'master' ? p.currentQualificationMaster : p.currentQualification;
-  const eduLine = [qualification,p.institution,p.majorCurrent,p.branch,p.grade ? 'المعدل: '+p.grade+'%' : '',p.gradyear || p.gradyearMaster].filter(Boolean).join(' | ');
+  const eduLine = [qualification,p.institution,p.majorCurrent,p.branch,p.grade ? 'المعدل: '+p.grade+'%' : '',p.studyStage === 'master' ? p.gradyearMaster : p.gradyear].filter(Boolean).join(' | ');
   if (!$('cvEducation').value.trim() && eduLine) $('cvEducation').value = eduLine;
   if (isJob && p.skills && !$('cvSkills').value.trim()) $('cvSkills').value = p.skills;
   const langLine = ['العربية: اللغة الأم',p.english ? 'الإنجليزية: '+p.english : ''].filter(Boolean).join(' | ');
@@ -644,22 +647,32 @@ const DOCS_TRACK_CONFIG = {
 
 function getDocsTrack() {
   try {
-    const saved = localStorage.getItem('minhati_docs_track_v1');
+    const raw = localStorage.getItem('minhati_docs_track_v1');
+    if (!raw) return 'bachelor';
+    let saved = raw;
+    try { saved = JSON.parse(raw); } catch {}
     if (saved && DOCS_TRACK_CONFIG[saved]) return saved;
   } catch {}
   return 'bachelor';
 }
 
-function setDocsTrack(track) {
+function setDocsTrack(track, syncProfile = true, refresh = true) {
   if (!DOCS_TRACK_CONFIG[track]) return;
-  try { localStorage.setItem('minhati_docs_track_v1', track); } catch {}
+  put('minhati_docs_track_v1', track);
+  if (syncProfile && $('studyStage') && $('studyStage').value !== track) {
+    $('studyStage').value = track;
+    updateProfileStageFields();
+    autoSaveProfile();
+  }
   document.querySelectorAll('[data-docs-track]').forEach(btn => {
     const active = btn.dataset.docsTrack === track;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
-  renderDocs();
-  if (typeof commandRenderDocs === 'function') commandRenderDocs();
+  if (refresh) {
+    renderDocs();
+    if (typeof commandRenderDocs === 'function') commandRenderDocs();
+  }
 }
 
 function openDocStudio(page, track) {
@@ -3520,34 +3533,50 @@ function exportNotesReport() {
   const p = profile();
   const opportunities = getOpportunities();
   const saved = get('minhati_saved', []);
-  const preparedDocs = get('minhati_docs', []);
+  const docsConfig = DOCS_TRACK_CONFIG[p.studyStage] || DOCS_TRACK_CONFIG[getDocsTrack()] || DOCS_TRACK_CONFIG.bachelor;
+  const preparedDocs = get(docsConfig.storeKey, []);
+  const customPreparedDocs = get(docsConfig.customKey, []);
   const analysis = String(get('minhati_analysis_text_v1', '') || '').trim();
 
   // Collect ONLY non-empty profile fields (zero blank/default fields printed)
+  const isJob = p.studyStage === 'job';
+  const isMaster = p.studyStage === 'master';
+  const trackLabel = isJob
+    ? (isEn ? 'Employment' : 'التوظيف وفرص العمل')
+    : isMaster
+      ? (isEn ? "Master's Scholarships" : 'منح الماجستير')
+      : (isEn ? "Bachelor's Scholarships" : 'منح البكالوريوس');
+  const qualification = isMaster ? p.currentQualificationMaster : p.currentQualification;
   const profilePairs = [
     [isEn ? 'Full Name' : 'الاسم الكامل', $('cvFullName')?.value.trim() || p.name || p.fullName],
+    [isEn ? 'Profile Track' : 'المسار', trackLabel],
     [isEn ? 'Nationality' : 'الجنسية', p.nationality],
-    [isEn ? 'Current Residence' : 'مكان الإقامة', p.residence],
-    [isEn ? 'Origin / City' : 'المدينة الأصلية', p.origin],
-    [isEn ? 'Current Qualification' : 'المؤهل الحالي', p.currentQualification],
-    [isEn ? 'Academic Track' : 'الفرع', p.branch],
+    [isEn ? 'Current Residence' : 'مكان الإقامة الحالي', p.residence],
+    [isEn ? 'Current Qualification' : 'المؤهل الحالي', qualification],
+    [isEn ? 'Institution' : 'الجامعة / المؤسسة', p.institution],
+    [isEn ? 'Field of Study' : 'التخصص الدراسي', p.majorCurrent],
     [isEn ? 'GPA / Percentage' : 'المعدل', p.grade ? `${p.grade}%` : ''],
-    [isEn ? 'High School Cohort' : 'دفعة الثانوية', p.cohort],
-    [isEn ? 'Certificate Issue Year' : 'سنة إصدار الشهادة', p.gradyear],
-    [isEn ? 'Target Degree' : 'المرحلة المطلوبة', p.level],
-    [isEn ? 'Primary Major' : 'التخصص الأول', p.major1],
-    [isEn ? 'Alternative Majors' : 'تخصصات بديلة', p.majors],
+    [isEn ? 'Academic Branch' : 'الفرع الدراسي', p.branch],
+    [isEn ? 'High School Cohort' : 'دفعة الثانوية', isJob || isMaster ? '' : p.cohort],
+    [isEn ? 'Graduation Year' : 'سنة التخرج', isMaster ? p.gradyearMaster : p.gradyear],
+    [isEn ? 'Target Major' : 'التخصص المستهدف', isJob ? '' : p.major1],
+    [isEn ? 'Research Interests' : 'الاهتمامات البحثية', isMaster ? p.researchArea : ''],
+    [isEn ? 'Target Job Title' : 'المسمى الوظيفي المستهدف', isJob ? p.jobTitle : ''],
+    [isEn ? 'Experience Level' : 'مستوى الخبرة', isJob ? p.experienceLevel : ''],
+    [isEn ? 'Years of Experience' : 'سنوات الخبرة', isJob ? p.experienceYears : ''],
+    [isEn ? 'Core Skills' : 'المهارات الأساسية', isJob ? p.skills : ''],
+    [isEn ? 'LinkedIn' : 'رابط LinkedIn', isJob ? p.linkedin : ''],
+    [isEn ? 'Portfolio' : 'معرض الأعمال', isJob ? p.portfolio : ''],
     [isEn ? 'English Level' : 'مستوى الإنجليزية', p.english],
-    [isEn ? 'Language Test' : 'اختبار اللغة', p.test],
-    [isEn ? 'SAT' : 'SAT', p.sat],
-    [isEn ? 'Funding Needed' : 'التمويل المطلوب', p.funding],
-    [isEn ? 'Target Intake' : 'سنة بدء الدراسة', p.intake],
-    [isEn ? 'Prep Language Year' : 'السنة التحضيرية للغة', p.prep],
-    [isEn ? 'Certificate Note' : 'توضيح الشهادة', p.certificateNote],
-    [isEn ? 'Additional Notes' : 'ملاحظات إضافية', p.extra]
+    [isEn ? 'Language Test' : 'اختبار اللغة', isJob ? '' : p.test],
+    [isEn ? 'SAT' : 'SAT', isJob || isMaster ? '' : p.sat],
+    [isEn ? 'Funding Needed' : 'التمويل المطلوب', isJob ? '' : p.funding],
+    [isEn ? 'Target Intake' : 'سنة بدء الدراسة', isJob ? '' : p.intake],
+    [isEn ? 'Preparatory Language Year' : 'السنة التحضيرية للغة', isJob ? '' : p.prep],
+    [isEn ? 'Additional Notes' : 'معلومات إضافية', p.extra]
   ].filter(([, val]) => String(val ?? '').trim() !== '');
 
-  const hasAnyData = profilePairs.length > 0 || opportunities.length > 0 || saved.length > 0 || preparedDocs.length > 0 || analysis.length > 0;
+  const hasAnyData = profilePairs.length > 0 || opportunities.length > 0 || saved.length > 0 || preparedDocs.length > 0 || customPreparedDocs.length > 0 || analysis.length > 0;
   if (!hasAnyData) {
     toast(isEn
       ? 'Enter your academic profile or add at least one opportunity before generating your PDF summary.'
@@ -4375,6 +4404,12 @@ const MINHATI_CLOUD_KEYS = {
   sources: 'minhati_sources',
   saved: 'minhati_saved',
   docs: 'minhati_docs',
+  docsMaster: 'minhati_docs_master_v1',
+  docsJob: 'minhati_docs_job_v1',
+  customDocs: 'minhati_custom_docs_v1',
+  customDocsMaster: 'minhati_custom_docs_master_v1',
+  customDocsJob: 'minhati_custom_docs_job_v1',
+  docsTrack: 'minhati_docs_track_v1',
   chatHistory: 'minhati_chat_history_v1',
   analysisText: 'minhati_analysis_text_v1',
   opportunities: 'minhati_opportunities_v1',
@@ -4807,7 +4842,11 @@ document.addEventListener('visibilitychange', () => {
 
 function initApp() {
   loadProfile();
-  $('studyStage')?.addEventListener('change', () => { updateProfileStageFields(); autoSaveProfile(); });
+  $('studyStage')?.addEventListener('change', () => {
+    updateProfileStageFields();
+    setDocsTrack($('studyStage').value, false);
+    autoSaveProfile();
+  });
   loadFormState();
   loadAISettings();
   accountInit();
