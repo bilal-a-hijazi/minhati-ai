@@ -758,11 +758,7 @@
   <div class="cv-field-block" data-cv-field="awards"><label>الجوائز والإنجازات (اختياري)</label><textarea id="cvAwards" placeholder="الإنجاز | الجهة | التاريخ" rows="2"></textarea></div>
   <div class="cv-field-block" data-cv-field="references"><label>المراجع الأكاديمية أو المهنية (اختياري)</label><textarea id="cvReferences" placeholder="الاسم | المسمى | المؤسسة | البريد الرسمي (فقط بعد موافقة الشخص)" rows="2"></textarea></div>
 </div>
-<div class="row">
-<div><label>قالب / نظام السيرة الذاتية</label><select id="cvTemplate" onchange="updateCVTemplateGuide()"><option value="standard">النظام الدولي / الأمريكي المختصر (ATS CV) — الافتراضي</option><option value="europass">نظام أوروبا الرسمي (Europass CV) — للمنح والجامعات الأوروبية</option></select></div>
-<div><label>طول السيرة</label><select id="cvLength"><option value="2">حتى صفحتين</option><option value="1">صفحة واحدة إذا كانت المعلومات تكفي</option></select></div>
-</div>
-<div class="notice info" id="cvTemplateGuide" style="margin-top:10px;margin-bottom:4px">النظام الدولي (ATS): عمود واحد نظيف، بلا صور أو جداول، يركّز على الإنجازات المختصرة والكلمات المفتاحية للفرصة.</div>
+
 </div>
 
 <div class="cv-mode-panel" id="cvPanelUpload">
@@ -774,6 +770,14 @@
 <textarea id="cvSource" placeholder="الصق هنا نص سيرتك الحالية، أو ارفع ملفك أعلاه..." rows="6"></textarea>
 </div>
 
+<div class="cv-template-shared card" id="cvTemplateShared">
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span>قالب السيرة الذاتية — ينطبق على الإنشاء وتحديث السيرة</span></div>
+  <div class="row">
+    <div><label for="cvTemplate">قالب / نظام السيرة الذاتية</label><select id="cvTemplate" onchange="updateCVTemplateGuide()"><option value="standard">النظام الدولي / الأمريكي المختصر (ATS CV) — الافتراضي</option><option value="europass">نظام أوروبا الرسمي (Europass CV) — للمنح والجامعات الأوروبية</option></select></div>
+    <div><label for="cvLength">طول السيرة</label><select id="cvLength"><option value="2">حتى صفحتين</option><option value="1">صفحة واحدة إذا كانت المعلومات تكفي</option></select></div>
+  </div>
+  <div class="notice info" id="cvTemplateGuide" style="margin-top:10px;margin-bottom:4px">النظام الدولي (ATS): عمود واحد نظيف، بلا صور أو جداول، يركّز على الإنجازات المختصرة والكلمات المفتاحية للفرصة.</div>
+</div>
 <div class="cv-scope-box">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>نطاق وإعدادات السيرة الذاتية</span></div>
   <input id="cvScope" type="hidden" value="general"/>
