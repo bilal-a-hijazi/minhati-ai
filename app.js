@@ -244,7 +244,6 @@ function customConfirm(message, title = 'تأكيد الإجراء') {
 const SUBPAGE_PARENT_MAP = {
   journey: 'opportunities',
   command: 'opportunities',
-  documents: 'profile'
 };
 
 function syncNavigationState(targetId) {
@@ -4426,8 +4425,8 @@ function accountRequireWorkspaceAccess(area = 'profile') {
     notice.style.display = 'block';
     notice.setAttribute('role', 'status');
     notice.innerHTML = isEn
-      ? '<b>Preview only — sign-in required:</b> You can browse this section, but editing, saving, checklist updates and document tools are available after you create an account or sign in. <button type="button" class="light" data-nav="account">Create account / Sign in</button>'
-      : '<b>معاينة فقط — يلزم تسجيل الدخول:</b> يمكنك مشاهدة هذا القسم وتصفحه، لكن إضافة البيانات وتعديلها وحفظها وتحديث قائمة المستندات واستخدام أدواتها متاحة بعد إنشاء حساب أو تسجيل الدخول. <button type="button" class="light" data-nav="account">إنشاء حساب / تسجيل الدخول</button>';
+      ? '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">Account required</span><b>Sign in to continue using this feature</b><p>You can browse this section; adding, editing and saving information requires an account.</p></div><button type="button" class="workspace-auth-action" data-nav="account">Sign in / Create account <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>'
+      : '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">ميزة تتطلب حساباً</span><b>سجّل الدخول لمتابعة الاستخدام</b><p>يمكنك تصفّح هذا القسم، أما إضافة البيانات وتعديلها وحفظها واستخدام الأدوات فتتطلب تسجيل الدخول.</p></div><button type="button" class="workspace-auth-action" data-nav="account">تسجيل الدخول / إنشاء حساب <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>';
     notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } else {
     toast(isEn ? 'Create an account or sign in to use this feature.' : 'أنشئ حساباً أو سجّل الدخول لاستخدام هذه الميزة.');
@@ -4446,8 +4445,8 @@ function accountApplyWorkspaceAccess() {
       notice.innerHTML = signedIn
         ? ''
         : (typeof currentUiLang !== 'undefined' && currentUiLang === 'en'
-          ? '<b>Preview only — account required:</b> Browse the layout and available items freely. To enter personal information, edit your checklist, use document tools, save progress or sync across devices, create an account or sign in. <button type="button" class="light" data-nav="account">Create account / Sign in</button>'
-          : '<b>وضع المعاينة فقط — الحساب مطلوب للاستخدام:</b> يمكنك استكشاف شكل القسم ومحتوياته. لإدخال بياناتك أو تعديل قائمة المستندات أو استخدام أدواتها أو حفظ تقدمك ومزامنته بين الأجهزة، أنشئ حساباً أو سجّل الدخول. <button type="button" class="light" data-nav="account">إنشاء حساب / تسجيل الدخول</button>');
+          ? '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-eye"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">Preview mode</span><b>Explore this section before creating an account</b><p>You can browse the content and tools. To add personal information, edit documents, save progress or sync across devices, create an account or sign in.</p></div><button type="button" class="workspace-auth-action" data-nav="account">Sign in / Create account <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>'
+          : '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-eye"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">وضع المعاينة</span><b>تصفّح القسم قبل إنشاء حسابك</b><p>يمكنك مشاهدة المحتوى والتعرّف على الأدوات. لإضافة بياناتك أو تعديل مستنداتك أو حفظها ومزامنتها، سجّل الدخول أو أنشئ حساباً.</p></div><button type="button" class="workspace-auth-action" data-nav="account">تسجيل الدخول / إنشاء حساب <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>');
     }
     section.querySelectorAll('input, textarea').forEach(el => {
       if (id === 'profile') {
@@ -5152,7 +5151,7 @@ const PAGE_TITLES_AR = {
   interview: 'مختبر المقابلات',
   presentation: 'استوديو العروض',
   profile: 'ملفي الأكاديمي',
-  documents: 'قائمة المستندات',
+  documents: 'مستنداتي',
   sources: 'مصادري الرسمية',
   quality: 'دليل الجودة التنفيذي',
   account: 'حسابي والحفظ السحابي'
@@ -5199,7 +5198,7 @@ const PAGE_TITLES_EN = {
   interview: 'Interview Lab',
   presentation: 'Presentation Studio',
   profile: 'Academic Profile',
-  documents: 'Documents Checklist',
+  documents: 'My Documents',
   sources: 'Trusted Sources',
   quality: 'Quality Playbook',
   account: 'Cloud Account'
