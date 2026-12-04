@@ -381,7 +381,8 @@ function profile() {
 }
 function updateSidebarGoal() {
   const p = profile();
-  const text = [p.level, p.major1, p.intake].filter(Boolean).join(' · ') || 'حدد هدفك في الملف الشخصي';
+  const track = p.studyStage === 'job' ? (p.jobTitle || 'التوظيف') : p.studyStage === 'master' ? 'ماجستير' : p.studyStage === 'bachelor' ? 'بكالوريوس' : '';
+  const text = [track, p.studyStage === 'job' ? '' : p.major1, p.intake].filter(Boolean).join(' · ') || 'حدد هدفك في الملف الشخصي';
   if ($('sidebarGoalText')) $('sidebarGoalText').textContent = text;
 }
 function loadProfile() {
@@ -396,6 +397,10 @@ function loadProfile() {
   if (p && typeof p === 'object' && !Array.isArray(p)) {
     // Restore only values saved by this student; never inject sample identity or academic data.
     fields.forEach(k => { if (p[k] !== undefined && $(k)) $(k).value = p[k]; });
+    if (!['bachelor','master','job'].includes($('studyStage')?.value)) {
+      const legacyTarget = String(p.level || '').toLowerCase();
+      $('studyStage').value = /ماجستير|master/.test(legacyTarget) ? 'master' : /بكالوريوس|bachelor/.test(legacyTarget) ? 'bachelor' : /وظيفة|توظيف|job/.test(legacyTarget) ? 'job' : '';
+    }
   }
   updateProfileStageFields();
   updateSidebarGoal();
@@ -410,7 +415,7 @@ function updateProfileStageFields() {
   document.querySelectorAll('[data-field-for]').forEach(wrapper => {
     const visible = !!stage && wrapper.dataset.fieldFor.split(',').includes(stage);
     wrapper.hidden = !visible;
-    wrapper.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = !visible; });
+    wrapper.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = !visible || (!accountUser && el.tagName === 'SELECT'); });
   });
   const c = config[stage];
   if ($('level')) $('level').value = stage === 'bachelor' ? 'بكالوريوس' : stage === 'master' ? 'ماجستير' : stage === 'job' ? 'التوظيف' : '';
@@ -4469,7 +4474,7 @@ function accountApplyWorkspaceAccess() {
         el.readOnly = !signedIn;
       }
     });
-    section.querySelectorAll('select').forEach(el => { el.disabled = !signedIn; });
+    section.querySelectorAll('select').forEach(el => { el.disabled = !signedIn && !(id === 'profile' && el.id === 'studyStage'); });
     if (id === 'profile') {
       section.querySelectorAll('[data-click="saveProfile"], [data-click="exportNotesReport"]').forEach(el => { el.disabled = !signedIn; });
     } else {
