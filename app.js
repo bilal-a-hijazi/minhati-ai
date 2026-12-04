@@ -285,12 +285,9 @@ function accountRestorePendingWorkspace() {
 function showPage(id, opts = {}) {
   const validIds = new Set(Array.from(document.querySelectorAll('.section[id]')).map(s => s.id));
   const requestedId = validIds.has(id) ? id : 'dashboard';
-  if (MINHATI_PRIVATE_WORKSPACE_PAGES.has(requestedId) && !accountUser) {
-    try { sessionStorage.setItem(MINHATI_PENDING_WORKSPACE_KEY, requestedId); } catch {}
-    id = 'account';
-  } else {
-    id = requestedId;
-  }
+  // Public preview: allow visitors to inspect the workspace before signing in.
+  // Editing, saving and profile-powered actions are gated separately.
+  id = requestedId;
   const targetId = validIds.has(id) ? id : 'dashboard';
   try { sessionStorage.setItem('minhati_active_page_v1', targetId); } catch {}
   if (!opts.skipHash) {
@@ -385,6 +382,12 @@ function updateSidebarGoal() {
   if ($('sidebarGoalText')) $('sidebarGoalText').textContent = text;
 }
 function loadProfile() {
+  // Never expose a previous account's locally cached personal details to a signed-out visitor.
+  if (!accountUser) {
+    fields.forEach(k => { if ($(k)) $(k).value = ''; });
+    updateSidebarGoal();
+    return;
+  }
   const p = get('minhati_profile_v3', null);
   if (p && typeof p === 'object' && !Array.isArray(p)) {
     // Restore only values saved by this student; never inject sample identity or academic data.
@@ -393,6 +396,7 @@ function loadProfile() {
   updateSidebarGoal();
 }
 function saveProfile() {
+  if (!accountRequireWorkspaceAccess('profile')) return;
   try {
     const p = profile();
     put('minhati_profile_v3', p);
@@ -405,6 +409,7 @@ function saveProfile() {
 }
 let profileSaveTimer = null;
 function persistProfileNow() {
+  if (!accountRequireWorkspaceAccess('profile')) return;
   try {
     put('minhati_profile_v3', profile());
     put('minhati_profile_migration_v2', true);
@@ -412,6 +417,7 @@ function persistProfileNow() {
   } catch (e) { $('saved').textContent = e.message; }
 }
 function autoSaveProfile() {
+  if (!accountRequireWorkspaceAccess('profile')) return;
   // Keep the interface responsive while typing; persist once the user pauses.
   updateSidebarGoal();
   clearTimeout(profileSaveTimer);
@@ -442,6 +448,7 @@ function renderProfile() {
 
 /* Optional explicit import from Profile to CV fields */
 function importProfileToCV() {
+  if (!accountRequireWorkspaceAccess('profile')) return;
   const p = profile();
   const targetVal = [p.level ? 'طالب متقدم لمرحلة ' + p.level : '', p.major1].filter(Boolean).join(' — ');
   if (!$('cvTarget').value.trim() && targetVal) $('cvTarget').value = targetVal;
@@ -663,8 +670,9 @@ function renderDocs() {
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
 
-  const c = get(cfg.storeKey, []);
-  const custom = get(cfg.customKey, []);
+  // Show the public checklist preview without revealing another account's saved progress.
+  const c = accountUser ? get(cfg.storeKey, []) : [];
+  const custom = accountUser ? get(cfg.customKey, []) : [];
   const allItems = [
     ...cfg.items.map((item, idx) => ({
       kind: 'core',
@@ -721,6 +729,7 @@ function renderDocs() {
 }
 
 function toggleDoc(i, on) {
+  if (!accountRequireWorkspaceAccess('documents')) return;
   const cfg = DOCS_TRACK_CONFIG[getDocsTrack()] || DOCS_TRACK_CONFIG.bachelor;
   let c = get(cfg.storeKey, []);
   c = on ? [...new Set([...c, i])] : c.filter(x => x !== i);
@@ -729,6 +738,7 @@ function toggleDoc(i, on) {
 }
 
 function addCustomDoc() {
+  if (!accountRequireWorkspaceAccess('documents')) return;
   const inp = $('customDocInput');
   const title = (inp?.value || '').trim();
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
@@ -745,12 +755,14 @@ function addCustomDoc() {
 }
 
 function toggleCustomDoc(id, on) {
+  if (!accountRequireWorkspaceAccess('documents')) return;
   const cfg = DOCS_TRACK_CONFIG[getDocsTrack()] || DOCS_TRACK_CONFIG.bachelor;
   const list = get(cfg.customKey, []).map(item => item.id === id ? { ...item, done: !!on } : item);
   try { put(cfg.customKey, list); renderDocs(); } catch (e) { toast(e.message); }
 }
 
 function deleteCustomDoc(id) {
+  if (!accountRequireWorkspaceAccess('documents')) return;
   const cfg = DOCS_TRACK_CONFIG[getDocsTrack()] || DOCS_TRACK_CONFIG.bachelor;
   const list = get(cfg.customKey, []).filter(item => item.id !== id);
   try { put(cfg.customKey, list); renderDocs(); toast('تم حذف المستند'); } catch (e) { toast(e.message); }
@@ -1378,6 +1390,7 @@ async function runSearchMode(mode = activeSearchMode) {
   }
   const combined = isProfileSourcesCombined();
   const currentMode = combined ? 'profile_sources' : activeSearchMode;
+  if ((currentMode === 'profile' || currentMode === 'profile_sources') && !accountRequireWorkspaceAccess('profile')) return;
   const isEnUi = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   const modeMeta = {
     global:          { label: isEnUi ? 'Open Global Search' : 'بحث عالمي مفتوح', btnText: isEnUi ? 'Search Globally' : 'ابحث عالمياً', btnIcon: 'globe' },
@@ -2747,6 +2760,7 @@ function sendEligibilityToTracker() {
 }
 async function analyzeScholarship() {
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
+  if (!accountRequireWorkspaceAccess('profile')) return;
   if (typeof hasAcademicProfileForAnalysis === 'function' && !hasAcademicProfileForAnalysis()) {
     if (typeof renderEligibilityProfileGate === 'function') renderEligibilityProfileGate();
     toast(isEn
@@ -3478,6 +3492,7 @@ function printPremiumDocument(title, subtitle, text, documentTitle) {
 
 /* ---------- Human-readable Notes Report Export ---------- */
 function exportNotesReport() {
+  if (!accountRequireWorkspaceAccess('profile')) return;
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   const p = profile();
   const opportunities = getOpportunities();
@@ -4396,6 +4411,55 @@ function accountSetSyncStatus(message, error = false) {
   el.textContent = cleanMessage;
   el.style.color = error ? 'var(--danger,#b42318)' : '';
 }
+function accountRequireWorkspaceAccess(area = 'profile') {
+  if (accountUser) return true;
+  const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
+  toast(isEn
+    ? 'Sign in or create an account to edit, save, sync, or use your Academic Profile.'
+    : 'سجّل الدخول أو أنشئ حساباً لتعديل ملفك الشخصي أو حفظه ومزامنته واستخدامه.');
+  showPage('account');
+  return false;
+}
+
+function accountApplyWorkspaceAccess() {
+  const signedIn = !!accountUser;
+  ['profile', 'documents'].forEach(id => {
+    const section = $(id);
+    if (!section) return;
+    const notice = $(id + 'AuthNotice');
+    if (notice) {
+      notice.style.display = signedIn ? 'none' : 'block';
+      notice.innerHTML = signedIn
+        ? ''
+        : (typeof currentUiLang !== 'undefined' && currentUiLang === 'en'
+          ? '<b>Preview mode:</b> You can browse this section. Sign in to add or edit information, save progress, and sync it across devices. <button type="button" class="light" data-nav="account">Sign in / Create account</button>'
+          : '<b>وضع المعاينة:</b> يمكنك تصفح هذا القسم. سجّل الدخول لإضافة البيانات أو تعديلها وحفظ تقدمك ومزامنته بين أجهزتك. <button type="button" class="light" data-nav="account">تسجيل الدخول / إنشاء حساب</button>');
+    }
+    section.querySelectorAll('input, textarea').forEach(el => {
+      if (id === 'profile') {
+        el.readOnly = !signedIn;
+        el.setAttribute('aria-readonly', signedIn ? 'false' : 'true');
+      } else if (el.id === 'customDocInput') {
+        el.readOnly = !signedIn;
+      }
+    });
+    section.querySelectorAll('select').forEach(el => { el.disabled = !signedIn; });
+    if (id === 'profile') {
+      section.querySelectorAll('[data-click="saveProfile"], [data-click="exportNotesReport"]').forEach(el => { el.disabled = !signedIn; });
+    } else {
+      section.querySelectorAll('#docs input[type="checkbox"], #docs .doc-del-btn, .docs-add-bar button').forEach(el => { el.disabled = !signedIn; });
+    }
+  });
+}
+
+function accountClearSignedOutWorkspace() {
+  if (accountUser) return;
+  fields.forEach(k => { if ($(k)) $(k).value = ''; });
+  if ($('profileSummary')) $('profileSummary').innerHTML = '';
+  if ($('customDocInput')) $('customDocInput').value = '';
+  try { renderProfile(); renderDocs(); } catch {}
+}
+
 function accountRender() {
   const signedIn = !!accountUser;
   if ($('accountSignedOut')) $('accountSignedOut').style.display = signedIn ? 'none' : '';
@@ -4408,6 +4472,7 @@ function accountRender() {
       : '<svg aria-hidden="true" class="icon icon-sm"><use href="#ico-log-in"></use></svg><span>حسابي</span>';
     topAcc.title = signedIn ? ('متصل: ' + (accountUser?.email || '')) : 'حسابي والمزامنة السحابية';
   }
+  accountApplyWorkspaceAccess();
 }
 async function accountApi(path, options = {}) {
   const token = accountToken();
@@ -4668,21 +4733,19 @@ async function accountRefresh() {
       accountRestorePendingWorkspace();
     }
   } catch (e) {
-    accountUser = null; accountSetToken(''); accountRender(); accountSetStatus(e.message, true);
-    if (MINHATI_PRIVATE_WORKSPACE_PAGES.has(getPersistedPageId())) showPage('account', { instantScroll: true });
+    accountUser = null; accountSetToken(''); accountRender(); accountClearSignedOutWorkspace(); accountSetStatus(e.message, true);
   }
 }
 async function accountInit() {
-  if (!accountToken()) { accountUser = null; accountRender(); return; }
+  if (!accountToken()) { accountUser = null; accountRender(); accountClearSignedOutWorkspace(); return; }
   await accountRefresh();
 }
 async function accountLogout() {
   try { if (accountToken()) await accountApi('/api/auth/logout', { method: 'POST' }); }
   catch (e) { accountSetStatus('تعذر تأكيد تسجيل الخروج من الخادم: ' + e.message, true); return; }
   clearTimeout(accountSyncTimer); accountSyncTimer = null;
-  accountSetToken(''); accountUser = null; accountCloudRevision = null; accountRender();
-  accountSetSyncStatus('تم تسجيل الخروج. بيانات الجهاز محفوظة محلياً.');
-  if (MINHATI_PRIVATE_WORKSPACE_PAGES.has(getPersistedPageId())) showPage('account', { instantScroll: true });
+  accountSetToken(''); accountUser = null; accountCloudRevision = null; accountRender(); accountClearSignedOutWorkspace();
+  accountSetSyncStatus('تم تسجيل الخروج. بياناتك محفوظة بأمان على الجهاز، ويمكنك معاينة الأقسام دون تسجيل الدخول.');
   accountSetStatus('تم تسجيل الخروج. بيانات هذا الجهاز المحلية لم تُحذف.');
 }
 async function accountCheckRemote() {
@@ -6154,6 +6217,7 @@ function toggleAllQualityPrompts(expand) {
    Minhati AI v2.7.3 — Full EN/AR Sync (UI + AI Outputs) & Eligibility Profile Gate
    ========================================================================== */
 function hasAcademicProfileForAnalysis() {
+  if (!accountUser) return false;
   const p = profile();
   const coreFields = [p.nationality, p.level, p.major1 || p.majors, p.grade, p.currentQualification];
   const filledCount = coreFields.filter(v => String(v ?? '').trim() !== '').length;
@@ -6164,6 +6228,14 @@ function renderEligibilityProfileGate() {
   const box = $('analysisProfileGate');
   if (!box) return;
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
+  if (!accountUser) {
+    box.className = 'notice warning';
+    box.style.display = 'block';
+    box.innerHTML = isEn
+      ? '<b>Sign in required:</b> Sign in or create an account to use your saved Academic Profile for eligibility analysis.'
+      : '<b>يلزم تسجيل الدخول:</b> سجّل الدخول أو أنشئ حساباً لاستخدام ملفك الأكاديمي في تحليل الأهلية.';
+    return;
+  }
   const ready = hasAcademicProfileForAnalysis();
   if (ready) {
     box.className = 'notice info';
