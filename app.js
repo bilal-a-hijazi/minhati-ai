@@ -2553,7 +2553,7 @@ function buildCVTemplate(text, outputLanguage = 'auto') {
   const lines = raw.split(/\r?\n/).map(cvCleanLine).filter(Boolean);
   const sections = [], header = [];
   let current = null;
-  const headings = ['SUMMARY','PROFILE','ACADEMIC SUMMARY','EDUCATION','EXPERIENCE','WORK EXPERIENCE','PROJECTS','VOLUNTEERING','VOLUNTEERING & LEADERSHIP','SKILLS','TECHNICAL SKILLS','PERSONAL SKILLS','CERTIFICATIONS & TRAINING','COURSES & TRAINING','CERTIFICATIONS','TRAINING','LANGUAGES','AWARDS','ACHIEVEMENTS','الملخص المهني','الملخص الأكاديمي','التعليم','الخبرات المهنية','الخبرة العملية','المشاريع','التطوع والقيادة','العمل التطوعي','المهارات','الدورات والتدريب','الشهادات','اللغات','الجوائز والإنجازات'];
+  const headings = ['PERSONAL INFORMATION','ABOUT ME','SUMMARY','PROFILE','ACADEMIC SUMMARY','EDUCATION','EDUCATION & TRAINING','EDUCATION AND TRAINING','EXPERIENCE','WORK EXPERIENCE','PROJECTS','VOLUNTEERING','VOLUNTEERING & LEADERSHIP','SKILLS','TECHNICAL SKILLS','PERSONAL SKILLS','LANGUAGES','LANGUAGE SKILLS','DIGITAL SKILLS','COMMUNICATION SKILLS','ORGANISATIONAL SKILLS','ORGANIZATIONAL SKILLS','JOB-RELATED SKILLS','CERTIFICATIONS & TRAINING','COURSES & TRAINING','CERTIFICATIONS','TRAINING','AWARDS','ACHIEVEMENTS','ADDITIONAL INFORMATION','PUBLICATIONS','CONFERENCES AND SEMINARS','DRIVING LICENCE','البيانات الشخصية','نبذة عني','المعلومات الشخصية','الملخص المهني','الملخص الأكاديمي','التعليم','التعليم والتدريب','الخبرات المهنية','الخبرة العملية','المشاريع','التطوع والقيادة','العمل التطوعي','المهارات','المهارات الرقمية','المهارات اللغوية','مهارات التواصل','المهارات التنظيمية','الدورات والتدريب','الشهادات','اللغات','الجوائز والإنجازات','معلومات إضافية'];
   const cleanH = x => x.replace(/^#+\s*/, '').replace(/^\*{1,2}/, '').replace(/\*{1,2}$/, '').trim();
   for (const line of lines) {
     const c = cleanH(line).toUpperCase();
@@ -2571,9 +2571,9 @@ function buildCVTemplate(text, outputLanguage = 'auto') {
   let body = '';
   for (const sec of sections) {
     let inner = '', entry = [];
-    if (['SUMMARY','PROFILE','ACADEMIC SUMMARY','الملخص المهني','الملخص الأكاديمي'].includes(sec.title)) {
+    if (['PERSONAL INFORMATION','ABOUT ME','SUMMARY','PROFILE','ACADEMIC SUMMARY','البيانات الشخصية','نبذة عني','المعلومات الشخصية','الملخص المهني','الملخص الأكاديمي'].includes(sec.title)) {
       inner = sec.items.map(x => `<p>${cvInline(x.replace(/^[-*•]\s+/, ''))}</p>`).join('');
-    } else if (['SKILLS','TECHNICAL SKILLS','PERSONAL SKILLS','LANGUAGES','AWARDS','المهارات','اللغات','الجوائز والإنجازات'].includes(sec.title)) {
+    } else if (['SKILLS','TECHNICAL SKILLS','PERSONAL SKILLS','LANGUAGES','LANGUAGE SKILLS','DIGITAL SKILLS','COMMUNICATION SKILLS','ORGANISATIONAL SKILLS','ORGANIZATIONAL SKILLS','JOB-RELATED SKILLS','AWARDS','المهارات','المهارات الرقمية','المهارات اللغوية','مهارات التواصل','المهارات التنظيمية','اللغات','الجوائز والإنجازات'].includes(sec.title)) {
       inner = `<ul>${sec.items.map(x => `<li>${cvInline(x.replace(/^[-*•]\s+/, ''))}</li>`).join('')}</ul>`;
     } else {
       const flush = () => {
@@ -2597,7 +2597,8 @@ function buildCVTemplate(text, outputLanguage = 'auto') {
     }
     if (inner) body += `<section class="cv-section"><h2>${esc(sec.title)}</h2>${inner}</section>`;
   }
-  return `<article class="cv-paper" dir="${rtl ? 'rtl' : 'ltr'}" style="direction:${rtl ? 'rtl' : 'ltr'};text-align:${rtl ? 'right' : 'left'}"><div class="cv-head"><h1>${cvInline(name)}</h1>${target ? `<p class="cv-target">${cvInline(target)}</p>` : ''}${contact ? `<div class="cv-contact">${cvInline(contact)}</div>` : ''}</div>${body}</article>`;
+  const templateClass = ($('cvTemplate')?.value || 'standard') === 'europass' ? 'cv-paper-europass' : 'cv-paper-ats';
+  return `<article class="cv-paper ${templateClass}" dir="${rtl ? 'rtl' : 'ltr'}" style="direction:${rtl ? 'rtl' : 'ltr'};text-align:${rtl ? 'right' : 'left'}"><div class="cv-head"><h1>${cvInline(name)}</h1>${target ? `<p class="cv-target">${cvInline(target)}</p>` : ''}${contact ? `<div class="cv-contact">${cvInline(contact)}</div>` : ''}</div>${body}</article>`;
 }
 
 function renderLiveCVPreview() {
@@ -2630,12 +2631,13 @@ async function downloadCVDocx() {
     holder.innerHTML = buildCVTemplate(text, $('cvLanguage').value);
     const paper = holder.querySelector('.cv-paper');
     const rtl = /[\u0600-\u06FF]/.test(text), align = rtl ? AlignmentType.RIGHT : AlignmentType.LEFT;
+    const isEuro = ($('cvTemplate')?.value || 'standard') === 'europass';
     const paras = [];
     const run = (v, o = {}) => new TextRun({ text: String(v || ''), font: 'Arial', size: 20, ...o });
     const para = (c, o = {}) => new Paragraph({ children: Array.isArray(c) ? c : [run(c)], alignment: align, bidirectional: rtl, spacing: { after: 70, line: 276 }, ...o });
 
     const h1 = paper.querySelector('.cv-head h1');
-    if (h1) paras.push(new Paragraph({ children: [run(h1.textContent.trim(), { bold: true, size: 34 })], alignment: AlignmentType.CENTER, bidirectional: rtl, spacing: { after: 70 } }));
+    if (h1) paras.push(new Paragraph({ children: [run(h1.textContent.trim(), { bold: true, size: 34, color: isEuro ? '003399' : '111111' })], alignment: AlignmentType.CENTER, bidirectional: rtl, spacing: { after: 70 } }));
     const tgt = paper.querySelector('.cv-target');
     if (tgt) paras.push(new Paragraph({ children: [run(tgt.textContent.trim(), { bold: true, size: 21 })], alignment: AlignmentType.CENTER, bidirectional: rtl, spacing: { after: 65 } }));
     const cnt = paper.querySelector('.cv-contact');
@@ -2643,7 +2645,7 @@ async function downloadCVDocx() {
 
     for (const sec of paper.querySelectorAll('.cv-section')) {
       const h2 = sec.querySelector(':scope > h2');
-      if (h2) paras.push(new Paragraph({ children: [run(h2.textContent.trim(), { bold: true, size: 22 })], alignment: align, bidirectional: rtl, spacing: { before: 190, after: 90 }, border: { bottom: { style: BorderStyle.SINGLE, size: 5, color: '333333', space: 4 } } }));
+      if (h2) paras.push(new Paragraph({ children: [run(h2.textContent.trim(), { bold: true, size: 22, color: isEuro ? '003399' : '111111' })], alignment: align, bidirectional: rtl, spacing: { before: 190, after: 90 }, border: { bottom: { style: BorderStyle.SINGLE, size: 5, color: isEuro ? '003399' : '333333', space: 4 } } }));
       for (const ch of [...sec.children]) {
         if (ch.tagName === 'H2') continue;
         if (ch.classList.contains('cv-entry')) {
@@ -2677,7 +2679,7 @@ function printCV() {
   const w = window.open('', '_blank');
   if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة وحفظ PDF.'); return; }
   const printLang = $('cvLanguage').value === 'ar' || /[\u0600-\u06FF]/.test(text) ? 'ar' : 'en';
-  const css = `@page{size:A4 portrait;margin:15mm 16mm}body{margin:0;background:#fff;color:#111;font:10pt/1.38 Arial,sans-serif}.cv-head{text-align:center}.cv-paper h1{font-size:22pt;margin:0 0 5px}.cv-target{font-size:10pt;font-weight:600;margin:0 0 4px}.cv-contact{font-size:9pt;margin:0 0 13px}.cv-section{margin-top:11px}.cv-section h2{font-size:11pt;border-bottom:1px solid #333;padding-bottom:3px;margin:0 0 6px;text-transform:uppercase}.cv-entry{margin-bottom:7px;break-inside:avoid}.cv-entry-head{display:flex;justify-content:space-between;gap:8px}.cv-entry-title{font-weight:700;margin:0}.cv-entry-date{font-size:9pt}.cv-entry-meta{font-size:9.5pt;margin:0 0 3px}ul{margin:3px 0 5px;padding-inline-start:20px}p{margin:2px 0 4px;white-space:pre-wrap}`;
+  const css = `@page{size:A4 portrait;margin:15mm 16mm}body{margin:0;background:#fff;color:#111;font:10pt/1.38 Arial,sans-serif}.cv-head{text-align:center}.cv-paper h1{font-size:22pt;margin:0 0 5px}.cv-target{font-size:10pt;font-weight:600;margin:0 0 4px}.cv-contact{font-size:9pt;margin:0 0 13px}.cv-section{margin-top:11px}.cv-section h2{font-size:11pt;border-bottom:1px solid #333;padding-bottom:3px;margin:0 0 6px;text-transform:uppercase}.cv-entry{margin-bottom:7px;break-inside:avoid}.cv-entry-head{display:flex;justify-content:space-between;gap:8px}.cv-entry-title{font-weight:700;margin:0}.cv-entry-date{font-size:9pt}.cv-entry-meta{font-size:9.5pt;margin:0 0 3px}ul{margin:3px 0 5px;padding-inline-start:20px}p{margin:2px 0 4px;white-space:pre-wrap}.cv-paper-europass{border-top:7px solid #003399;padding-top:24px}.cv-paper-europass .cv-head{text-align:left;border-bottom:2px solid #d6e2f5;padding:0 0 12px;margin-bottom:12px}.cv-paper-europass h1{color:#003399}.cv-paper-europass .cv-target{color:#244b82}.cv-paper-europass .cv-contact{color:#34445f}.cv-paper-europass .cv-section h2{color:#003399;border-bottom:1px solid #8ba9d8;letter-spacing:.35px}.cv-paper-europass .cv-entry-date{color:#315a91}`;
   w.document.open();
   w.document.write(`<!doctype html><html lang="${printLang}"><head><meta charset="utf-8"><title>Curriculum Vitae</title><style>${css}</style></head><body>${markup}</body></html>`);
   w.document.close(); w.focus();
@@ -7745,4 +7747,184 @@ function guardField(elOrId, opts) {
   } else {
     runStartup();
   }
+})();
+
+/* ---------- Profile-linked Documents + Public Three-Track Preview ---------- */
+(function installProfileLinkedDocuments() {
+  const validTracks = ['bachelor', 'master', 'job'];
+  const baseGetDocsTrack = getDocsTrack;
+  const baseSetDocsTrack = setDocsTrack;
+  const baseRenderDocs = renderDocs;
+  const baseLoadProfile = loadProfile;
+  const baseSaveProfile = saveProfile;
+  const basePersistProfileNow = persistProfileNow;
+  const baseAutoSaveProfile = autoSaveProfile;
+
+  function getProfileDocsTrack() {
+    if (!accountUser) return '';
+    const fieldValue = $('studyStage')?.value || '';
+    if (validTracks.includes(fieldValue)) return fieldValue;
+    const savedProfile = get('minhati_profile_v3', null);
+    return savedProfile && validTracks.includes(savedProfile.studyStage) ? savedProfile.studyStage : '';
+  }
+
+  function syncDocsToProfileTrack(refresh) {
+    if (!accountUser) return;
+    const track = getProfileDocsTrack();
+    if (!track) return;
+    let saved = '';
+    try {
+      saved = localStorage.getItem('minhati_docs_track_v1') || '';
+      try { saved = JSON.parse(saved); } catch {}
+    } catch {}
+    if (saved !== track) put('minhati_docs_track_v1', track);
+    if (refresh !== false && typeof renderDocs === 'function') renderDocs();
+  }
+
+  getDocsTrack = function() {
+    if (accountUser) return getProfileDocsTrack() || 'bachelor';
+    return baseGetDocsTrack();
+  };
+
+  setDocsTrack = function(track, syncProfile, refresh) {
+    if (accountUser) {
+      const profileTrack = getProfileDocsTrack();
+      if (!profileTrack) {
+        toast(currentUiLang === 'en' ? 'Choose your study or career track in your profile first.' : 'اختر مرحلتك من الملف الشخصي أولاً لعرض المستندات المناسبة.');
+        return;
+      }
+      if (track !== profileTrack) {
+        toast(currentUiLang === 'en' ? 'Documents are linked to the track selected in your profile.' : 'المستندات مرتبطة بالمرحلة المحددة في ملفك الشخصي.');
+        return;
+      }
+      put('minhati_docs_track_v1', profileTrack);
+      if (refresh !== false) renderDocs();
+      return;
+    }
+    return baseSetDocsTrack(track, syncProfile, refresh);
+  };
+
+  renderDocs = function() {
+    const box = $('docs');
+    if (!box) return;
+    const picker = document.querySelector('#documents .cv-type-picker');
+    const progress = document.querySelector('#documents .docs-header-box');
+    const filters = document.querySelector('#documents .docs-filter-row');
+    const addBar = document.querySelector('#documents .docs-add-bar');
+    const intro = document.querySelector('#documents .card > p.muted');
+
+    if (!accountUser) {
+      if (picker) picker.style.display = 'none';
+      if (progress) progress.style.display = 'none';
+      if (filters) filters.style.display = 'none';
+      if (addBar) addBar.style.display = 'none';
+      if (intro) intro.textContent = currentUiLang === 'en'
+        ? 'Explore the document checklists for all three tracks. Sign in to personalize and save your progress.'
+        : 'استعرض قوائم المستندات للمراحل الثلاث. سجّل الدخول لتخصيص قائمتك وحفظ تقدمك.';
+      const groups = [
+        ['bachelor', currentUiLang === 'en' ? "Bachelor's documents" : 'مستندات البكالوريوس'],
+        ['master', currentUiLang === 'en' ? "Master's documents" : 'مستندات الماجستير'],
+        ['job', currentUiLang === 'en' ? 'Employment documents' : 'مستندات التوظيف']
+      ];
+      box.innerHTML = groups.map(function(group) {
+        const cfg = DOCS_TRACK_CONFIG[group[0]];
+        const rows = cfg.items.map(function(item) {
+          const title = currentUiLang === 'en' ? item.en : item.ar;
+          return '<div class="doc-item-row public-doc-item"><span class="doc-item-text">' + esc(title) + '</span>' +
+            (item.studio ? '<span class="tag public-doc-tag">' + (currentUiLang === 'en' ? 'Available after sign in' : 'الأداة متاحة بعد تسجيل الدخول') + '</span>' : '') +
+            '</div>';
+        }).join('');
+        return '<section class="public-docs-track"><div class="public-docs-heading"><h3>' + esc(group[1]) + '</h3><span class="tag">' + cfg.items.length + ' ' + (currentUiLang === 'en' ? 'documents' : 'مستندات') + '</span></div><div class="public-docs-list">' + rows + '</div></section>';
+      }).join('');
+      if ($('docCount')) $('docCount').textContent = '—';
+      if (typeof accountApplyWorkspaceAccess === 'function') accountApplyWorkspaceAccess();
+      return;
+    }
+
+    if (picker) picker.style.display = '';
+    if (progress) progress.style.display = '';
+    if (filters) filters.style.display = '';
+    if (addBar) addBar.style.display = '';
+    if (intro) intro.textContent = currentUiLang === 'en'
+      ? 'Your documents are automatically filtered according to the track selected in your profile.'
+      : 'تُعرض مستنداتك تلقائياً وفق المرحلة التي اخترتها في ملفك الشخصي.';
+
+    const track = getProfileDocsTrack();
+    if (!track) {
+      if (picker) picker.style.display = 'none';
+      if (progress) progress.style.display = 'none';
+      if (filters) filters.style.display = 'none';
+      if (addBar) addBar.style.display = 'none';
+      box.innerHTML = '<div class="empty">' + (currentUiLang === 'en'
+        ? 'Choose Bachelor, Master or Employment in My Profile to display the matching documents.'
+        : 'اختر البكالوريوس أو الماجستير أو التوظيف في ملفك الشخصي حتى تظهر المستندات المناسبة لمرحلتك.') + '</div>';
+      if (typeof accountApplyWorkspaceAccess === 'function') accountApplyWorkspaceAccess();
+      return;
+    }
+
+    syncDocsToProfileTrack(false);
+    if (picker) {
+      picker.querySelectorAll('[data-docs-track]').forEach(function(btn) {
+        btn.hidden = btn.dataset.docsTrack !== track;
+        btn.disabled = true;
+      });
+    }
+    baseRenderDocs();
+  };
+
+  loadProfile = function() {
+    const result = baseLoadProfile.apply(this, arguments);
+    syncDocsToProfileTrack(false);
+    renderDocs();
+    return result;
+  };
+  saveProfile = function() {
+    const result = baseSaveProfile.apply(this, arguments);
+    syncDocsToProfileTrack(false);
+    renderDocs();
+    return result;
+  };
+  persistProfileNow = function() {
+    const result = basePersistProfileNow.apply(this, arguments);
+    syncDocsToProfileTrack(false);
+    return result;
+  };
+  autoSaveProfile = function() {
+    const result = baseAutoSaveProfile.apply(this, arguments);
+    syncDocsToProfileTrack(true);
+    return result;
+  };
+
+  renderDocs();
+})();
+
+/* ---------- Europass CV Template Presentation & Shared Mode Support ---------- */
+(function installEuropassCVModeSupport() {
+  const baseGuide = updateCVTemplateGuide;
+  const baseBuilder = buildCVTemplate;
+  updateCVTemplateGuide = function() {
+    baseGuide.apply(this, arguments);
+    const isEuro = ($('cvTemplate')?.value || 'standard') === 'europass';
+    const isEn = currentUiLang === 'en';
+    const kicker = document.querySelector('#cv .output-kicker');
+    const heading = document.querySelector('#cv .output-pane-heading h3');
+    const description = document.querySelector('#cv .output-pane-heading p');
+    const previewButton = $('cvPreviewBtn');
+    const previewOpen = $('cvLivePreview')?.classList.contains('open') || false;
+    if (kicker) kicker.textContent = isEuro ? 'EUROPASS CV WORKSPACE' : 'LIVE ATS WORKSPACE';
+    if (heading) heading.textContent = isEuro
+      ? (isEn ? 'Europass CV Preview & Export' : 'معاينة وتصدير السيرة الأوروبية')
+      : (isEn ? 'ATS CV Preview & Export' : 'معاينة وتصدير السيرة المتوافقة مع ATS');
+    if (description) description.textContent = isEuro
+      ? (isEn ? 'Review the European CV structure, then export your finished document.' : 'راجع بنية السيرة الأوروبية ثم صدّر نسختك النهائية.')
+      : (isEn ? 'Review your ATS-friendly CV, then export your finished document.' : 'راجع سيرتك المتوافقة مع ATS ثم صدّر نسختك النهائية.');
+    if (previewButton && typeof getCVPreviewButtonLabel === 'function') {
+      previewButton.innerHTML = getCVPreviewButtonLabel(previewOpen);
+    }
+    if (previewOpen && typeof renderLiveCVPreview === 'function') renderLiveCVPreview();
+  };
+  buildCVTemplate = function(text, outputLanguage) {
+    return baseBuilder.call(this, text, outputLanguage);
+  };
+  updateCVTemplateGuide();
 })();
