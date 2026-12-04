@@ -6316,7 +6316,9 @@ function toggleAllQualityPrompts(expand) {
 function hasAcademicProfileForAnalysis() {
   if (!accountUser) return false;
   const p = profile();
-  const coreFields = [p.nationality, p.level, p.major1 || p.majors, p.grade, p.currentQualification];
+  // Eligibility analysis is specifically for scholarship applicants, not employment profiles.
+  if (!['bachelor','master'].includes(p.studyStage)) return false;
+  const coreFields = [p.nationality, p.level, p.major1 || p.majors, p.grade, p.currentQualification || p.currentQualificationMaster];
   const filledCount = coreFields.filter(v => String(v ?? '').trim() !== '').length;
   return filledCount >= 2;
 }
@@ -6331,6 +6333,15 @@ function renderEligibilityProfileGate() {
     box.innerHTML = isEn
       ? '<b>Sign in required:</b> Sign in or create an account to use your saved Academic Profile for eligibility analysis.'
       : '<b>يلزم تسجيل الدخول:</b> سجّل الدخول أو أنشئ حساباً لاستخدام ملفك الأكاديمي في تحليل الأهلية.';
+    return;
+  }
+  const selectedProfile = profile();
+  if (selectedProfile.studyStage === 'job') {
+    box.className = 'notice info';
+    box.style.display = 'block';
+    box.innerHTML = isEn
+      ? '<b>Employment profile selected:</b> This analyzer checks scholarship eligibility only. Your employment profile is used by the CV, cover-letter, professional-reference and job-document tools.'
+      : '<b>مسار التوظيف محدد:</b> أداة تحليل الأهلية مخصصة لشروط المنح الدراسية فقط. ملف التوظيف مرتبط باستوديو السيرة الذاتية وخطاب التغطية والتوصية المهنية ومستندات العمل.';
     return;
   }
   const ready = hasAcademicProfileForAnalysis();
