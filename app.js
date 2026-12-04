@@ -299,6 +299,10 @@ function showPage(id, opts = {}) {
 
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === targetId));
   syncNavigationState(targetId);
+  // Always refresh the visitor-preview lock when entering either workspace section.
+  if ((targetId === 'profile' || targetId === 'documents') && typeof accountApplyWorkspaceAccess === 'function') {
+    accountApplyWorkspaceAccess();
+  }
 
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   const titleMap = isEn
@@ -710,7 +714,7 @@ function renderDocs() {
         ? `toggleDoc(${item.idx}, this.checked)`
         : `toggleCustomDoc(${jsArg(item.id)}, this.checked)`;
       const studioBtn = item.studio
-        ? `<button type="button" class="teal-btn doc-studio-btn" onclick="openDocStudio('${item.studio.page}','${track}')">${esc(isEn ? item.studio.en : item.studio.ar)}</button>`
+        ? `<button type="button" class="teal-btn doc-studio-btn" ${accountUser ? '' : 'disabled title="' + (isEn ? 'Sign in to use document tools' : 'سجّل الدخول لاستخدام أدوات المستندات') + '"'} onclick="openDocStudio('${item.studio.page}','${track}')">${esc(isEn ? item.studio.en : item.studio.ar)}</button>`
         : '';
       const delBtn = item.kind === 'custom'
         ? `<button type="button" class="danger-btn doc-del-btn" ${accountUser ? '' : 'disabled'} onclick="deleteCustomDoc(${jsArg(item.id)})" title="${isEn ? 'Delete' : 'حذف'}">${svgIcon('x')}</button>`
@@ -4415,10 +4419,18 @@ function accountSetSyncStatus(message, error = false) {
 function accountRequireWorkspaceAccess(area = 'profile') {
   if (accountUser) return true;
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
-  toast(isEn
-    ? 'Sign in or create an account to edit, save, sync, or use your Academic Profile.'
-    : 'سجّل الدخول أو أنشئ حساباً لتعديل ملفك الشخصي أو حفظه ومزامنته واستخدامه.');
-  showPage('account');
+  const sectionId = area === 'documents' ? 'documents' : 'profile';
+  const notice = $(sectionId + 'AuthNotice');
+  if (notice) {
+    notice.style.display = 'block';
+    notice.setAttribute('role', 'status');
+    notice.innerHTML = isEn
+      ? '<b>Preview only — sign-in required:</b> You can browse this section, but editing, saving, checklist updates and document tools are available after you create an account or sign in. <button type="button" class="light" data-nav="account">Create account / Sign in</button>'
+      : '<b>معاينة فقط — يلزم تسجيل الدخول:</b> يمكنك مشاهدة هذا القسم وتصفحه، لكن إضافة البيانات وتعديلها وحفظها وتحديث قائمة المستندات واستخدام أدواتها متاحة بعد إنشاء حساب أو تسجيل الدخول. <button type="button" class="light" data-nav="account">إنشاء حساب / تسجيل الدخول</button>';
+    notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else {
+    toast(isEn ? 'Create an account or sign in to use this feature.' : 'أنشئ حساباً أو سجّل الدخول لاستخدام هذه الميزة.');
+  }
   return false;
 }
 
@@ -4433,8 +4445,8 @@ function accountApplyWorkspaceAccess() {
       notice.innerHTML = signedIn
         ? ''
         : (typeof currentUiLang !== 'undefined' && currentUiLang === 'en'
-          ? '<b>Preview mode:</b> You can browse this section. Sign in to add or edit information, save progress, and sync it across devices. <button type="button" class="light" data-nav="account">Sign in / Create account</button>'
-          : '<b>وضع المعاينة:</b> يمكنك تصفح هذا القسم. سجّل الدخول لإضافة البيانات أو تعديلها وحفظ تقدمك ومزامنته بين أجهزتك. <button type="button" class="light" data-nav="account">تسجيل الدخول / إنشاء حساب</button>');
+          ? '<b>Preview only — account required:</b> Browse the layout and available items freely. To enter personal information, edit your checklist, use document tools, save progress or sync across devices, create an account or sign in. <button type="button" class="light" data-nav="account">Create account / Sign in</button>'
+          : '<b>وضع المعاينة فقط — الحساب مطلوب للاستخدام:</b> يمكنك استكشاف شكل القسم ومحتوياته. لإدخال بياناتك أو تعديل قائمة المستندات أو استخدام أدواتها أو حفظ تقدمك ومزامنته بين الأجهزة، أنشئ حساباً أو سجّل الدخول. <button type="button" class="light" data-nav="account">إنشاء حساب / تسجيل الدخول</button>');
     }
     section.querySelectorAll('input, textarea').forEach(el => {
       if (id === 'profile') {
@@ -4448,7 +4460,7 @@ function accountApplyWorkspaceAccess() {
     if (id === 'profile') {
       section.querySelectorAll('[data-click="saveProfile"], [data-click="exportNotesReport"]').forEach(el => { el.disabled = !signedIn; });
     } else {
-      section.querySelectorAll('#docs input[type="checkbox"], #docs .doc-del-btn, .docs-add-bar button').forEach(el => { el.disabled = !signedIn; });
+      section.querySelectorAll('#docs input[type="checkbox"], #docs .doc-del-btn, #docs .doc-studio-btn, .docs-add-bar button').forEach(el => { el.disabled = !signedIn; });
     }
   });
 }
@@ -4792,6 +4804,7 @@ function initApp() {
   if ($('oppTimezone') && !$('oppTimezone').value) $('oppTimezone').value = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   renderProfile();
   renderDocs();
+  accountApplyWorkspaceAccess();
   renderSources();
   renderSaved();
   renderOpportunityTracker();
