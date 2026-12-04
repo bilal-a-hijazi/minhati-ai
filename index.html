@@ -1298,9 +1298,9 @@
 <div class="notice warning workspace-auth-notice" id="profileAuthNotice" style="display:none"></div>
 <div class="card academic-profile-card">
   <div class="profile-heading">
-    <div><span class="section-kicker">YOUR PROFILE</span><h2 class="title-with-icon">${svgIcon("user")}ملفي الشخصي</h2>
+    <div><span class="section-kicker">YOUR PROFILE</span><h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg>ملفي الشخصي</h2>
     <p class="muted">ملف واحد يتكيّف مع هدفك: منحة بكالوريوس، منحة ماجستير، أو فرصة عمل.</p></div>
-    <span class="profile-heading-mark">${svgIcon("sparkles")}</span>
+    <span class="profile-heading-mark"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg></span>
   </div>
   <div class="profile-track-panel">
     <div class="profile-track-title"><b>ما المسار الذي يناسب هدفك؟</b><small>اختر مساراً واحداً لتظهر لك بياناته فقط.</small></div>
@@ -1322,7 +1322,8 @@
       <div data-field-for="bachelor,master"><label id="gradeLabel" for="grade">معدل آخر مؤهل (%)</label><input id="grade" type="number" min="0" max="100" step="0.1" placeholder="مثال: 85"/></div>
       <div data-field-for="bachelor"><label for="cohort">سنة الدفعة (اختياري)</label><input id="cohort" placeholder="مثال: 2024"/></div>
       <div data-field-for="bachelor"><label for="gradyear">سنة إصدار شهادة الثانوية</label><input id="gradyear" placeholder="مثال: 2024"/></div>
-      <div data-field-for="bachelor"><label for="currentQualification">اسم المدرسة / الشهادة</label><input id="currentQualification" placeholder="اسم المدرسة أو الشهادة"/></div>
+      <div data-field-for="bachelor,job"><label for="currentQualification">المؤهل التعليمي</label><input id="currentQualification" placeholder="اسم المدرسة أو الشهادة"/></div>
+      <div data-field-for="bachelor,master"><label for="major1">التخصص الذي ترغب بدراسته</label><input id="major1" placeholder="مثال: هندسة البرمجيات"/></div>
       <div data-field-for="master"><label for="currentQualificationMaster">الدرجة الجامعية السابقة</label><input id="currentQualificationMaster" placeholder="مثال: بكالوريوس هندسة البرمجيات"/></div>
       <div data-field-for="master,job"><label for="institution">الجامعة / المؤسسة التعليمية</label><input id="institution" placeholder="اسم الجامعة أو المؤسسة"/></div>
       <div data-field-for="master,job"><label for="majorCurrent">التخصص الدراسي</label><input id="majorCurrent" placeholder="التخصص"/></div>
@@ -1345,7 +1346,7 @@
     </div>
     <div class="profile-extra-field" data-field-for="bachelor,master,job"><label for="extra">معلومات إضافية (اختياري)</label><textarea id="extra" rows="2" placeholder="أضف أي معلومة مرتبطة بمسارك وترغب في أن تؤخذ بعين الاعتبار. لا حاجة لذكر ظروف شخصية."></textarea></div>
   </div>
-  <div class="toolbar profile-actions"><button class="primary" data-click="saveProfile">${svgIcon("save")}حفظ الملف الشخصي</button><button class="light" data-click="exportNotesReport">${svgIcon("file-text")}إنشاء ملخص PDF</button></div>
+  <div class="toolbar profile-actions"><button class="primary" data-click="saveProfile"><svg aria-hidden="true" class="icon"><use href="#ico-check"></use></svg>حفظ الملف الشخصي</button><button class="light" data-click="exportNotesReport"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg>إنشاء ملخص PDF</button></div>
   <div class="hint" id="saved" aria-live="polite"></div>
 </div>
 </section>
