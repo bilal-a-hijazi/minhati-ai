@@ -713,12 +713,12 @@ function renderDocs() {
         ? `<button type="button" class="teal-btn doc-studio-btn" onclick="openDocStudio('${item.studio.page}','${track}')">${esc(isEn ? item.studio.en : item.studio.ar)}</button>`
         : '';
       const delBtn = item.kind === 'custom'
-        ? `<button type="button" class="danger-btn doc-del-btn" onclick="deleteCustomDoc(${jsArg(item.id)})" title="${isEn ? 'Delete' : 'حذف'}">${svgIcon('x')}</button>`
+        ? `<button type="button" class="danger-btn doc-del-btn" ${accountUser ? '' : 'disabled'} onclick="deleteCustomDoc(${jsArg(item.id)})" title="${isEn ? 'Delete' : 'حذف'}">${svgIcon('x')}</button>`
         : '';
       return `<div class="doc-item-row ${item.done ? 'is-done' : ''}">
         <label class="doc-item-label">
           <span class="doc-item-text">${esc(item.title)}</span>
-          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="${checkHandler}">
+          <input type="checkbox" ${item.done ? 'checked' : ''} ${accountUser ? '' : 'disabled'} onchange="${checkHandler}">
         </label>
         ${(studioBtn || delBtn) ? `<div class="doc-item-actions">${studioBtn}${delBtn}</div>` : ''}
       </div>`;
@@ -726,6 +726,7 @@ function renderDocs() {
   }
   renderStats();
   if ($('docCount')) $('docCount').textContent = `${doneCount}/${totalCount}`;
+  if (typeof accountApplyWorkspaceAccess === 'function') accountApplyWorkspaceAccess();
 }
 
 function toggleDoc(i, on) {
@@ -4473,6 +4474,7 @@ function accountRender() {
     topAcc.title = signedIn ? ('متصل: ' + (accountUser?.email || '')) : 'حسابي والمزامنة السحابية';
   }
   accountApplyWorkspaceAccess();
+  if (typeof renderEligibilityProfileGate === 'function') renderEligibilityProfileGate();
 }
 async function accountApi(path, options = {}) {
   const token = accountToken();
@@ -6349,6 +6351,7 @@ function syncSearchModeTranslations() {
   const _origExportNotes = window.exportNotesReport;
   if (typeof _origExportNotes === 'function') {
     window.exportNotesReport = async function() {
+      if (!accountRequireWorkspaceAccess('profile')) return;
       if (currentUiLang !== 'en') return _origExportNotes.apply(this, arguments);
 
       const p = profile();
