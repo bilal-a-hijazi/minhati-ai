@@ -36,7 +36,7 @@ const $ = id => document.getElementById(id);
 const svgIcon = (name, cls = 'icon-sm') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#ico-${name}"></use></svg>`;
 const DEFAULT_WORKER = 'https://minhati-ai-worker-v2.bilal00un.workers.dev';
 const MAX_AI_REQUEST_CHARS = 24000;
-const MAX_AUDIT_REQUEST_CHARS = 22000;
+const MAX_AUDIT_REQUEST_CHARS = 14000;
 const OPP_STORE_KEY = 'minhati_opportunities_v1';
 const CHECKLIST_STORE_KEY = 'minhati_checklists_v1';
 
@@ -2230,23 +2230,13 @@ function splitReviewText(value) {
 }
 async function auditGeneratedDocument(kind, language, sourceFacts, draft) {
   const lang = letterLanguageName(language);
-  const auditPrompt = `مهمة تدقيق واقعي مستقلة لمستند ${kind} وفق قواعد الدليل التنفيذي. لغة المستند: ${lang}.
-مصدر الحقائق الوحيد هو SOURCE_FACTS أدناه. لا تستخدم ذاكرة أو ملفاً محفوظاً.
-افحص المسودة ضد أخطاء الذكاء الاصطناعي الثمانية:
-1) تكبير الدور الفردي (مثل Engineered a system لعمل فريق — يجب حفظ حجم الفريق والدور الفردي).
-2) اختراع نتائج أو علاقات سببية غير مذكورة (leading to / resulting in / ensured / minimize downtime).
-3) تغيير التفاصيل أو الأرقام أو التكرارات (مثل تحويل مرتين أسبوعياً إلى bi-weekly).
-4) ترفيع المستويات (تحويل كورس إلى Certification أو مستوى دون C1 إلى Fluent/Proficient).
-5) حذف بيانات حيوية (حجم الفريق، المسمى الوظيفي الحقيقي، أو قسم التعليم).
-6) التخمين التلقائي لتواريخ مثل Present دون دليل.
-7) الكليشيهات المحظورة (passionate, results-driven, dynamic, hardworking, proven track record) أو صيغ التحية المحظورة (To Whom It May Concern / Dear Sir).
-8) كتابة عناوين STAR الحرفية داخل السيرة أو كلمة None في قسم فارغ.
-احذف أو صحح أي مخالفة فوراً، واكتب REVIEW_NOTES بالعربية دائماً.
-أعد النتيجة بهذين العنوانين الحرفيين فقط:
+  const auditPrompt = `دقّق مستند ${kind} بدقة مقابل SOURCE_FACTS فقط. لغة المستند: ${lang}.
+صحّح دون اختراع أو حذف حقائق: لا تغيّر الأرقام أو التواريخ أو الأدوار أو مستويات اللغة، ولا تضف إنجازات أو نتائج سببية أو شهادات. احذف الكليشيهات، ولا تترك None أو عناوين STAR حرفية. حافظ على جميع المعلومات الصحيحة.
+أعد فقط:
 FINAL_DOCUMENT:
-[النص النهائي الكامل باللغة ${lang} فقط]
+[المستند كاملاً بلغة ${lang}]
 REVIEW_NOTES:
-[بالعربية: ما حُذف أو صُحح أو يحتاج تأكيداً لاجتياز اختبار الدقيقتين؛ أو «لا توجد ملاحظات إضافية»]`;
+[ملاحظات بالعربية عن التصحيحات والنواقص التي تحتاج تأكيداً، أو: لا توجد ملاحظات إضافية]`;
   const user = `SOURCE_FACTS:\n${sourceFacts}\n\nDRAFT_TO_AUDIT:\n${draft}`;
   if ((auditPrompt + '\n' + user).length > MAX_AUDIT_REQUEST_CHARS) {
     throw new Error('المدخلات والمسودة أطول من الحد المتاح للتدقيق الآلي.');
@@ -2451,7 +2441,7 @@ ${source || 'استخدم البيانات المنظمة أعلاه.'}
       $(prefix + 'Research').innerHTML = '<div class="notice success">اكتمل التدقيق الذكي بنجاح. راجع الملاحظات قبل التصدير.</div>';
     } catch (auditErr) {
       auditWarning = 'لم يكتمل التدقيق الآلي الثاني: ' + auditErr.message + '؛ بقيت المسودة الأصلية وتحتاج مراجعة يدوية.';
-      $(prefix + 'Research').innerHTML = '<div class="notice danger">' + esc(auditWarning) + '</div>';
+      $(prefix + 'Research').innerHTML = '<div class="notice info">احتُفظ بالمسودة الأصلية. راجع تنبيه التدقيق أدناه قبل التصدير.</div>';
     }
 
     if (isMot) updateMotivationGuide(); else updateCVStats();
@@ -2529,7 +2519,7 @@ async function generateRecommendation() {
       $('recResearch').innerHTML = '<div class="notice success">اكتمل التدقيق الذكي. يجب مراجعة الرسالة واعتمادها من الموصي.</div>';
     } catch (err) {
       warning = 'لم يكتمل التدقيق الثاني: ' + err.message;
-      $('recResearch').innerHTML = '<div class="notice danger">' + esc(warning) + '</div>';
+      $('recResearch').innerHTML = '<div class="notice info">احتُفظ بالمسودة الأصلية. راجع تنبيه التدقيق أدناه قبل الاعتماد.</div>';
     }
     showReviewNotes('recReview', notes, warning);
   } catch (e) {
