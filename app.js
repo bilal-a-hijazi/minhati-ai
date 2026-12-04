@@ -402,25 +402,29 @@ function loadProfile() {
 }
 function updateProfileStageFields() {
   const stage = $('studyStage')?.value || '';
-  const labels = {
-    secondary: ['بيانات المرحلة الثانوية','أدخل بياناتك الحالية في المدرسة.'],
-    'secondary-graduate': ['بيانات خريج الثانوية','أدخل بيانات شهادة الثانوية التي حصلت عليها.'],
-    diploma: ['بيانات الدبلوم','أدخل بيانات برنامج الدبلوم الحالي أو المكتمل.'],
-    bachelor: ['بيانات البكالوريوس','أدخل بيانات دراستك الجامعية الحالية.'],
-    'bachelor-graduate': ['بيانات خريج البكالوريوس','أدخل بيانات درجة البكالوريوس المكتملة.'],
-    master: ['بيانات الماجستير','أدخل بيانات برنامج الماجستير الحالي.'],
-    'master-graduate': ['بيانات خريج الماجستير','أدخل بيانات درجة الماجستير المكتملة.'],
-    doctorate: ['بيانات الدكتوراه','أدخل بيانات برنامج الدكتوراه والبحث.'],
-    'doctorate-graduate': ['بيانات خريج الدكتوراه','أدخل بيانات الدرجة والأطروحة.'],
-    other: ['بيانات تعليمية أخرى','أدخل بيانات مؤهلك وفق نظامك التعليمي.']
+  const config = {
+    secondary: ['بيانات المرحلة الثانوية','أدخل بياناتك الحالية في المدرسة.','المعدل الحالي (%)','الصف / السنة الدراسية'],
+    'secondary-graduate': ['بيانات شهادة الثانوية','أدخل بيانات شهادة الثانوية التي حصلت عليها.','المعدل النهائي (%)','سنة الدفعة'],
+    diploma: ['بيانات الدبلوم','بيانات برنامج الدبلوم الحالي أو المكتمل.','المعدل التراكمي (%)','السنة / المستوى الدراسي الحالي'],
+    bachelor: ['بيانات البكالوريوس','بيانات دراستك الجامعية الحالية.','المعدل التراكمي (%)','السنة الدراسية الحالية'],
+    'bachelor-graduate': ['بيانات شهادة البكالوريوس','بيانات درجة البكالوريوس المكتملة.','المعدل النهائي (%)','سنة التخرج'],
+    master: ['بيانات الماجستير','بيانات برنامج الماجستير الحالي.','معدل الدرجة السابقة أو الحالي (اختياري)','السنة الدراسية الحالية'],
+    'master-graduate': ['بيانات شهادة الماجستير','بيانات درجة الماجستير المكتملة.','المعدل النهائي (%)','سنة التخرج'],
+    doctorate: ['بيانات الدكتوراه','بيانات برنامج الدكتوراه والمجال البحثي.','معدل الدرجة السابقة (اختياري)','السنة الدراسية الحالية'],
+    'doctorate-graduate': ['بيانات خريج الدكتوراه','بيانات الدرجة والأطروحة المكتملة.','المعدل النهائي (اختياري)','سنة التخرج'],
+    other: ['بيانات تعليمية أخرى','أدخل بيانات مؤهلك وفق نظامك التعليمي.','المعدل ونظامه','السنة / المستوى']
   };
-  document.querySelectorAll('[data-profile-stage]').forEach(group => {
-    const visible = !!stage && group.dataset.profileStage === stage;
-    group.hidden = !visible;
-    group.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = !visible; });
+  document.querySelectorAll('[data-field-for]').forEach(wrapper => {
+    const visible = !!stage && wrapper.dataset.fieldFor.split(',').includes(stage);
+    wrapper.hidden = !visible;
+    wrapper.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = !visible; });
   });
-  const hint = $('profileStageHint');
-  if (hint) hint.textContent = stage ? (labels[stage]?.[1] || 'أكمل بياناتك الأكاديمية المناسبة لمرحلتك.') : 'اختر مرحلتك التعليمية لعرض بياناتك الأكاديمية المناسبة.';
+  const c = config[stage];
+  if ($('stageFieldsTitle')) $('stageFieldsTitle').textContent = c ? c[0] : 'البيانات الأكاديمية';
+  if ($('stageFieldsDescription')) $('stageFieldsDescription').textContent = c ? c[1] : 'ستظهر هنا الحقول المناسبة لمرحلتك التعليمية.';
+  if ($('gradeLabel')) $('gradeLabel').textContent = c ? c[2] : 'المعدل (%)';
+  if ($('cohortLabel')) $('cohortLabel').textContent = c ? c[3] : 'الصف / سنة الدفعة';
+  if ($('profileStageHint')) $('profileStageHint').textContent = c ? c[1] : 'اختر مرحلتك التعليمية لعرض بياناتك الأكاديمية المناسبة.';
 }
 function saveProfile() {
   if (!accountRequireWorkspaceAccess('profile')) return;
