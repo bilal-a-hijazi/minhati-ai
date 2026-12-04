@@ -3593,7 +3593,7 @@ function exportNotesReport() {
   const kpis = [];
   if (opportunities.length) kpis.push({ num: opportunities.length, label: isEn ? 'Tracked Opportunities' : 'فرص قيد المتابعة', tone: 'blue' });
   if (urgentCount) kpis.push({ num: urgentCount, label: isEn ? 'Urgent (≤7d)' : 'مواعيد عاجلة', tone: 'danger' });
-  if (preparedDocs.length) kpis.push({ num: `${preparedDocs.length}/${docsList.length}`, label: isEn ? 'Ready Documents' : 'مستندات جاهزة', tone: 'teal' });
+  if (preparedDocs.length || customPreparedDocs.length) kpis.push({ num: `${preparedDocs.length}/${docsConfig.items.length}`, label: isEn ? 'Ready Core Documents' : 'المستندات الأساسية الجاهزة', tone: 'teal' });
   if (saved.length) kpis.push({ num: saved.length, label: isEn ? 'Saved Listings' : 'فرص محفوظة', tone: 'gold' });
 
   let htmlBlocks = '';
@@ -3604,7 +3604,7 @@ function exportNotesReport() {
 
   if (profilePairs.length) {
     htmlBlocks += `<section class="sec">
-      <h2>${isEn ? 'Academic Profile Summary' : 'ملخص الملف الأكاديمي'}</h2>
+      <h2>${isEn ? (isJob ? 'Employment Profile Summary' : 'Academic Profile Summary') : (isJob ? 'ملخص ملف التوظيف' : 'ملخص الملف الأكاديمي')}</h2>
       <div class="kv-grid">${profilePairs.map(([k, v]) => `<div class="kv-item"><span class="kv-k">${esc(k)}</span><span class="kv-v">${esc(v)}</span></div>`).join('')}</div>
     </section>`;
   }
@@ -3635,16 +3635,18 @@ function exportNotesReport() {
     htmlBlocks += `<section class="sec"><h2>${isEn ? `Tracked Opportunities (${opportunities.length})` : `متابعة الفرص (${opportunities.length})`}</h2>${oppCards}</section>`;
   }
 
-  if (preparedDocs.length) {
-    const pct = Math.round((preparedDocs.length / Math.max(1, docsList.length)) * 100);
-    const items = docsList.map((d, i) => {
+  if (preparedDocs.length || customPreparedDocs.length) {
+    const totalCoreDocs = docsConfig.items.length;
+    const pct = Math.round((preparedDocs.length / Math.max(1, totalCoreDocs)) * 100);
+    const items = docsConfig.items.map((doc, i) => {
       const done = preparedDocs.includes(i);
-      return `<li class="${done ? 'done' : 'todo'}"><span class="chk">${done ? '✓' : '○'}</span><span>${esc(d)}</span></li>`;
+      return `<li class="${done ? 'done' : 'todo'}"><span class="chk">${done ? '✓' : '○'}</span><span>${esc(isEn ? doc.en : doc.ar)}</span></li>`;
     }).join('');
+    const customItems = customPreparedDocs.map(doc => `<li class="${doc.done ? 'done' : 'todo'}"><span class="chk">${doc.done ? '✓' : '○'}</span><span>${esc(doc.title || (isEn ? 'Custom document' : 'مستند إضافي'))}</span></li>`).join('');
     htmlBlocks += `<section class="sec">
       <h2>${isEn ? `Document Readiness (${pct}%)` : `جاهزية المستندات (${pct}%)`}</h2>
       <div class="prog-bar"><div style="width:${pct}%"></div></div>
-      <ul class="doc-list">${items}</ul>
+      <ul class="doc-list">${items}${customItems}</ul>
     </section>`;
   }
 
