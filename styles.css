@@ -1639,3 +1639,5 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
  .workspace-auth-copy p{font-size:10.5px}
  .workspace-auth-action{grid-column:1/-1;width:100%;min-height:38px}
 }
+
+.profile-track-select{cursor:pointer}.profile-track-select:focus-visible{outline:2px solid var(--gold-accent);outline-offset:2px}
