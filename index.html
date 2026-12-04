@@ -1297,46 +1297,57 @@
 
 <div class="notice warning workspace-auth-notice" id="profileAuthNotice" style="display:none"></div>
 <div class="card academic-profile-card">
-<div class="section-kicker">UNIFIED ACADEMIC PROFILE</div>
-<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg>ملفي الأكاديمي</h2>
-<p class="muted">ملف أكاديمي موحّد للمتقدمين من مختلف دول العالم. اختر مرحلتك الحالية لتظهر البيانات المناسبة تلقائياً، ثم حدّد الدرجة التي ترغب بالتقدم إليها.</p>
-<div class="profile-stage-intro"><span class="profile-stage-step">1</span><div><b>حدد مرحلتك التعليمية الحالية</b><small>تُعرض الحقول الأكاديمية وفق اختيارك.</small></div></div>
-<div class="row">
-<div><label for="nationality">الجنسية</label><input id="nationality" placeholder="أدخل الجنسية"/></div>
-<div><label for="residence">بلد الإقامة الحالي</label><input id="residence" placeholder="أدخل بلد الإقامة"/></div>
-<div><label for="studyStage">مرحلتك التعليمية الحالية</label><select id="studyStage"><option value="">اختر مرحلتك الحالية</option><option value="secondary">طالب في المرحلة الثانوية</option><option value="secondary-graduate">خريج المرحلة الثانوية</option><option value="diploma">طالب دبلوم</option><option value="bachelor">طالب بكالوريوس</option><option value="bachelor-graduate">خريج بكالوريوس</option><option value="master">طالب ماجستير</option><option value="master-graduate">خريج ماجستير</option><option value="doctorate">طالب دكتوراه</option><option value="doctorate-graduate">خريج دكتوراه</option><option value="other">مرحلة تعليمية أخرى</option></select></div>
-<div><label for="level">الدرجة التي تريد التقدم إليها</label><select id="level"><option value="">اختر الدرجة المستهدفة</option><option>دبلوم</option><option>بكالوريوس</option><option>ماجستير</option><option>دكتوراه</option><option>زمالة / برنامج بحثي</option></select></div>
+  <div class="profile-heading">
+    <div><span class="section-kicker">YOUR PROFILE</span><h2 class="title-with-icon">${svgIcon("user")}ملفي الشخصي</h2>
+    <p class="muted">ملف واحد يتكيّف مع هدفك: منحة بكالوريوس، منحة ماجستير، أو فرصة عمل.</p></div>
+    <span class="profile-heading-mark">${svgIcon("sparkles")}</span>
+  </div>
+  <div class="profile-track-panel">
+    <div class="profile-track-title"><b>ما المسار الذي يناسب هدفك؟</b><small>اختر مساراً واحداً لتظهر لك بياناته فقط.</small></div>
+    <label class="sr-only" for="studyStage">المسار المستهدف</label>
+    <select id="studyStage" class="profile-track-select">
+      <option value="">اختر المسار</option>
+      <option value="bachelor">منح البكالوريوس</option>
+      <option value="master">منح الماجستير</option>
+      <option value="job">التوظيف وفرص العمل</option>
+    </select>
+    <input id="level" type="hidden" value=""/>
+  </div>
+  <div class="profile-stage-hint" id="profileStageHint" aria-live="polite">بعد اختيار المسار، سنعرض فقط المعلومات اللازمة له.</div>
+  <div class="profile-stage-group" id="profileFieldsGroup">
+    <div class="profile-fields-heading"><h3 id="stageFieldsTitle">بياناتك الأساسية</h3><p id="stageFieldsDescription">اختر أحد المسارات الثلاثة لبدء إعداد ملفك.</p></div>
+    <div class="row">
+      <div data-field-for="bachelor"><label for="bachelorStatus">وضعك الدراسي</label><select id="bachelorStatus"><option value="">اختر وضعك</option><option>طالب في المرحلة الثانوية</option><option>خريج المرحلة الثانوية</option></select></div>
+      <div data-field-for="bachelor"><label for="branch">المسار / الفرع الدراسي</label><input id="branch" placeholder="مثال: علمي، أدبي، دولي"/></div>
+      <div data-field-for="bachelor,master"><label id="gradeLabel" for="grade">معدل آخر مؤهل (%)</label><input id="grade" type="number" min="0" max="100" step="0.1" placeholder="مثال: 85"/></div>
+      <div data-field-for="bachelor"><label for="cohort">سنة الدفعة (اختياري)</label><input id="cohort" placeholder="مثال: 2024"/></div>
+      <div data-field-for="bachelor"><label for="gradyear">سنة إصدار شهادة الثانوية</label><input id="gradyear" placeholder="مثال: 2024"/></div>
+      <div data-field-for="bachelor"><label for="currentQualification">اسم المدرسة / الشهادة</label><input id="currentQualification" placeholder="اسم المدرسة أو الشهادة"/></div>
+      <div data-field-for="master"><label for="currentQualificationMaster">الدرجة الجامعية السابقة</label><input id="currentQualificationMaster" placeholder="مثال: بكالوريوس هندسة البرمجيات"/></div>
+      <div data-field-for="master,job"><label for="institution">الجامعة / المؤسسة التعليمية</label><input id="institution" placeholder="اسم الجامعة أو المؤسسة"/></div>
+      <div data-field-for="master,job"><label for="majorCurrent">التخصص الدراسي</label><input id="majorCurrent" placeholder="التخصص"/></div>
+      <div data-field-for="master"><label for="gradyearMaster">سنة التخرج من البكالوريوس</label><input id="gradyearMaster" placeholder="مثال: 2025"/></div>
+      <div data-field-for="master"><label for="researchArea">الاهتمامات البحثية (اختياري)</label><input id="researchArea" placeholder="مجال البحث الذي تهتم به"/></div>
+      <div data-field-for="job"><label for="jobTitle">المسمى الوظيفي المستهدف</label><input id="jobTitle" placeholder="مثال: مطور واجهات أمامية"/></div>
+      <div data-field-for="job"><label for="experienceLevel">مستوى الخبرة</label><select id="experienceLevel"><option value="">اختر مستوى الخبرة</option><option>حديث التخرج / دون خبرة</option><option>خبرة أقل من سنتين</option><option>خبرة من سنتين إلى 5 سنوات</option><option>خبرة أكثر من 5 سنوات</option></select></div>
+      <div data-field-for="job"><label for="experienceYears">سنوات الخبرة (اختياري)</label><input id="experienceYears" type="number" min="0" max="60" step="1" placeholder="عدد السنوات"/></div>
+      <div data-field-for="job"><label for="skills">المهارات الأساسية</label><textarea id="skills" rows="2" placeholder="اكتب أهم مهاراتك، وافصل بينها بفواصل"/></textarea></div>
+      <div data-field-for="job"><label for="linkedin">رابط LinkedIn (اختياري)</label><input id="linkedin" type="url" placeholder="https://linkedin.com/in/..."/></div>
+      <div data-field-for="job"><label for="portfolio">رابط معرض الأعمال / المشاريع (اختياري)</label><input id="portfolio" type="url" placeholder="رابط أعمالك أو مشاريعك"/></div>
+      <div data-field-for="bachelor,master,job"><label for="english">مستوى اللغة الإنجليزية</label><select id="english"><option value="">اختر المستوى</option><option>مبتدئ (A1)</option><option>أساسي (A2)</option><option>متوسط (B1)</option><option>فوق المتوسط (B2)</option><option>متقدم (C1)</option><option>متقدم جداً (C2)</option><option>غير محدد</option></select></div>
+      <div data-field-for="bachelor,master"><label for="test">اختبار اللغة</label><select id="test"><option value="">اختر الحالة</option><option>لا أملك حالياً</option><option>IELTS</option><option>TOEFL</option><option>إعفاء أو بديل</option><option>اختبار آخر</option></select></div>
+      <div data-field-for="bachelor"><label for="sat">اختبار SAT</label><select id="sat"><option value="">اختر الحالة</option><option>لا أملك SAT</option><option>أملك SAT</option><option>غير مطلوب / غير متأكد</option></select></div>
+      <div data-field-for="bachelor,master"><label for="funding">نوع التمويل المطلوب</label><select id="funding"><option value="">اختر نوع التمويل</option><option>منحة ممولة بالكامل</option><option>تمويل الرسوم الدراسية</option><option>تمويل جزئي</option></select></div>
+      <div data-field-for="bachelor,master"><label for="intake">سنة بدء الدراسة المستهدفة</label><input id="intake" placeholder="مثال: 2027"/></div>
+      <div data-field-for="bachelor"><label for="prep">السنة التحضيرية للغة</label><select id="prep"><option value="">اختر موقفك</option><option>أفضل أن تكون ممولة</option><option>مستعد حسب الشروط</option><option>لا أحتاجها</option></select></div>
+      <div data-field-for="bachelor,master,job"><label for="nationality">الجنسية</label><input id="nationality" placeholder="أدخل جنسيتك"/></div>
+      <div data-field-for="bachelor,master,job"><label for="residence">بلد الإقامة الحالي</label><input id="residence" placeholder="أدخل بلد الإقامة"/></div>
+    </div>
+    <div class="profile-extra-field" data-field-for="bachelor,master,job"><label for="extra">معلومات إضافية (اختياري)</label><textarea id="extra" rows="2" placeholder="أضف أي معلومة مرتبطة بمسارك وترغب في أن تؤخذ بعين الاعتبار. لا حاجة لذكر ظروف شخصية."></textarea></div>
+  </div>
+  <div class="toolbar profile-actions"><button class="primary" data-click="saveProfile">${svgIcon("save")}حفظ الملف الشخصي</button><button class="light" data-click="exportNotesReport">${svgIcon("file-text")}إنشاء ملخص PDF</button></div>
+  <div class="hint" id="saved" aria-live="polite"></div>
 </div>
-<div class="profile-stage-hint" id="profileStageHint" aria-live="polite">اختر مرحلتك التعليمية لعرض بياناتك الأكاديمية المناسبة.</div>
-<div class="profile-stage-group"><h3 id="stageFieldsTitle">البيانات الأكاديمية</h3><p class="muted" id="stageFieldsDescription">ستظهر هنا الحقول المناسبة لمرحلتك التعليمية.</p>
-<div class="row">
-<div data-field-for="secondary,secondary-graduate"><label id="branchLabel" for="branch">المسار / الفرع الدراسي</label><input id="branch" placeholder="مثال: علمي، أدبي، دولي"/></div>
-<div data-field-for="secondary,secondary-graduate,diploma,bachelor,bachelor-graduate,master,master-graduate,other"><label id="gradeLabel" for="grade">المعدل (%)</label><input id="grade" type="number" min="0" max="100" step="0.1" placeholder="المعدل"/></div>
-<div data-field-for="secondary,secondary-graduate"><label id="cohortLabel" for="cohort">الصف / سنة الدفعة</label><input id="cohort" placeholder="مثال: الصف الثاني عشر"/></div>
-<div data-field-for="secondary,secondary-graduate,diploma,bachelor,bachelor-graduate,master,master-graduate,doctorate,doctorate-graduate,other"><label id="gradyearLabel" for="gradyear">سنة التخرج</label><input id="gradyear" placeholder="السنة"/></div>
-<div data-field-for="secondary,secondary-graduate,diploma,bachelor,bachelor-graduate,master,master-graduate,doctorate,doctorate-graduate,other"><label for="currentQualification">اسم المؤهل / البرنامج</label><input id="currentQualification" placeholder="اسم الشهادة أو البرنامج"/></div>
-<div data-field-for="diploma,bachelor,bachelor-graduate,master,master-graduate,doctorate,doctorate-graduate,other"><label for="institution">الجامعة / المؤسسة التعليمية</label><input id="institution" placeholder="اسم المؤسسة"/></div>
-<div data-field-for="diploma,bachelor,bachelor-graduate,master,master-graduate,doctorate,doctorate-graduate,other"><label for="majorCurrent">التخصص الحالي</label><input id="majorCurrent" placeholder="التخصص"/></div>
-<div data-field-for="diploma,bachelor,master,doctorate,other"><label for="studyYear">السنة / المستوى الدراسي الحالي</label><input id="studyYear" placeholder="مثال: السنة الثانية"/></div>
-<div data-field-for="bachelor,master"><label for="credits">الساعات / الوحدات المكتسبة (اختياري)</label><input id="credits" placeholder="عدد الساعات"/></div>
-<div data-field-for="master,master-graduate,doctorate,doctorate-graduate"><label for="researchArea">المجال البحثي</label><input id="researchArea" placeholder="المجال البحثي (إن وجد)"/></div>
-<div data-field-for="doctorate,doctorate-graduate"><label for="researchTitle">عنوان البحث / الأطروحة</label><input id="researchTitle" placeholder="عنوان البحث"/></div>
-<div data-field-for="secondary-graduate"><label for="certificateNote">تفاصيل الشهادة الثانوية</label><textarea id="certificateNote" rows="2" placeholder="نظام الدرجات أو توضيح سنة الدفعة والشهادة."></textarea></div>
-</div></div>
-<div class="profile-common-fields"><h3>بيانات التقديم للمنح</h3><div class="row">
-<div><label for="major1">التخصص المستهدف</label><input id="major1" placeholder="التخصص الذي ترغب بدراسته"/></div>
-<div><label for="majors">تخصصات بديلة</label><input id="majors" placeholder="اختياري"/></div>
-<div><label for="english">مستوى اللغة الإنجليزية</label><select id="english"><option value="">اختر المستوى</option><option>مبتدئ (A1)</option><option>أساسي (A2)</option><option>متوسط (B1)</option><option>فوق المتوسط (B2)</option><option>متقدم (C1)</option><option>متقدم جداً (C2)</option><option>غير محدد</option></select></div>
-<div><label for="test">اختبار اللغة</label><select id="test"><option value="">اختر الحالة</option><option>لا أملك حالياً</option><option>IELTS</option><option>TOEFL</option><option>إعفاء أو بديل</option><option>اختبار آخر</option></select></div>
-<div><label for="sat">اختبار SAT</label><select id="sat"><option value="">اختر الحالة</option><option>لا أملك SAT</option><option>أملك SAT</option><option>غير مطلوب / غير متأكد</option></select></div>
-<div><label for="funding">نوع التمويل المطلوب</label><select id="funding"><option value="">اختر نوع التمويل</option><option>كامل: رسوم + سكن + معيشة</option><option>رسوم دراسية كاملة فقط</option><option>تمويل جزئي كخيار احتياطي</option></select></div>
-<div><label for="intake">سنة بدء الدراسة المستهدفة</label><input id="intake" placeholder="مثال: 2027"/></div>
-<div><label for="prep">السنة التحضيرية للغة</label><select id="prep"><option value="">اختر موقفك</option><option>أفضل أن تكون ممولة</option><option>مستعد حسب الشروط</option><option>لا أحتاجها</option></select></div>
-<div><label for="origin">بلد / مدينة الدراسة السابقة</label><input id="origin" placeholder="اختياري"/></div>
-</div><label for="extra">معلومات أكاديمية إضافية (اختياري)</label><textarea id="extra" rows="3" placeholder="تفاصيل أكاديمية ذات صلة بالمنح، دون الحاجة لمشاركة ظروف أو معلومات شخصية حساسة."></textarea></div>
-<div class="toolbar"><button class="primary" data-click="saveProfile">حفظ الملف الأكاديمي</button><button class="light" data-click="exportNotesReport">إنشاء ملخص رحلتي PDF</button></div><div class="hint" id="saved" aria-live="polite"></div>
-</div>
-<div class="notice">أدخل البيانات الأكاديمية المطلوبة فقط. لا تشارك كلمات المرور أو أرقام الهوية أو البيانات الحساسة.</div>
 </section>
 <!-- 12. DOCUMENTS CHECKLIST -->
 <section class="section" id="documents">
