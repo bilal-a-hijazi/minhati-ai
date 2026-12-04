@@ -40,7 +40,7 @@ const MAX_AUDIT_REQUEST_CHARS = 22000;
 const OPP_STORE_KEY = 'minhati_opportunities_v1';
 const CHECKLIST_STORE_KEY = 'minhati_checklists_v1';
 
-const fields = ['nationality','residence','origin','studyStage','level','currentQualification','institution','majorCurrent','studyYear','credits','researchArea','researchTitle','grade','cohort','gradyear','branch','major1','majors','english','test','sat','funding','intake','prep','certificateNote','extra'];
+const fields = ['nationality','residence','origin','studyStage','level','currentQualification','currentQualificationMaster','institution','majorCurrent','studyYear','credits','researchArea','researchTitle','grade','cohort','gradyear','gradyearMaster','branch','bachelorStatus','jobTitle','experienceLevel','experienceYears','skills','linkedin','portfolio','major1','majors','english','test','sat','funding','intake','prep','certificateNote','extra'];
 const docsList = ['جواز سفر أو وثيقة سفر سارية','شهادة الثانوية العامة','كشف علامات الثانوية','السيرة الذاتية الأكاديمية','رسالة الدافع','رسائل التوصية (إذا طُلبت)','إثبات اللغة أو طلب الإعفاء','إثباتات المشاريع والإنجازات'];
 const PROFILE_FIELDS = new Set(fields);
 const FILE_FIELDS = new Set(['motFile','cvFile','recFile']);
@@ -403,16 +403,9 @@ function loadProfile() {
 function updateProfileStageFields() {
   const stage = $('studyStage')?.value || '';
   const config = {
-    secondary: ['بيانات المرحلة الثانوية','أدخل بياناتك الحالية في المدرسة.','المعدل الحالي (%)','الصف / السنة الدراسية'],
-    'secondary-graduate': ['بيانات شهادة الثانوية','أدخل بيانات شهادة الثانوية التي حصلت عليها.','المعدل النهائي (%)','سنة الدفعة'],
-    diploma: ['بيانات الدبلوم','بيانات برنامج الدبلوم الحالي أو المكتمل.','المعدل التراكمي (%)','السنة / المستوى الدراسي الحالي'],
-    bachelor: ['بيانات البكالوريوس','بيانات دراستك الجامعية الحالية.','المعدل التراكمي (%)','السنة الدراسية الحالية'],
-    'bachelor-graduate': ['بيانات شهادة البكالوريوس','بيانات درجة البكالوريوس المكتملة.','المعدل النهائي (%)','سنة التخرج'],
-    master: ['بيانات الماجستير','بيانات برنامج الماجستير الحالي.','معدل الدرجة السابقة أو الحالي (اختياري)','السنة الدراسية الحالية'],
-    'master-graduate': ['بيانات شهادة الماجستير','بيانات درجة الماجستير المكتملة.','المعدل النهائي (%)','سنة التخرج'],
-    doctorate: ['بيانات الدكتوراه','بيانات برنامج الدكتوراه والمجال البحثي.','معدل الدرجة السابقة (اختياري)','السنة الدراسية الحالية'],
-    'doctorate-graduate': ['بيانات خريج الدكتوراه','بيانات الدرجة والأطروحة المكتملة.','المعدل النهائي (اختياري)','سنة التخرج'],
-    other: ['بيانات تعليمية أخرى','أدخل بيانات مؤهلك وفق نظامك التعليمي.','المعدل ونظامه','السنة / المستوى']
+    bachelor: ['ملف منح البكالوريوس','بياناتك المدرسية وهدفك من دراسة البكالوريوس.','معدل الثانوية (%)','سنة الدفعة'],
+    master: ['ملف منح الماجستير','مؤهلك الجامعي السابق واهتماماتك الأكاديمية والبحثية.','معدل البكالوريوس (%)','سنة التخرج'],
+    job: ['ملف التوظيف وفرص العمل','مؤهلك ومهاراتك وخبراتك المهنية والوظيفة المستهدفة.','المعدل (اختياري)','']
   };
   document.querySelectorAll('[data-field-for]').forEach(wrapper => {
     const visible = !!stage && wrapper.dataset.fieldFor.split(',').includes(stage);
@@ -420,11 +413,14 @@ function updateProfileStageFields() {
     wrapper.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = !visible; });
   });
   const c = config[stage];
-  if ($('stageFieldsTitle')) $('stageFieldsTitle').textContent = c ? c[0] : 'البيانات الأكاديمية';
-  if ($('stageFieldsDescription')) $('stageFieldsDescription').textContent = c ? c[1] : 'ستظهر هنا الحقول المناسبة لمرحلتك التعليمية.';
-  if ($('gradeLabel')) $('gradeLabel').textContent = c ? c[2] : 'المعدل (%)';
-  if ($('cohortLabel')) $('cohortLabel').textContent = c ? c[3] : 'الصف / سنة الدفعة';
-  if ($('profileStageHint')) $('profileStageHint').textContent = c ? c[1] : 'اختر مرحلتك التعليمية لعرض بياناتك الأكاديمية المناسبة.';
+  if ($('level')) $('level').value = stage === 'bachelor' ? 'بكالوريوس' : stage === 'master' ? 'ماجستير' : stage === 'job' ? 'التوظيف' : '';
+  if ($('stageFieldsTitle')) $('stageFieldsTitle').textContent = c ? c[0] : 'بياناتك الأساسية';
+  if ($('stageFieldsDescription')) $('stageFieldsDescription').textContent = c ? c[1] : 'اختر أحد المسارات الثلاثة لبدء إعداد ملفك.';
+  if ($('gradeLabel')) $('gradeLabel').textContent = c ? c[2] : 'معدل آخر مؤهل (%)';
+  if ($('cohortLabel')) $('cohortLabel').textContent = c ? c[3] : 'سنة الدفعة';
+  if ($('profileStageHint')) $('profileStageHint').textContent = c ? c[1] : 'بعد اختيار المسار، سنعرض فقط المعلومات اللازمة له.';
+  const card = $('profileFieldsGroup');
+  if (card) card.classList.toggle('is-stage-selected', !!stage);
 }
 function saveProfile() {
   if (!accountRequireWorkspaceAccess('profile')) return;
@@ -459,49 +455,38 @@ function autoSaveProfile() {
 }
 function renderProfile() {
   const p = profile();
-  const joinClean = (...parts) => parts.map(v => String(v || '').trim()).filter(Boolean).join(' · ') || 'غير محدد بعد';
-  const highSchool = joinClean(
-    p.branch,
-    p.grade ? p.grade + '%' : '',
-    p.cohort ? 'دفعة ' + p.cohort : '',
-    p.gradyear ? 'شهادة ' + p.gradyear : ''
-  );
-  $('profileSummary').innerHTML = [
-    ['الجنسية والإقامة', joinClean(p.nationality, p.residence)],
-    ['المؤهل الحالي', joinClean(p.currentQualification)],
-    ['الشهادة الثانوية', highSchool],
-    ['المرحلة والتخصص', joinClean(p.level, p.major1)],
-    ['اللغة والاختبارات', joinClean(p.english, p.test, p.sat)],
-    ['التمويل وسنة البدء', joinClean(p.funding, p.intake)]
-  ].map(x => `<div class="profile-line"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+  const track = p.studyStage === 'bachelor' ? 'منح البكالوريوس' : p.studyStage === 'master' ? 'منح الماجستير' : p.studyStage === 'job' ? 'التوظيف وفرص العمل' : 'لم يُحدد بعد';
+  const qualification = p.studyStage === 'master' ? p.currentQualificationMaster : p.currentQualification;
+  const summary = [
+    ['المسار', track],
+    ['الجنسية والإقامة', [p.nationality,p.residence].filter(Boolean).join(' · ') || 'غير محدد بعد'],
+    ['المؤهل / التخصص', [qualification,p.majorCurrent,p.branch].filter(Boolean).join(' · ') || 'غير محدد بعد'],
+    ['المعدل', p.grade ? p.grade + '%' : 'غير محدد بعد'],
+    ['الهدف', p.studyStage === 'job' ? (p.jobTitle || 'لم يُحدد بعد') : (p.major1 || 'لم يُحدد بعد')],
+    ['الخبرة', p.studyStage === 'job' ? (p.experienceLevel || 'غير محددة') : '—']
+  ];
+  const target = $('profileSummary');
+  if (target) target.innerHTML = summary.map(x => `<div class="profile-line"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
   updateSidebarGoal();
 }
-
 /* Optional explicit import from Profile to CV fields */
 function importProfileToCV() {
   if (!accountRequireWorkspaceAccess('profile')) return;
   const p = profile();
-  const targetVal = [p.level ? 'طالب متقدم لمرحلة ' + p.level : '', p.major1].filter(Boolean).join(' — ');
+  const isJob = p.studyStage === 'job';
+  const targetVal = [isJob ? p.jobTitle : (p.studyStage === 'master' ? 'متقدم لمنحة ماجستير' : 'متقدم لمنحة بكالوريوس'), p.major1, p.majorCurrent].filter(Boolean).join(' — ');
   if (!$('cvTarget').value.trim() && targetVal) $('cvTarget').value = targetVal;
-  const locVal = [p.origin, p.residence && p.residence !== p.origin ? p.residence : ''].filter(Boolean).join(' — ');
+  const locVal = [p.residence, p.origin].filter(Boolean).join(' — ');
   if (!$('cvLocation').value.trim() && locVal) $('cvLocation').value = locVal;
-  const eduLine = [
-    p.currentQualification,
-    p.branch ? `(${p.branch})` : '',
-    p.grade ? `المعدل: ${p.grade}%` : '',
-    p.cohort ? `دفعة ${p.cohort}` : '',
-    p.gradyear ? `إصدار الشهادة: ${p.gradyear}` : ''
-  ].filter(Boolean).join(' | ');
+  const qualification = p.studyStage === 'master' ? p.currentQualificationMaster : p.currentQualification;
+  const eduLine = [qualification,p.institution,p.majorCurrent,p.branch,p.grade ? 'المعدل: '+p.grade+'%' : '',p.gradyear || p.gradyearMaster].filter(Boolean).join(' | ');
   if (!$('cvEducation').value.trim() && eduLine) $('cvEducation').value = eduLine;
-  const langLine = [
-    'العربية: اللغة الأم',
-    p.english ? `الإنجليزية: ${p.english}` : ''
-  ].filter(Boolean).join(' | ');
+  if (isJob && p.skills && !$('cvSkills').value.trim()) $('cvSkills').value = p.skills;
+  const langLine = ['العربية: اللغة الأم',p.english ? 'الإنجليزية: '+p.english : ''].filter(Boolean).join(' | ');
   if (!$('cvLanguages').value.trim()) $('cvLanguages').value = langLine;
   saveFormState();
   toast('تم استيراد البيانات الأساسية إلى خانات السيرة الذاتية. راجعها وعدّلها قبل الإنشاء.');
 }
-
 /* ---------- Form State & Checklists Persistence ---------- */
 function collectFormState() {
   const state = {};
@@ -4453,8 +4438,8 @@ function accountRequireWorkspaceAccess(area = 'profile') {
     notice.style.display = 'block';
     notice.setAttribute('role', 'status');
     notice.innerHTML = isEn
-      ? '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">Account required</span><b>Sign in to continue using this feature</b><p>You can browse this section; adding, editing and saving information requires an account.</p></div><button type="button" class="workspace-auth-action" data-nav="account">Sign in / Create account <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>'
-      : '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">ميزة تتطلب حساباً</span><b>سجّل الدخول لمتابعة الاستخدام</b><p>يمكنك تصفّح هذا القسم، أما إضافة البيانات وتعديلها وحفظها واستخدام الأدوات فتتطلب تسجيل الدخول.</p></div><button type="button" class="workspace-auth-action" data-nav="account">تسجيل الدخول / إنشاء حساب <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>';
+      ? '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">Account required</span><b>Sign in to continue using this feature</b><p>Browse freely. Sign in to add, edit and save your information.</p></div><button type="button" class="workspace-auth-action" data-nav="account">Sign in / Create account <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>'
+      : '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">ميزة تتطلب حساباً</span><b>سجّل الدخول لمتابعة الاستخدام</b><p>تصفّح القسم بحرية. سجّل الدخول لإضافة بياناتك وتعديلها وحفظها.</p></div><button type="button" class="workspace-auth-action" data-nav="account">تسجيل الدخول / إنشاء حساب <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>';
     notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } else {
     toast(isEn ? 'Create an account or sign in to use this feature.' : 'أنشئ حساباً أو سجّل الدخول لاستخدام هذه الميزة.');
@@ -4473,8 +4458,8 @@ function accountApplyWorkspaceAccess() {
       notice.innerHTML = signedIn
         ? ''
         : (typeof currentUiLang !== 'undefined' && currentUiLang === 'en'
-          ? '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-eye"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">Preview mode</span><b>Explore this section before creating an account</b><p>You can browse the content and tools. To add personal information, edit documents, save progress or sync across devices, create an account or sign in.</p></div><button type="button" class="workspace-auth-action" data-nav="account">Sign in / Create account <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>'
-          : '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-eye"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">وضع المعاينة</span><b>تصفّح القسم قبل إنشاء حسابك</b><p>يمكنك مشاهدة المحتوى والتعرّف على الأدوات. لإضافة بياناتك أو تعديل مستنداتك أو حفظها ومزامنتها، سجّل الدخول أو أنشئ حساباً.</p></div><button type="button" class="workspace-auth-action" data-nav="account">تسجيل الدخول / إنشاء حساب <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>');
+          ? '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-eye"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">Preview mode</span><b>Explore this section before creating an account</b><p>Explore this section. Sign in to save your profile, edit documents and sync your progress.</p></div><button type="button" class="workspace-auth-action" data-nav="account">Sign in / Create account <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>'
+          : '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-eye"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">وضع المعاينة</span><b>تصفّح القسم قبل إنشاء حسابك</b><p>تصفّح الأدوات بحرية. سجّل الدخول لحفظ ملفك وتعديل مستنداتك ومزامنة تقدمك.</p></div><button type="button" class="workspace-auth-action" data-nav="account">تسجيل الدخول / إنشاء حساب <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>');
     }
     section.querySelectorAll('input, textarea').forEach(el => {
       if (id === 'profile') {
