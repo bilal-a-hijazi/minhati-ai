@@ -244,8 +244,7 @@ function customConfirm(message, title = 'تأكيد الإجراء') {
 const SUBPAGE_PARENT_MAP = {
   journey: 'opportunities',
   command: 'opportunities',
-  documents: 'profile',
-  sources: 'profile'
+  documents: 'profile'
 };
 
 function syncNavigationState(targetId) {
@@ -266,7 +265,7 @@ function syncNavigationState(targetId) {
   });
 }
 
-const MINHATI_PRIVATE_WORKSPACE_PAGES = new Set(['profile', 'documents', 'sources']);
+const MINHATI_PRIVATE_WORKSPACE_PAGES = new Set(['profile', 'documents']);
 const MINHATI_PENDING_WORKSPACE_KEY = 'minhati_pending_private_workspace_v1';
 
 function accountRestorePendingWorkspace() {
@@ -5758,7 +5757,7 @@ const CMDK_TOOLS = [
   { id: 'presentation', ar: 'استوديو العروض التقديمية', en: 'Presentation Studio', icon: 'presentation', cat: 'الذكاء' },
   { id: 'profile', ar: 'ملفي الأكاديمي', en: 'Academic Profile', icon: 'user', cat: 'الملف' },
   { id: 'documents', ar: 'قائمة تجهيز المستندات', en: 'Documents Checklist', icon: 'folder-check', cat: 'الملف' },
-  { id: 'sources', ar: 'مصادري الرسمية', en: 'Trusted Sources', icon: 'globe', cat: 'الملف' },
+  { id: 'sources', ar: 'مصادري الرسمية', en: 'Trusted Sources', icon: 'globe', cat: 'المصادر' },
   { id: 'quality', ar: 'دليل الجودة التنفيذي', en: 'Quality Playbook', icon: 'award', cat: 'الملف' },
   { id: 'account', ar: 'حسابي السحابي', en: 'Cloud Account', icon: 'shield', cat: 'الملف' }
 ];
