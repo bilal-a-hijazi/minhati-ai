@@ -1598,3 +1598,44 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .academic-profile-card .profile-stage-intro{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:18px 0 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2,rgba(120,130,150,.06))}.profile-stage-step{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800}.profile-stage-intro small{display:block;color:var(--muted);margin-top:3px}.profile-stage-hint{padding:11px 13px;margin:10px 0 18px;border-inline-start:3px solid var(--teal,#0d9488);border-radius:8px;background:var(--surface-2,rgba(120,130,150,.06));color:var(--muted);font-size:12px}.profile-stage-group,.profile-common-fields{padding:16px 0;border-top:1px solid var(--border);margin-top:12px}.profile-stage-group h3,.profile-common-fields h3{margin:0 0 6px;font-size:15px;color:var(--text,var(--navy))}.profile-stage-group[hidden]{display:none!important}
 
 .academic-profile-card [data-field-for][hidden]{display:none!important}
+
+/* Focused profile tracks: Bachelor, Master and Employment only */
+.academic-profile-card{padding:clamp(16px,2.5vw,26px)}
+.profile-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.profile-heading h2{margin:3px 0 5px}
+.profile-heading p{margin:0;max-width:680px;line-height:1.7}
+.profile-heading-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:var(--gold-soft);color:var(--gold-accent);border:1px solid rgba(217,119,6,.16)}
+.profile-track-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);align-items:center;gap:12px;padding:15px 16px;margin:18px 0 10px;border:1px solid var(--line-strong);border-radius:15px;background:var(--surface-alt)}
+.profile-track-title b{display:block;font-size:14px;color:var(--ink)}
+.profile-track-title small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.profile-track-select{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700}
+.profile-stage-hint{padding:10px 13px;margin:10px 0 16px;border-inline-start:3px solid var(--gold-accent);border-radius:9px;background:var(--gold-soft);color:var(--muted);font-size:12px;line-height:1.65}
+.profile-stage-group{padding:17px 0 4px;border-top:1px solid var(--line)}
+.profile-fields-heading h3{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.profile-fields-heading p{margin:0 0 14px;color:var(--muted);font-size:12px}
+.profile-stage-group [data-field-for][hidden]{display:none!important}
+.profile-extra-field{margin-top:14px}
+.profile-extra-field label{display:block;margin-bottom:6px;font-weight:700;font-size:12px}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.profile-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.profile-actions .icon{width:16px;height:16px}
+.workspace-auth-notice{align-items:center;gap:11px;padding:11px 13px;margin:0 0 12px;border-radius:13px;box-shadow:none}
+.workspace-auth-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+.workspace-auth-copy{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.workspace-auth-label{margin:0;font-size:9px}
+.workspace-auth-copy b{margin:0;font-size:12px}
+.workspace-auth-copy p{font-size:11px;line-height:1.45}
+.workspace-auth-action{min-height:36px;padding:7px 11px;border-radius:10px;font-size:11px}
+@media(max-width:640px){
+ .profile-heading{margin-bottom:13px}
+ .profile-heading-mark{width:36px;height:36px;flex-basis:36px}
+ .profile-track-panel{grid-template-columns:1fr;gap:9px;padding:12px}
+ .profile-track-select{min-height:43px}
+ .profile-actions{display:grid;grid-template-columns:1fr}
+ .workspace-auth-notice{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:10px}
+ .workspace-auth-copy{display:block}
+ .workspace-auth-label{margin-bottom:2px}
+ .workspace-auth-copy b{margin-bottom:2px}
+ .workspace-auth-copy p{font-size:10.5px}
+ .workspace-auth-action{grid-column:1/-1;width:100%;min-height:38px}
+}
