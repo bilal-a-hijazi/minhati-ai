@@ -381,8 +381,15 @@ function profile() {
 }
 function updateSidebarGoal() {
   const p = profile();
-  const track = p.studyStage === 'job' ? (p.jobTitle || 'التوظيف') : p.studyStage === 'master' ? 'ماجستير' : p.studyStage === 'bachelor' ? 'بكالوريوس' : '';
-  const text = [track, p.studyStage === 'job' ? '' : p.major1, p.studyStage === 'job' ? '' : p.intake].filter(Boolean).join(' · ') || 'حدد هدفك في الملف الشخصي';
+  const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
+  const track = p.studyStage === 'job'
+    ? (p.jobTitle || (isEn ? 'Employment' : 'التوظيف'))
+    : p.studyStage === 'master'
+      ? (isEn ? "Master's" : 'ماجستير')
+      : p.studyStage === 'bachelor'
+        ? (isEn ? "Bachelor's" : 'بكالوريوس') : '';
+  const fallback = isEn ? 'Set your goal in your profile' : 'حدد هدفك في الملف الشخصي';
+  const text = [track, p.studyStage === 'job' ? '' : p.major1, p.studyStage === 'job' ? '' : p.intake].filter(Boolean).join(' · ') || fallback;
   if ($('sidebarGoalText')) $('sidebarGoalText').textContent = text;
 }
 function loadProfile() {
@@ -410,10 +417,17 @@ function loadProfile() {
 }
 function updateProfileStageFields() {
   const stage = $('studyStage')?.value || '';
+  const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   const config = {
-    bachelor: ['ملف منح البكالوريوس','بياناتك المدرسية وهدفك من دراسة البكالوريوس.','معدل الثانوية (%)','سنة الدفعة'],
-    master: ['ملف منح الماجستير','مؤهلك الجامعي السابق واهتماماتك الأكاديمية والبحثية.','معدل البكالوريوس (%)','سنة التخرج'],
-    job: ['ملف التوظيف وفرص العمل','مؤهلك ومهاراتك وخبراتك المهنية والوظيفة المستهدفة.','المعدل (اختياري)','']
+    bachelor: isEn
+      ? ["Bachelor's Scholarship Profile",'Your secondary-school record and target undergraduate study.','High-school GPA (%)','Graduation cohort']
+      : ['ملف منح البكالوريوس','بياناتك المدرسية وهدفك من دراسة البكالوريوس.','معدل الثانوية (%)','سنة الدفعة'],
+    master: isEn
+      ? ["Master's Scholarship Profile",'Your previous university qualification and academic or research interests.',"Bachelor's GPA (%)",'Graduation year']
+      : ['ملف منح الماجستير','مؤهلك الجامعي السابق واهتماماتك الأكاديمية والبحثية.','معدل البكالوريوس (%)','سنة التخرج'],
+    job: isEn
+      ? ['Employment Profile','Your qualification, skills, experience and target role.','GPA (optional)','']
+      : ['ملف التوظيف وفرص العمل','مؤهلك ومهاراتك وخبراتك المهنية والوظيفة المستهدفة.','المعدل (اختياري)','']
   };
   document.querySelectorAll('[data-field-for]').forEach(wrapper => {
     const visible = !!stage && wrapper.dataset.fieldFor.split(',').includes(stage);
@@ -422,11 +436,11 @@ function updateProfileStageFields() {
   });
   const c = config[stage];
   if ($('level')) $('level').value = stage === 'bachelor' ? 'بكالوريوس' : stage === 'master' ? 'ماجستير' : stage === 'job' ? 'التوظيف' : '';
-  if ($('stageFieldsTitle')) $('stageFieldsTitle').textContent = c ? c[0] : 'بياناتك الأساسية';
-  if ($('stageFieldsDescription')) $('stageFieldsDescription').textContent = c ? c[1] : 'اختر أحد المسارات الثلاثة لبدء إعداد ملفك.';
-  if ($('gradeLabel')) $('gradeLabel').textContent = c ? c[2] : 'معدل آخر مؤهل (%)';
-  if ($('cohortLabel')) $('cohortLabel').textContent = c ? c[3] : 'سنة الدفعة';
-  if ($('profileStageHint')) $('profileStageHint').textContent = c ? c[1] : 'بعد اختيار المسار، سنعرض فقط المعلومات اللازمة له.';
+  if ($('stageFieldsTitle')) $('stageFieldsTitle').textContent = c ? c[0] : (isEn ? 'Your profile details' : 'بياناتك الأساسية');
+  if ($('stageFieldsDescription')) $('stageFieldsDescription').textContent = c ? c[1] : (isEn ? 'Choose one of the three tracks to get started.' : 'اختر أحد المسارات الثلاثة لبدء إعداد ملفك.');
+  if ($('gradeLabel')) $('gradeLabel').textContent = c ? c[2] : (isEn ? 'Latest qualification GPA (%)' : 'معدل آخر مؤهل (%)');
+  if ($('cohortLabel')) $('cohortLabel').textContent = c ? c[3] : (isEn ? 'Graduation cohort' : 'سنة الدفعة');
+  if ($('profileStageHint')) $('profileStageHint').textContent = c ? c[1] : (isEn ? 'Choose a track to display only the relevant fields.' : 'بعد اختيار المسار، سنعرض فقط المعلومات اللازمة له.');
   const card = $('profileFieldsGroup');
   if (card) card.classList.toggle('is-stage-selected', !!stage);
 }
@@ -463,15 +477,23 @@ function autoSaveProfile() {
 }
 function renderProfile() {
   const p = profile();
-  const track = p.studyStage === 'bachelor' ? 'منح البكالوريوس' : p.studyStage === 'master' ? 'منح الماجستير' : p.studyStage === 'job' ? 'التوظيف وفرص العمل' : 'لم يُحدد بعد';
+  const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
+  const unknown = isEn ? 'Not provided' : 'غير محدد بعد';
+  const track = p.studyStage === 'bachelor'
+    ? (isEn ? "Bachelor's Scholarships" : 'منح البكالوريوس')
+    : p.studyStage === 'master'
+      ? (isEn ? "Master's Scholarships" : 'منح الماجستير')
+      : p.studyStage === 'job'
+        ? (isEn ? 'Employment' : 'التوظيف وفرص العمل')
+        : (isEn ? 'Not selected' : 'لم يُحدد بعد');
   const qualification = p.studyStage === 'master' ? p.currentQualificationMaster : p.currentQualification;
   const summary = [
-    ['المسار', track],
-    ['الجنسية والإقامة', [p.nationality,p.residence].filter(Boolean).join(' · ') || 'غير محدد بعد'],
-    ['المؤهل / التخصص', [qualification,p.majorCurrent,p.branch].filter(Boolean).join(' · ') || 'غير محدد بعد'],
-    ['المعدل', p.grade ? p.grade + '%' : 'غير محدد بعد'],
-    ['الهدف', p.studyStage === 'job' ? (p.jobTitle || 'لم يُحدد بعد') : (p.major1 || 'لم يُحدد بعد')],
-    ['الخبرة', p.studyStage === 'job' ? (p.experienceLevel || 'غير محددة') : '—']
+    [isEn ? 'Track' : 'المسار', track],
+    [isEn ? 'Nationality & Residence' : 'الجنسية والإقامة', [p.nationality,p.residence].filter(Boolean).join(' · ') || unknown],
+    [isEn ? 'Qualification / Field' : 'المؤهل / التخصص', [qualification,p.majorCurrent,p.branch].filter(Boolean).join(' · ') || unknown],
+    [isEn ? 'GPA' : 'المعدل', p.grade ? p.grade + '%' : unknown],
+    [isEn ? 'Goal' : 'الهدف', p.studyStage === 'job' ? (p.jobTitle || unknown) : (p.major1 || unknown)],
+    [isEn ? 'Experience' : 'الخبرة', p.studyStage === 'job' ? (p.experienceLevel || unknown) : '—']
   ];
   const target = $('profileSummary');
   if (target) target.innerHTML = summary.map(x => `<div class="profile-line"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
