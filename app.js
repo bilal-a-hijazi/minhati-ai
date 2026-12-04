@@ -35,8 +35,8 @@ function loadExternalLibrary(name) {
 const $ = id => document.getElementById(id);
 const svgIcon = (name, cls = 'icon-sm') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#ico-${name}"></use></svg>`;
 const DEFAULT_WORKER = 'https://minhati-ai-worker-v2.bilal00un.workers.dev';
-const MAX_AI_REQUEST_CHARS = 24000;
-const MAX_AUDIT_REQUEST_CHARS = 14000;
+const MAX_AI_REQUEST_CHARS = 10000;
+const MAX_AUDIT_REQUEST_CHARS = 9000;
 const OPP_STORE_KEY = 'minhati_opportunities_v1';
 const CHECKLIST_STORE_KEY = 'minhati_checklists_v1';
 
@@ -2402,7 +2402,7 @@ async function generateSingle(kind) {
    - LANGUAGE SKILLS (وفق الإطار الأوروبي المرجعي الموحد CEFR: اذكر Mother tongue(s) أولاً، ثم Other language(s) بمستوى CEFR الحقيقي الذي أدخله المستخدم فقط: Listening, Reading, Spoken interaction, Spoken production, Writing — وإذا لم يحدد المستخدم تفصيل المهارات فاكتب المستوى العام الصادق دون اختلاق مستويات فرعية).
    - DIGITAL SKILLS (المهارات الرقمية والتقنية والأدوات الحقيقية التي أدخلها المستخدم).
    - HONOURS AND AWARDS / CERTIFICATIONS (الجوائز والدورات حسب حقيقتها دون تحويل دورة إلى اعتماد مهني).
-2) التنسيق: نص منظم وواضح بعناوين Europass القياسية، متوافق مع القراءة الآلية (ATS) والبشرية، خالٍ من الحشو والمبالغات، وبالتزام تام بالحقائق المدخلة فقط. الطول المستهدف: ${$('cvLength').value === '1' ? 'صفحة واحدة مركزة إذا كانت المعلومات تكفي دون حذف ما هو مهم' : 'حتى صفحتين وفق معيار Europass للمنح الأوروبية'}.`
+2) التنسيق: نص منظم وواضح بعناوين Europass القياسية، متوافق مع القراءة الآلية (ATS) والبشرية، خالٍ من الحشو والمبالغات، وبالتزام تام بالحقائق المدخلة فقط. الطول المستهدف: ${$('cvLength').value === '1' ? 'صفحة واحدة مركزة بحد أقصى يقارب 400 كلمة، مع دمج المعلومات المتشابهة وحذف التكرار والإبقاء على الحقائق الأساسية فقط إذا كان ذلك لا يحذف معلومة مهمة' : 'حتى صفحتين وفق معيار Europass للمنح الأوروبية'}.`
       : `قواعد إعداد السيرة الذاتية (النظام الدولي / الأمريكي المختصر ATS): خصّص المحتوى للفرصة، واستخدم عناوين واضحة وتنسيقاً بسيطاً يسهل قراءته. لنسخة ATS فضّل عموداً واحداً وتجنب الجداول ومربعات النص والصور والرسوم، لكن اتبع تعليمات الجهة بشأن نوع الملف. رتّب الأقسام بحسب صلتها، واستخدم الترتيب الزمني العكسي غالباً. اجعل الملخص اختيارياً وموجزاً إذا أضاف قيمة. صغ النقاط بفعل واضح + دورك وسياق العمل + نتيجة حقيقية؛ استخدم STAR داخلياً دون عناوينه. وضّح حجم الفريق ومساهمتك الفردية دون تضخيم. صنّف الدورات تدريباً والشهادات حسب حقيقتها، واختر ما هو ذو صلة دون حد عددي ثابت. اكتب مستوى اللغة بصدق ولا تستنتج CEFR أو تفرض عتبة عامة على Fluent/Proficient. احذف الأقسام الفارغة، ولا تخترع أي بيانات. الطول المستهدف: ${$('cvLength').value === '1' ? 'صفحة واحدة إذا كانت المعلومات تكفي دون حذف ما هو مهم' : 'حتى صفحتين عند الحاجة إلى محتوى ذي صلة'}.`);
 
     const prompt = `${letterLanguageRule(language)}
@@ -2622,9 +2622,10 @@ async function downloadCVDocx() {
     const paper = holder.querySelector('.cv-paper');
     const rtl = /[\u0600-\u06FF]/.test(text), align = rtl ? AlignmentType.RIGHT : AlignmentType.LEFT;
     const isEuro = ($('cvTemplate')?.value || 'standard') === 'europass';
+    const isOnePage = $('cvLength')?.value === '1';
     const paras = [];
-    const run = (v, o = {}) => new TextRun({ text: String(v || ''), font: 'Arial', size: 20, ...o });
-    const para = (c, o = {}) => new Paragraph({ children: Array.isArray(c) ? c : [run(c)], alignment: align, bidirectional: rtl, spacing: { after: 70, line: 276 }, ...o });
+    const run = (v, o = {}) => new TextRun({ text: String(v || ''), font: 'Arial', size: isOnePage ? 18 : 20, ...o });
+    const para = (c, o = {}) => new Paragraph({ children: Array.isArray(c) ? c : [run(c)], alignment: align, bidirectional: rtl, spacing: { after: isOnePage ? 25 : 70, line: isOnePage ? 235 : 276 }, ...o });
 
     const h1 = paper.querySelector('.cv-head h1');
     if (h1) paras.push(new Paragraph({ children: [run(h1.textContent.trim(), { bold: true, size: 34, color: isEuro ? '003399' : '111111' })], alignment: AlignmentType.CENTER, bidirectional: rtl, spacing: { after: 70 } }));
@@ -2635,7 +2636,7 @@ async function downloadCVDocx() {
 
     for (const sec of paper.querySelectorAll('.cv-section')) {
       const h2 = sec.querySelector(':scope > h2');
-      if (h2) paras.push(new Paragraph({ children: [run(h2.textContent.trim(), { bold: true, size: 22, color: isEuro ? '003399' : '111111' })], alignment: align, bidirectional: rtl, spacing: { before: 190, after: 90 }, border: { bottom: { style: BorderStyle.SINGLE, size: 5, color: isEuro ? '003399' : '333333', space: 4 } } }));
+      if (h2) paras.push(new Paragraph({ children: [run(h2.textContent.trim(), { bold: true, size: 22, color: isEuro ? '003399' : '111111' })], alignment: align, bidirectional: rtl, spacing: { before: isOnePage ? 75 : 190, after: isOnePage ? 35 : 90 }, border: { bottom: { style: BorderStyle.SINGLE, size: 5, color: isEuro ? '003399' : '333333', space: 4 } } }));
       for (const ch of [...sec.children]) {
         if (ch.tagName === 'H2') continue;
         if (ch.classList.contains('cv-entry')) {
@@ -2643,17 +2644,17 @@ async function downloadCVDocx() {
           const date = ch.querySelector('.cv-entry-date')?.textContent.trim() || '';
           const runs = [run(title, { bold: true })];
           if (date) { runs.push(run('\t')); runs.push(run(date, { bold: true, size: 18 })); }
-          paras.push(para(runs, { spacing: { before: 55, after: 35 }, keepNext: true, tabStops: [{ type: rtl ? TabStopType.LEFT : TabStopType.RIGHT, position: 9000 }] }));
+          paras.push(para(runs, { spacing: { before: isOnePage ? 20 : 55, after: isOnePage ? 15 : 35 }, keepNext: true, tabStops: [{ type: rtl ? TabStopType.LEFT : TabStopType.RIGHT, position: 9000 }] }));
           for (const m of ch.querySelectorAll('.cv-entry-meta')) paras.push(para(run(m.textContent.trim(), { size: 18 }), { spacing: { after: 25 } }));
-          for (const li of ch.querySelectorAll('ul > li')) paras.push(new Paragraph({ children: [run(li.textContent.trim())], alignment: align, bidirectional: rtl, bullet: { indent: 360 }, indent: { hanging: 180 }, spacing: { after: 35, line: 276 } }));
+          for (const li of ch.querySelectorAll('ul > li')) paras.push(new Paragraph({ children: [run(li.textContent.trim())], alignment: align, bidirectional: rtl, bullet: { indent: 360 }, indent: { hanging: 180 }, spacing: { after: isOnePage ? 12 : 35, line: isOnePage ? 235 : 276 } }));
         } else if (ch.tagName === 'UL') {
           for (const li of ch.querySelectorAll(':scope > li')) paras.push(new Paragraph({ children: [run(li.textContent.trim())], alignment: align, bidirectional: rtl, bullet: { indent: 360 }, indent: { hanging: 180 }, spacing: { after: 35, line: 276 } }));
         } else if (ch.tagName === 'P') {
-          const val = ch.textContent.trim(); if (val) paras.push(para(val, { spacing: { after: 65, line: 290 } }));
+          const val = ch.textContent.trim(); if (val) paras.push(para(val, { spacing: { after: isOnePage ? 20 : 65, line: isOnePage ? 235 : 290 } }));
         }
       }
     }
-    const doc = new Document({ sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 850, right: 900, bottom: 850, left: 900 } } }, children: paras }] });
+    const doc = new Document({ sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: isOnePage ? { top: 520, right: 650, bottom: 520, left: 650 } : { top: 850, right: 900, bottom: 850, left: 900 } } }, children: paras }] });
     const blob = await Packer.toBlob(doc), url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = ((h1?.textContent || 'CV').trim().replace(/[^\p{L}\p{N}-]+/gu, '-') || 'CV') + '.docx';
     document.body.appendChild(a); a.click(); a.remove();
@@ -2669,7 +2670,8 @@ function printCV() {
   const w = window.open('', '_blank');
   if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة وحفظ PDF.'); return; }
   const printLang = $('cvLanguage').value === 'ar' || /[\u0600-\u06FF]/.test(text) ? 'ar' : 'en';
-  const css = `@page{size:A4 portrait;margin:15mm 16mm}body{margin:0;background:#fff;color:#111;font:10pt/1.38 Arial,sans-serif}.cv-head{text-align:center}.cv-paper h1{font-size:22pt;margin:0 0 5px}.cv-target{font-size:10pt;font-weight:600;margin:0 0 4px}.cv-contact{font-size:9pt;margin:0 0 13px}.cv-section{margin-top:11px}.cv-section h2{font-size:11pt;border-bottom:1px solid #333;padding-bottom:3px;margin:0 0 6px;text-transform:uppercase}.cv-entry{margin-bottom:7px;break-inside:avoid}.cv-entry-head{display:flex;justify-content:space-between;gap:8px}.cv-entry-title{font-weight:700;margin:0}.cv-entry-date{font-size:9pt}.cv-entry-meta{font-size:9.5pt;margin:0 0 3px}ul{margin:3px 0 5px;padding-inline-start:20px}p{margin:2px 0 4px;white-space:pre-wrap}.cv-paper-europass{border-top:7px solid #003399;padding-top:24px}.cv-paper-europass .cv-head{text-align:left;border-bottom:2px solid #d6e2f5;padding:0 0 12px;margin-bottom:12px}.cv-paper-europass h1{color:#003399}.cv-paper-europass .cv-target{color:#244b82}.cv-paper-europass .cv-contact{color:#34445f}.cv-paper-europass .cv-section h2{color:#003399;border-bottom:1px solid #8ba9d8;letter-spacing:.35px}.cv-paper-europass .cv-entry-date{color:#315a91}`;
+  const isOnePage = $('cvLength')?.value === '1';
+  const css = `@page{size:A4 portrait;margin:${isOnePage ? '9mm 11mm' : '15mm 16mm'}}body{margin:0;background:#fff;color:#111;font:${isOnePage ? '9pt/1.22' : '10pt/1.38'} Arial,sans-serif}.cv-head{text-align:center}.cv-paper h1{font-size:22pt;margin:0 0 5px}.cv-target{font-size:10pt;font-weight:600;margin:0 0 4px}.cv-contact{font-size:9pt;margin:0 0 13px}.cv-section{margin-top:11px}.cv-section h2{font-size:11pt;border-bottom:1px solid #333;padding-bottom:3px;margin:0 0 6px;text-transform:uppercase}.cv-entry{margin-bottom:7px;break-inside:avoid}.cv-entry-head{display:flex;justify-content:space-between;gap:8px}.cv-entry-title{font-weight:700;margin:0}.cv-entry-date{font-size:9pt}.cv-entry-meta{font-size:9.5pt;margin:0 0 3px}ul{margin:3px 0 5px;padding-inline-start:20px}p{margin:2px 0 4px;white-space:pre-wrap}.cv-paper-europass{border-top:7px solid #003399;padding-top:24px}.cv-paper-europass .cv-head{text-align:left;border-bottom:2px solid #d6e2f5;padding:0 0 12px;margin-bottom:12px}.cv-paper-europass h1{color:#003399}.cv-paper-europass .cv-target{color:#244b82}.cv-paper-europass .cv-contact{color:#34445f}.cv-paper-europass .cv-section h2{color:#003399;border-bottom:1px solid #8ba9d8;letter-spacing:.35px}.cv-paper-europass .cv-entry-date{color:#315a91}`;
   w.document.open();
   w.document.write(`<!doctype html><html lang="${printLang}"><head><meta charset="utf-8"><title>Curriculum Vitae</title><style>${css}</style></head><body>${markup}</body></html>`);
   w.document.close(); w.focus();
