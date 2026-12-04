@@ -40,7 +40,7 @@ const MAX_AUDIT_REQUEST_CHARS = 22000;
 const OPP_STORE_KEY = 'minhati_opportunities_v1';
 const CHECKLIST_STORE_KEY = 'minhati_checklists_v1';
 
-const fields = ['nationality','residence','origin','level','currentQualification','grade','cohort','gradyear','branch','major1','majors','english','test','sat','funding','intake','prep','certificateNote','extra'];
+const fields = ['nationality','residence','origin','studyStage','level','currentQualification','institution','majorCurrent','studyYear','credits','researchArea','researchTitle','grade','cohort','gradyear','branch','major1','majors','english','test','sat','funding','intake','prep','certificateNote','extra'];
 const docsList = ['جواز سفر أو وثيقة سفر سارية','شهادة الثانوية العامة','كشف علامات الثانوية','السيرة الذاتية الأكاديمية','رسالة الدافع','رسائل التوصية (إذا طُلبت)','إثبات اللغة أو طلب الإعفاء','إثباتات المشاريع والإنجازات'];
 const PROFILE_FIELDS = new Set(fields);
 const FILE_FIELDS = new Set(['motFile','cvFile','recFile']);
@@ -376,7 +376,7 @@ document.querySelectorAll('.sidebar .nav button').forEach(b => b.addEventListene
 /* ---------- Profile Management ---------- */
 function profile() {
   const p = {};
-  fields.forEach(k => { p[k] = $(k).value; });
+  fields.forEach(k => { const el = $(k); p[k] = el ? el.value : ''; });
   return p;
 }
 function updateSidebarGoal() {
@@ -388,6 +388,7 @@ function loadProfile() {
   // Never expose a previous account's locally cached personal details to a signed-out visitor.
   if (!accountUser) {
     fields.forEach(k => { if ($(k)) $(k).value = ''; });
+    updateProfileStageFields();
     updateSidebarGoal();
     return;
   }
@@ -396,7 +397,30 @@ function loadProfile() {
     // Restore only values saved by this student; never inject sample identity or academic data.
     fields.forEach(k => { if (p[k] !== undefined && $(k)) $(k).value = p[k]; });
   }
+  updateProfileStageFields();
   updateSidebarGoal();
+}
+function updateProfileStageFields() {
+  const stage = $('studyStage')?.value || '';
+  const labels = {
+    secondary: ['بيانات المرحلة الثانوية','أدخل بياناتك الحالية في المدرسة.'],
+    'secondary-graduate': ['بيانات خريج الثانوية','أدخل بيانات شهادة الثانوية التي حصلت عليها.'],
+    diploma: ['بيانات الدبلوم','أدخل بيانات برنامج الدبلوم الحالي أو المكتمل.'],
+    bachelor: ['بيانات البكالوريوس','أدخل بيانات دراستك الجامعية الحالية.'],
+    'bachelor-graduate': ['بيانات خريج البكالوريوس','أدخل بيانات درجة البكالوريوس المكتملة.'],
+    master: ['بيانات الماجستير','أدخل بيانات برنامج الماجستير الحالي.'],
+    'master-graduate': ['بيانات خريج الماجستير','أدخل بيانات درجة الماجستير المكتملة.'],
+    doctorate: ['بيانات الدكتوراه','أدخل بيانات برنامج الدكتوراه والبحث.'],
+    'doctorate-graduate': ['بيانات خريج الدكتوراه','أدخل بيانات الدرجة والأطروحة.'],
+    other: ['بيانات تعليمية أخرى','أدخل بيانات مؤهلك وفق نظامك التعليمي.']
+  };
+  document.querySelectorAll('[data-profile-stage]').forEach(group => {
+    const visible = !!stage && group.dataset.profileStage === stage;
+    group.hidden = !visible;
+    group.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = !visible; });
+  });
+  const hint = $('profileStageHint');
+  if (hint) hint.textContent = stage ? (labels[stage]?.[1] || 'أكمل بياناتك الأكاديمية المناسبة لمرحلتك.') : 'اختر مرحلتك التعليمية لعرض بياناتك الأكاديمية المناسبة.';
 }
 function saveProfile() {
   if (!accountRequireWorkspaceAccess('profile')) return;
@@ -4789,6 +4813,7 @@ document.addEventListener('visibilitychange', () => {
 
 function initApp() {
   loadProfile();
+  $('studyStage')?.addEventListener('change', () => { updateProfileStageFields(); autoSaveProfile(); });
   loadFormState();
   loadAISettings();
   accountInit();
