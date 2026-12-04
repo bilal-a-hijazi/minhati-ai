@@ -36,7 +36,7 @@ const $ = id => document.getElementById(id);
 const svgIcon = (name, cls = 'icon-sm') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#ico-${name}"></use></svg>`;
 const DEFAULT_WORKER = 'https://minhati-ai-worker-v2.bilal00un.workers.dev';
 const MAX_AI_REQUEST_CHARS = 10000;
-const MAX_AUDIT_REQUEST_CHARS = 9000;
+const MAX_AUDIT_REQUEST_CHARS = 10500;
 const OPP_STORE_KEY = 'minhati_opportunities_v1';
 const CHECKLIST_STORE_KEY = 'minhati_checklists_v1';
 
@@ -2239,7 +2239,7 @@ REVIEW_NOTES:
 [ملاحظات بالعربية عن التصحيحات والنواقص التي تحتاج تأكيداً، أو: لا توجد ملاحظات إضافية]`;
   const user = `SOURCE_FACTS:\n${sourceFacts}\n\nDRAFT_TO_AUDIT:\n${draft}`;
   if ((auditPrompt + '\n' + user).length > MAX_AUDIT_REQUEST_CHARS) {
-    throw new Error('المدخلات والمسودة أطول من الحد المتاح للتدقيق الآلي.');
+    throw new Error('حجم البيانات الأصلية والمسودة يتجاوز السعة الآمنة للتدقيق الآلي حتى بعد ضغط التنسيق. لم تُحذف أي معلومات ولم تُستبدل المسودة.');
   }
   const result = await aiCall([
     { role: 'system', content: 'أنت مدقق حقائق صارم لمستندات التقديم. لا تنشئ معلومات ولا تستخدم سياقاً سابقاً.' },
@@ -2429,7 +2429,7 @@ ${source || 'استخدم البيانات المنظمة أعلاه.'}
     $(prefix + 'Output').value = draft;
     $(prefix + 'Research').innerHTML = '<div class="notice info">تم إنشاء المسودة. جارٍ التدقيق الواقعي المستقل مقابل مدخلات هذا الطلب...</div>';
 
-    const sourceFacts = JSON.stringify(isMot ? { documentType: kindText, language, scholarship, country, university, requirements, notes, source } : { documentType: kindText, language, scholarship, country, university, requirements, notes, source, structuredFields }, null, 2);
+    const sourceFacts = JSON.stringify(isMot ? { documentType: kindText, language, scholarship, country, university, requirements, notes, source } : { documentType: kindText, language, scholarship, country, university, requirements, notes, source, structuredFields });
     const auditNotes = []; if (first.notes) auditNotes.push(first.notes);
     let auditWarning = '';
 
