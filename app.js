@@ -646,6 +646,7 @@ function setDocsTrack(track) {
 }
 
 function openDocStudio(page, track) {
+  if (!accountRequireWorkspaceAccess('documents')) return;
   showPage(page);
   if (page === 'cv' && typeof setCVType === 'function') {
     setCVType(track);
