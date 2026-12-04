@@ -1562,3 +1562,34 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
     line-height: 1.25;
   }
 }
+
+/* Private workspace preview banner — scoped only to Profile and Documents */
+.workspace-auth-notice {
+  display:flex; align-items:center; gap:14px; padding:14px 16px; margin:0 0 16px;
+  border:1px solid rgba(217,119,6,.22); border-radius:16px;
+  background:linear-gradient(115deg,var(--surface) 0%,var(--gold-soft) 100%);
+  color:var(--ink); box-shadow:var(--shadow-xs);
+}
+.workspace-auth-icon {
+  width:42px; height:42px; flex:0 0 42px; display:inline-flex; align-items:center; justify-content:center;
+  border-radius:13px; color:var(--gold-accent); background:var(--surface); border:1px solid rgba(217,119,6,.2);
+}
+.workspace-auth-copy { min-width:0; flex:1; }
+.workspace-auth-label { display:block; margin-bottom:3px; color:var(--gold-accent); font-size:10px; font-weight:800; letter-spacing:.07em; }
+.workspace-auth-copy b { display:block; color:var(--ink); font-size:13px; font-weight:800; margin-bottom:3px; }
+.workspace-auth-copy p { margin:0; color:var(--muted); font-size:12px; line-height:1.65; }
+.workspace-auth-action {
+  min-height:40px; padding:9px 13px; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  flex:0 0 auto; border:0; border-radius:11px; background:var(--navy); color:#fff;
+  font-size:12px; font-weight:800; white-space:nowrap; box-shadow:var(--shadow-xs);
+}
+.workspace-auth-action:hover { background:var(--primary-hover); transform:translateY(-1px); }
+.workspace-subtabs-profile { grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:16px; }
+@media (max-width:640px) {
+  .workspace-auth-notice { align-items:flex-start; flex-wrap:wrap; gap:10px; padding:12px; }
+  .workspace-auth-icon { width:36px; height:36px; flex-basis:36px; }
+  .workspace-auth-copy { flex:1 1 calc(100% - 50px); }
+  .workspace-auth-action { width:100%; min-height:42px; }
+  .workspace-subtabs-profile { gap:5px; padding:5px; }
+  .workspace-subtabs-profile button { min-height:42px; padding:8px 6px; gap:6px; font-size:12px; }
+}
