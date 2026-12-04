@@ -336,7 +336,8 @@
       <div class="nav-group">
         <div class="nav-group-label">الملف والنظام</div>
         <nav class="nav">
-          <button data-page="profile" title="ملفي ومستنداتي"><span class="ico tint-indigo"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span class="nav-label">ملفي ومستنداتي</span></button>
+          <button data-page="profile" title="ملفي الشخصي"><span class="ico tint-indigo"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span class="nav-label">ملفي الشخصي</span></button>
+          <button data-page="documents" title="مستنداتي"><span class="ico tint-indigo"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg></span><span class="nav-label">مستنداتي</span></button>
           <button data-page="quality" title="دليل الجودة"><span class="ico tint-indigo"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></span><span class="nav-label">دليل الجودة</span></button>
           <button data-page="account" title="حسابي والحفظ السحابي"><span class="ico tint-indigo"><svg aria-hidden="true" class="icon"><use href="#ico-shield"></use></svg></span><span class="nav-label">حسابي السحابي</span></button>
         </nav>
@@ -1289,10 +1290,14 @@
 </section>
 <!-- 11. PROFILE -->
 <section class="section" id="profile">
+<div class="workspace-subtabs workspace-subtabs-profile" role="tablist" aria-label="أقسام ملف الطالب">
+<button type="button" class="active" data-subtab="profile" data-nav="profile" aria-selected="true"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg><span>ملفي الشخصي</span></button>
+<button type="button" data-subtab="documents" data-nav="documents" aria-selected="false"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg><span>مستنداتي</span></button>
+</div>
 <div class="notice warning workspace-auth-notice" id="profileAuthNotice" style="display:none"></div>
 <div class="card">
-<div class="section-kicker">ACADEMIC PROFILE</div>
-<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg>ملفي الأكاديمي</h2>
+<div class="section-kicker">PERSONAL PROFILE</div>
+<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg>ملفي الشخصي</h2>
 <p class="muted">تُحفظ التعديلات تلقائياً وتُستخدم لتحديث هدف البحث وتحليل الأهلية ومساعدة البحث.</p>
 <div class="row">
 <div><label>الجنسية</label><input id="nationality" placeholder="أدخل الجنسية"/></div>
@@ -1325,10 +1330,14 @@
 </section>
 <!-- 12. DOCUMENTS CHECKLIST -->
 <section class="section" id="documents">
+<div class="workspace-subtabs workspace-subtabs-profile" role="tablist" aria-label="أقسام ملف الطالب">
+<button type="button" data-subtab="profile" data-nav="profile" aria-selected="false"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg><span>ملفي الشخصي</span></button>
+<button type="button" class="active" data-subtab="documents" data-nav="documents" aria-selected="true"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg><span>مستنداتي</span></button>
+</div>
 <div class="notice warning workspace-auth-notice" id="documentsAuthNotice" style="display:none"></div>
 <div class="card">
 <div class="section-kicker">READINESS CHECKLIST</div>
-<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg>قائمة تجهيز المستندات</h2>
+<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg>مستنداتي</h2>
 <p class="muted">تابع جاهزية وثائقك الأساسية، أضف مستنداتك الخاصة، وانتقل مباشرة لاستوديوهات الإنشاء.</p>
 <div aria-label="اختر مسار المستندات" class="cv-type-picker" role="group">
   <button aria-pressed="true" class="cv-type-btn active" data-docs-track="bachelor" data-click="setDocsTrack" data-args="[&quot;bachelor&quot;]" type="button">
@@ -2755,7 +2764,8 @@ $$الصق الرسالة$$
   <div class="sheet-section cat-indigo">
     <div class="sheet-cat-head"><span class="cat-dot"></span>الملف والنظام</div>
     <div class="sheet-grid">
-      <button data-page="profile" data-mnav="profile" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span>ملفي ومستنداتي</span></button>
+      <button data-page="profile" data-mnav="profile" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span>ملفي الشخصي</span></button>
+      <button data-page="documents" data-mnav="documents" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg></span><span>مستنداتي</span></button>
       <button data-page="quality" data-mnav="quality" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></span><span>دليل الجودة</span></button>
       <button data-page="account" data-mnav="account" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-shield"></use></svg></span><span>حسابي السحابي</span></button>
     </div>
