@@ -4490,20 +4490,45 @@ function accountSetSyncStatus(message, error = false) {
   el.textContent = cleanMessage;
   el.style.color = error ? 'var(--danger,#b42318)' : '';
 }
+function accountOpenLoginFromNotice() {
+  if (typeof showPage === 'function') showPage('account');
+  else if (typeof toast === 'function') toast(currentUiLang === 'en' ? 'Open My Account to sign in or create an account.' : 'افتح قسم حسابي لتسجيل الدخول أو إنشاء حساب.');
+}
+
 function accountRequireWorkspaceAccess(area = 'profile') {
   if (accountUser) return true;
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   const sectionId = area === 'documents' ? 'documents' : 'profile';
   const notice = $(sectionId + 'AuthNotice');
+  const title = isEn ? 'This feature requires an account' : 'هذه الميزة تتطلب تسجيل الدخول';
+  const description = isEn
+    ? 'You can browse Minhati AI for free. Sign in or create a free account to use this feature and save your work.'
+    : 'يمكنك تصفّح منحتي AI مجانًا. سجّل الدخول أو أنشئ حسابًا مجانيًا لاستخدام هذه الميزة وحفظ عملك.';
+  const action = isEn ? 'Sign in / Create account' : 'تسجيل الدخول / إنشاء حساب';
   if (notice) {
     notice.style.display = 'block';
-    notice.setAttribute('role', 'status');
+    notice.setAttribute('role', 'alert');
+    notice.setAttribute('aria-live', 'assertive');
     notice.innerHTML = isEn
-      ? '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">Account required</span><b>Sign in to continue using this feature</b><p>Browse freely. Sign in to add, edit and save your information.</p></div><button type="button" class="workspace-auth-action" data-nav="account">Sign in / Create account <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>'
-      : '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">ميزة تتطلب حساباً</span><b>سجّل الدخول لمتابعة الاستخدام</b><p>تصفّح القسم بحرية. سجّل الدخول لإضافة بياناتك وتعديلها وحفظها.</p></div><button type="button" class="workspace-auth-action" data-nav="account">تسجيل الدخول / إنشاء حساب <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>';
+      ? '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">Account required</span><b>' + title + '</b><p>' + description + '</p></div><button type="button" class="workspace-auth-action" onclick="accountOpenLoginFromNotice()">' + action + ' <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>'
+      : '<div class="workspace-auth-icon"><svg aria-hidden="true" class="icon"><use href="#ico-lock"></use></svg></div><div class="workspace-auth-copy"><span class="workspace-auth-label">ميزة تتطلب حسابًا</span><b>' + title + '</b><p>' + description + '</p></div><button type="button" class="workspace-auth-action" onclick="accountOpenLoginFromNotice()">' + action + ' <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-arrow-left"></use></svg></button>';
     notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  const toastEl = $('toast');
+  if (toastEl) {
+    toastEl.innerHTML = '<span class="auth-toast-icon" aria-hidden="true">🔒</span><span class="auth-toast-copy"><b>' + title + '</b><small>' + description + '</small></span><button type="button" class="auth-toast-action" onclick="accountOpenLoginFromNotice()">' + action + '</button><button type="button" class="auth-toast-close" aria-label="' + (isEn ? 'Dismiss' : 'إغلاق') + '" onclick="this.parentElement.style.display=\'none\'">×</button>';
+    toastEl.classList.add('auth-required-toast');
+    toastEl.style.display = 'flex';
+    toastEl.setAttribute('role', 'alert');
+    toastEl.setAttribute('aria-live', 'assertive');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toastEl.style.display = 'none';
+      toastEl.classList.remove('auth-required-toast');
+      toastEl.textContent = '';
+    }, 9000);
   } else {
-    toast(isEn ? 'Create an account or sign in to use this feature.' : 'أنشئ حساباً أو سجّل الدخول لاستخدام هذه الميزة.');
+    toast(title + '. ' + description);
   }
   return false;
 }
