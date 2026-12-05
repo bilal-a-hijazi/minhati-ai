@@ -1323,7 +1323,7 @@ function setSearchMode(mode = 'global') {
 
   const cfgMap = {
     global: {
-      note: 'يبحث في الويب العالمي المفتوح باستخدام عبارة البحث فقط، دون خلطها ببيانات ملفك الشخصي أو فلاتر أخرى.',
+      note: 'اختر المرحلة الدراسية أولاً لتظهر لك فرص البكالوريوس أو الماجستير أو الوظائف فقط، مع تحديد حالة فتح التقديم.',
       qLabel: 'عبارة البحث العالمي',
       qPlaceholder: 'مثال: منح بكالوريوس ممولة بالكامل في هندسة البرمجيات',
       btnText: 'ابحث عالمياً',
@@ -1334,7 +1334,7 @@ function setSearchMode(mode = 'global') {
       showChips: true,
       showNat: false,
       showCountry: false,
-      showStage: false,
+      showStage: true,
       showLang: true,
       showFresh: true
     },
@@ -1477,8 +1477,11 @@ async function runSearchMode(mode = activeSearchMode) {
   if (currentMode === 'global') {
     if (!rawQuery) { toast('اكتب عبارة البحث أولاً للبحث العالمي المفتوح'); $('query')?.focus(); return; }
     q = rawQuery;
-    if (searchLang === 'ar' && !/منحة|وظيفة|تدريب/u.test(q)) q += ' منحة دراسية رسمية';
-    else if (searchLang === 'en' && !/scholarship|job|internship/i.test(q)) q += ' scholarship official';
+    const globalStage = $('searchGlobalStage')?.value || '';
+    const globalStageLabels = { bachelor: "بكالوريوس undergraduate bachelor's degree scholarships", master: "ماجستير postgraduate master's degree scholarships", job: "وظائف jobs career vacancies" };
+    if (globalStage && globalStageLabels[globalStage]) q += ' ' + globalStageLabels[globalStage];
+    if (searchLang === 'ar' && !/منحة|وظيفة|تدريب/u.test(q)) q += globalStage === 'job' ? ' وظائف رسمية' : ' منحة دراسية رسمية';
+    else if (searchLang === 'en' && !/scholarship|job|internship/i.test(q)) q += globalStage === 'job' ? ' official jobs' : ' scholarship official';
     age = $('freshness')?.value || '';
     scope = 'all';
     domains = [];
@@ -1621,6 +1624,7 @@ async function runSearchMode(mode = activeSearchMode) {
         scope,
         freshness: age,
         availability: $('searchAvailability')?.value || 'open',
+        stage: currentMode === 'global' ? ($('searchGlobalStage')?.value || '') : (currentMode === 'filters' ? ($('searchStage')?.value || '') : ''),
         domains,
         language: 'auto',
         multilingual: true
