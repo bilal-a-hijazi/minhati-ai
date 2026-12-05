@@ -1432,6 +1432,7 @@ function setSearchMode(mode = 'global') {
   setVis('searchFilterNatWrap', cfg.showNat);
   setVis('searchFilterCountryWrap', cfg.showCountry);
   setVis('searchFilterStageWrap', cfg.showStage);
+  setVis('searchGlobalStageWrap', activeSearchMode === 'global' && cfg.showStage);
   setVis('searchFilterLangWrap', cfg.showLang);
   setVis('searchFilterFreshWrap', cfg.showFresh);
 
