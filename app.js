@@ -35,8 +35,8 @@ function loadExternalLibrary(name) {
 const $ = id => document.getElementById(id);
 const svgIcon = (name, cls = 'icon-sm') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#ico-${name}"></use></svg>`;
 const DEFAULT_WORKER = 'https://minhati-ai-worker-v2.bilal00un.workers.dev';
-const MAX_AI_REQUEST_CHARS = 10000;
-const MAX_AUDIT_REQUEST_CHARS = 10500;
+const MAX_AI_REQUEST_CHARS = 22000;
+const MAX_AUDIT_REQUEST_CHARS = 22000;
 const OPP_STORE_KEY = 'minhati_opportunities_v1';
 const CHECKLIST_STORE_KEY = 'minhati_checklists_v1';
 
@@ -1071,7 +1071,7 @@ async function aiCall(messages, temperature = 0.3, history = []) {
   const message = (system ? 'تعليمات المهمة:\n' + system + '\n\n' : '') + user;
   if (!message.trim()) throw new Error('لا يوجد نص لإرساله إلى المساعد.');
   if (message.length > MAX_AI_REQUEST_CHARS) {
-    throw new Error(`الطلب أطول من الحد الآمن (${message.length} حرفاً؛ الحد ${MAX_AI_REQUEST_CHARS}). اختصر النص ثم أعد المحاولة.`);
+    throw new Error(`تعذّرت معالجة هذا الطلب الطويل دفعة واحدة. احتُفظ بجميع بياناتك؛ جرّب تقسيمه إلى أقسام دون حذف أي معلومة.`);
   }
   const h = (history || []).slice(-12).map(m => ({ role: m.role === 'assistant' ? 'model' : m.role, text: String(m.text || '') }));
   let r, d, lastTransientError = null;
