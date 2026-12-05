@@ -1718,5 +1718,5 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 
 .compat-mode-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .compat-mode-actions button{flex:1 1 220px;min-height:44px}
-.compat-opportunity-fields{padding:12px;border:1px solid var(--border-color,#dbe3e8);border-radius:12px;margin:12px 0}
-.compat-opportunity-fields label{display:block;margin:8px 0 6px;font-weight:650}
+
+.compat-mode-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.compat-mode-actions button{width:100%;min-height:46px;font-weight:700}.cv-ai-review-raw{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:10px;background:var(--surface-soft,#f7f9fb);font-size:.85rem}
