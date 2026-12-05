@@ -1698,3 +1698,6 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .ats-terms{padding:12px;border-radius:12px;background:var(--surface-soft,#f7f9fb);margin:12px 0;font-size:.85rem}
 .ats-terms p{margin:5px 0 12px;overflow-wrap:anywhere}
 @media(max-width:600px){.ats-analysis-panel{padding:12px}.ats-panel-heading{align-items:flex-start}.ats-check-list{grid-template-columns:1fr}}
+
+/* Keep ATS-only tools out of the Europass workspace */
+#atsAnalysisPanel[hidden]{display:none!important}
