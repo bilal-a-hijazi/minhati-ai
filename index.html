@@ -824,7 +824,7 @@
 <div class="document-output-pane">
 <div class="output-pane-heading"><span class="output-kicker">EUROPASS CV WORKSPACE</span><h3>معاينة ومخرجات السيرة الذاتية</h3><p>راجع بنية Europass والأقسام والبيانات قبل تصدير سيرتك.</p></div>
 <div class="audit-panel">
-<div class="ats-panel-heading europass-panel-heading"><div><span class="ats-eyebrow">EUROPASS QUALITY CHECK</span><h3>مراجعة Europass قبل التصدير</h3></div><span class="ats-panel-icon europass-panel-icon" aria-label="Europass">EU</span></div>
+<h3>التدقيق الذكي قبل التصدير</h3>
 <div class="audit-status" id="cvResearch"><div class="hint">سيظهر هنا وضع التدقيق بعد إنشاء السيرة.</div></div>
 <div class="audit-notes" id="cvReview"></div>
 </div>
@@ -839,6 +839,11 @@
   <textarea id="atsJobDescription" rows="5" placeholder="الصق إعلان الوظيفة أو متطلبات المنحة هنا..."></textarea>
   <div class="toolbar"><button type="button" class="teal-btn" data-click="analyzeATSCompatibility">حلّل توافق ATS الآن</button></div>
   <div id="atsAnalysisResult" aria-live="polite"><div class="hint">سيظهر هنا تقييم الجاهزية البنيوية ومطابقة الكلمات المفتاحية.</div></div>
+</section>
+<section class="ats-analysis-panel europass-analysis-panel" id="europassAnalysisPanel" hidden>
+  <div class="ats-panel-heading"><div><span class="ats-eyebrow">EUROPASS CV MATCH</span><h3>تحليل توافق السيرة الذاتية مع معيار Europass</h3><p>يقيس مدى اكتمال بنية السيرة وتوافق أقسامها مع معايير Europass الأوروبية.</p></div><span class="ats-panel-icon europass-panel-icon" aria-label="Europass">EU</span></div>
+  <div class="toolbar"><button type="button" class="teal-btn" data-click="analyzeEuropassCompatibility">حلّل توافق Europass الآن</button></div>
+  <div id="europassAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة الذاتية أولاً، ثم ابدأ تحليل توافق Europass.</div></div>
 </section>
 <div class="toolbar">
 <button class="teal-btn" id="cvPreviewBtn" data-click="toggleCVPreview"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-eye"></use></svg>معاينة القالب (ATS)</button>
