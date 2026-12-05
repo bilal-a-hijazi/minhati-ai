@@ -2411,6 +2411,7 @@ async function generateSingle(kind) {
     const prompt = `${letterLanguageRule(language)}
 أنشئ ${kindText} باللغة ${letterLanguageName(language)}. أخرج المستند كنص عادي فقط دون JSON أو مقدمات.
 ${letterGuide}
+${!isMot && $('cvTemplate')?.value === 'europass' ? 'الأقسام الإضافية التي أدخلها المستخدم يجب أن تظهر بعناوينها نفسها ومحتواها دون إسقاطها أو دمجها عشوائياً: ' + (window.__MINHATI_EUROPASS_CUSTOM_HEADINGS || []).join('، ') + '. أدرج كل قسم غير فارغ كقسم مستقل، واحذف الفارغ فقط.' : ''}
 النطاق: ${(isGeneralCV || isGeneralMot) ? 'مستند عام وشامل (غير مقيد بفرصة واحدة)' : ('مخصص لفرصة محددة: ' + (scholarship || 'غير محدد'))} | الدولة: ${isGeneralCV ? 'عام' : (country || 'غير محددة')} | الجامعة/التخصص: ${isGeneralCV ? 'عام' : (university || 'غير محدد')}
 الرابط (لا تدّعِ فتحه): ${officialUrl || 'غير متوفر'}
 المتطلبات: ${requirements || 'لا توجد'} | ملاحظات: ${notes || 'لا توجد'}
