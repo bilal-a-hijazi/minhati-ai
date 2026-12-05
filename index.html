@@ -790,6 +790,7 @@
 </div>
 
 
+<div id="cvStructuredSettings" class="cv-structured-settings" hidden>
 <div class="cv-scope-box">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>نطاق وإعدادات السيرة الذاتية</span></div>
   <input id="cvScope" type="hidden" value="general"/>
@@ -828,6 +829,7 @@
 </div>
 
 <div class="row cv-length-row"><div><label for="cvLength">طول السيرة</label><select id="cvLength"><option value="2">حتى صفحتين</option><option value="1">صفحة واحدة إذا كانت المعلومات تكفي</option></select></div></div>
+</div>
 
 <div class="toolbar studio-generate-bar">
 <button class="primary" id="cvGenerate" data-click="generateSingle" data-args="[&quot;cv&quot;]">أنشئ CV البكالوريوس</button>
@@ -847,11 +849,11 @@
 <textarea id="cvOutput" placeholder="ستظهر السيرة الذاتية هنا..." rows="16"></textarea>
 <section class="ats-analysis-panel" id="atsAnalysisPanel">
 <div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED ATS REVIEW</span><h3>تحليل توافق المستند مع معيار ATS</h3><p>فحص ذكي للسيرة الناتجة وفق قابلية القراءة الآلية وبنية الأقسام ووضوح البيانات.</p></div><span class="ats-panel-icon">ATS</span></div>
-<div class="compat-mode-actions"><button type="button" class="teal-btn" id="atsAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["ats"]'>حلّل المستند وفق معيار ATS بالذكاء الاصطناعي</button></div>
-<div id="atsAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر التحليل للحصول على درجة واقعية ونقاط التحسين.</div></div></section>
+<div class="compat-mode-actions"><button type="button" class="teal-btn" id="atsAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["ats"]'>ابدأ تحليل توافق المستند مع ATS</button></div>
+<div id="atsAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر «ابدأ التحليل» لفحص المستند نفسه.</div></div></section>
 <section class="ats-analysis-panel europass-analysis-panel" id="europassAnalysisPanel" hidden>
 <div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED EUROPASS REVIEW</span><h3>تحليل توافق المستند مع معيار Europass</h3><p>فحص ذكي لبنية السيرة وأقسامها واللغات والمهارات وفق إرشادات Europass.</p></div><span class="ats-panel-icon europass-panel-icon" aria-label="Europass">EU</span></div>
-<div class="compat-mode-actions"><button type="button" class="teal-btn" id="europassAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["europass"]'>حلّل المستند وفق معيار Europass بالذكاء الاصطناعي</button></div>
+<div class="compat-mode-actions"><button type="button" class="teal-btn" id="europassAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["europass"]'>ابدأ تحليل توافق المستند مع Europass</button></div>
 <div id="europassAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر التحليل للحصول على درجة واقعية ونقاط التحسين.</div></div></section>
 <div class="toolbar">
 <button class="teal-btn" id="cvPreviewBtn" data-click="toggleCVPreview"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-eye"></use></svg>معاينة القالب (ATS)</button>
