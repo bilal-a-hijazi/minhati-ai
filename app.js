@@ -5771,8 +5771,9 @@ function setCVTemplateMode(mode) {
   if (uploadSelect) uploadSelect.value = tpl;
   const form = $('cvStructuredForm');
   const settings = $('cvStructuredSettings');
-  if (form) form.hidden = false;
-  if (settings) settings.hidden = false;
+  const structuredActive = $('cvPanelStructured')?.classList.contains('active');
+  if (form) form.hidden = !structuredActive;
+  if (settings) settings.hidden = !structuredActive;
   $('cvChooseATS')?.classList.toggle('active', tpl === 'standard');
   $('cvChooseEuropass')?.classList.toggle('active', tpl === 'europass');
   $('cvChooseATS')?.setAttribute('aria-pressed', tpl === 'standard' ? 'true' : 'false');
@@ -5855,7 +5856,7 @@ function updateCVTemplateGuide() {
     const desc = outputHeading.querySelector('p');
     if (kicker) kicker.textContent = isEuro ? 'EUROPASS CV WORKSPACE' : 'LIVE ATS WORKSPACE';
     if (title) title.textContent = isEuro ? 'معاينة ومخرجات السيرة الأوروبية' : 'معاينة ومخرجات سيرة ATS';
-    if (desc) desc.textContent = isEuro ? 'راجع بنية Europass والأقسام والبيانات قبل تصدير سيرتك.' : 'حلّل توافق السيرة مع الوظيفة، راجع الكلمات المفتاحية ثم صدّرها.';
+    if (desc) desc.textContent = isEuro ? 'راجع بنية Europass والأقسام والبيانات قبل تصدير سيرتك.' : 'افحص بنية السيرة وقابليتها للقراءة الآلية قبل التصدير.';
   }
   const auditTitle = document.querySelector('.document-output-pane .audit-panel h3');
   if (auditTitle) auditTitle.textContent = isEuro ? 'مراجعة Europass قبل التصدير' : 'التدقيق الذكي قبل التصدير';
