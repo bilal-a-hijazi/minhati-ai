@@ -1712,3 +1712,6 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 /* Europass review badge: same placement and visual weight as ATS badge */
 .europass-panel-heading{margin-bottom:12px}
 .europass-panel-icon{background:#e9f7f3!important;color:#087b68!important;border:1px solid #ccebe1}
+
+.europass-panel-icon{background:#e9f7f3!important;color:#087b68!important;border:1px solid #ccebe1}
+#europassAnalysisPanel[hidden],#atsAnalysisPanel[hidden]{display:none!important}
