@@ -730,7 +730,22 @@
 </div>
 
 <div class="cv-mode-panel active" id="cvPanelStructured">
-  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span>بيانات السيرة الذاتية المنظمة</span></div>
+  <div class="cv-template-choice" id="cvTemplateChoice">
+    <div class="cv-subblock-title">اختر نظام السيرة الذاتية أولاً</div>
+    <p class="muted">اختر القالب المناسب، وبعدها ستظهر لك حقول البيانات المرتبة وفق النظام الذي اخترته.</p>
+    <div class="cv-template-choice-grid" role="group" aria-label="اختيار نظام السيرة الذاتية">
+      <button type="button" class="cv-template-choice-btn" id="cvChooseATS" data-click="setCVTemplateMode" data-args='["standard"]' aria-pressed="false">
+        <span class="cv-template-choice-mark">ATS</span><strong>السيرة الدولية المتوافقة مع ATS</strong><small>تنسيق بسيط قابل للقراءة الآلية، مناسب للتقديمات المهنية والأكاديمية العامة.</small>
+      </button>
+      <button type="button" class="cv-template-choice-btn" id="cvChooseEuropass" data-click="setCVTemplateMode" data-args='["europass"]' aria-pressed="false">
+        <span class="cv-template-choice-mark">EU</span><strong>السيرة الأوروبية Europass</strong><small>أقسام Europass الرسمية، والتعليم والتدريب واللغات والمهارات الرقمية.</small>
+      </button>
+    </div>
+    <select id="cvTemplate" hidden aria-hidden="true"><option value="standard">ATS</option><option value="europass">Europass</option></select>
+    <div class="notice info" id="cvTemplateGuide">اختر ATS أو Europass للمتابعة.</div>
+  </div>
+  <div id="cvStructuredForm" class="cv-structured-form" hidden>
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span id="cvStructuredFieldsTitle">بيانات السيرة الذاتية المنظمة</span></div>
   <div class="toolbar" style="margin-top:0;margin-bottom:10px">
 <button class="teal-btn" data-click="importProfileToCV" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-download"></use></svg>استيراد بيانات أساسية من ملفي الشخصي (اختياري)</button>
 </div>
@@ -762,6 +777,7 @@
 </div>
 
 </div>
+</div>
 
 <div class="cv-mode-panel" id="cvPanelUpload">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg><span>رفع أو لصق سيرتك الحالية للتطوير والتصحيح</span></div>
@@ -770,16 +786,10 @@
 <div class="hint" id="cvFileStatus">يمكنك أيضاً لصق النص أو تعديله في المربع أدناه.</div>
 <label>نص سيرتك الذاتية الحالية (اختياري إذا أكملت الخانات أدناه)</label>
 <textarea id="cvSource" placeholder="الصق هنا نص سيرتك الحالية، أو ارفع ملفك أعلاه..." rows="6"></textarea>
+  <label for="cvTemplateUpload">قالب السيرة الذاتية عند التطوير</label><select id="cvTemplateUpload" onchange="setCVTemplateMode(this.value)"><option value="standard">النظام الدولي (ATS)</option><option value="europass">نظام Europass الأوروبي</option></select>
 </div>
 
-<div class="cv-template-shared card" id="cvTemplateShared">
-  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span>قالب السيرة الذاتية — ينطبق على الإنشاء وتحديث السيرة</span></div>
-  <div class="row">
-    <div><label for="cvTemplate">قالب / نظام السيرة الذاتية</label><select id="cvTemplate" onchange="updateCVTemplateGuide()"><option value="standard">النظام الدولي / الأمريكي المختصر (ATS CV) — الافتراضي</option><option value="europass">نظام أوروبا الرسمي (Europass CV) — للمنح والجامعات الأوروبية</option></select></div>
-    <div><label for="cvLength">طول السيرة</label><select id="cvLength"><option value="2">حتى صفحتين</option><option value="1">صفحة واحدة إذا كانت المعلومات تكفي</option></select></div>
-  </div>
-  <div class="notice info" id="cvTemplateGuide" style="margin-top:10px;margin-bottom:4px">النظام الدولي (ATS): عمود واحد نظيف، بلا صور أو جداول، يركّز على الإنجازات المختصرة والكلمات المفتاحية للفرصة.</div>
-</div>
+
 <div class="cv-scope-box">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>نطاق وإعدادات السيرة الذاتية</span></div>
   <input id="cvScope" type="hidden" value="general"/>
@@ -816,6 +826,8 @@
     <textarea id="cvRequirements" placeholder="الصق هنا متطلبات المنحة أو الوظيفة..." rows="4"></textarea>
   </div>
 </div>
+
+<div class="row cv-length-row"><div><label for="cvLength">طول السيرة</label><select id="cvLength"><option value="2">حتى صفحتين</option><option value="1">صفحة واحدة إذا كانت المعلومات تكفي</option></select></div></div>
 
 <div class="toolbar studio-generate-bar">
 <button class="primary" id="cvGenerate" data-click="generateSingle" data-args="[&quot;cv&quot;]">أنشئ CV البكالوريوس</button>
