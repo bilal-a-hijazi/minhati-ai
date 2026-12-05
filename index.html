@@ -833,6 +833,13 @@
 <span class="tag" id="cvStats">عدد الكلمات: 0</span>
 </div>
 <textarea id="cvOutput" placeholder="ستظهر السيرة الذاتية هنا..." rows="16"></textarea>
+<section class="ats-analysis-panel" id="atsAnalysisPanel">
+  <div class="ats-panel-heading"><div><span class="ats-eyebrow">SMART ATS MATCH</span><h3>تحليل توافق السيرة الذاتية مع الوظيفة</h3><p>الصق وصف الوظيفة لاستخراج الكلمات المفتاحية وقياس المطابقة مع فحص بنية السيرة.</p></div><span class="ats-panel-icon">ATS</span></div>
+  <label for="atsJobDescription">الوصف الوظيفي أو متطلبات المنحة (اختياري)</label>
+  <textarea id="atsJobDescription" rows="5" placeholder="الصق إعلان الوظيفة أو متطلبات المنحة هنا..."></textarea>
+  <div class="toolbar"><button type="button" class="teal-btn" data-click="analyzeATSCompatibility">حلّل توافق ATS الآن</button></div>
+  <div id="atsAnalysisResult" aria-live="polite"><div class="hint">سيظهر هنا تقييم الجاهزية البنيوية ومطابقة الكلمات المفتاحية.</div></div>
+</section>
 <div class="toolbar">
 <button class="teal-btn" id="cvPreviewBtn" data-click="toggleCVPreview"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-eye"></use></svg>معاينة القالب (ATS)</button>
 <button class="light" data-click="copyOutput" data-args="[&quot;cvOutput&quot;]">نسخ السيرة</button>
