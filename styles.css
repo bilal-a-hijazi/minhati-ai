@@ -1715,3 +1715,8 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 
 .europass-panel-icon{background:#e9f7f3!important;color:#087b68!important;border:1px solid #ccebe1}
 #europassAnalysisPanel[hidden],#atsAnalysisPanel[hidden]{display:none!important}
+
+.compat-mode-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.compat-mode-actions button{flex:1 1 220px;min-height:44px}
+.compat-opportunity-fields{padding:12px;border:1px solid var(--border-color,#dbe3e8);border-radius:12px;margin:12px 0}
+.compat-opportunity-fields label{display:block;margin:8px 0 6px;font-weight:650}
