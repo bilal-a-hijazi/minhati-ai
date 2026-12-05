@@ -158,6 +158,9 @@ const get = (k, d = []) => {
   }
 };
 const put = (k, v) => {
+  if (!accountUser) {
+    throw new Error('لم يتم حفظ بياناتك لأنك لم تسجّل الدخول. سجّل الدخول لحفظ بياناتك ومزامنتها.');
+  }
   try {
     const raw = JSON.stringify(v);
     if (localStorage.getItem(k) === raw) return true;
@@ -767,15 +770,15 @@ function renderDocs() {
         ? `toggleDoc(${item.idx}, this.checked)`
         : `toggleCustomDoc(${jsArg(item.id)}, this.checked)`;
       const studioBtn = item.studio
-        ? `<button type="button" class="teal-btn doc-studio-btn" ${accountUser ? '' : 'disabled title="' + (isEn ? 'Sign in to use document tools' : 'سجّل الدخول لاستخدام أدوات المستندات') + '"'} onclick="openDocStudio('${item.studio.page}','${track}')">${esc(isEn ? item.studio.en : item.studio.ar)}</button>`
+        ? `<button type="button" class="teal-btn doc-studio-btn" onclick="openDocStudio('${item.studio.page}','${track}')" title="${isEn ? 'Sign in to use this tool' : 'سجّل الدخول لاستخدام هذه الأداة'}">${esc(isEn ? item.studio.en : item.studio.ar)}</button>`
         : '';
       const delBtn = item.kind === 'custom'
-        ? `<button type="button" class="danger-btn doc-del-btn" ${accountUser ? '' : 'disabled'} onclick="deleteCustomDoc(${jsArg(item.id)})" title="${isEn ? 'Delete' : 'حذف'}">${svgIcon('x')}</button>`
+        ? `<button type="button" class="danger-btn doc-del-btn" onclick="deleteCustomDoc(${jsArg(item.id)})" title="${isEn ? 'Delete' : 'حذف'}">${svgIcon('x')}</button>`
         : '';
       return `<div class="doc-item-row ${item.done ? 'is-done' : ''}">
         <label class="doc-item-label">
           <span class="doc-item-text">${esc(item.title)}</span>
-          <input type="checkbox" ${item.done ? 'checked' : ''} ${accountUser ? '' : 'disabled'} onchange="${checkHandler}">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="${checkHandler}" aria-label="${esc(item.title)}">
         </label>
         ${(studioBtn || delBtn) ? `<div class="doc-item-actions">${studioBtn}${delBtn}</div>` : ''}
       </div>`;
@@ -787,7 +790,7 @@ function renderDocs() {
 }
 
 function toggleDoc(i, on) {
-  if (!accountRequireWorkspaceAccess('documents')) return;
+  if (!accountRequireWorkspaceAccess('documents')) { renderDocs(); return; }
   const cfg = DOCS_TRACK_CONFIG[getDocsTrack()] || DOCS_TRACK_CONFIG.bachelor;
   let c = get(cfg.storeKey, []);
   c = on ? [...new Set([...c, i])] : c.filter(x => x !== i);
@@ -813,7 +816,7 @@ function addCustomDoc() {
 }
 
 function toggleCustomDoc(id, on) {
-  if (!accountRequireWorkspaceAccess('documents')) return;
+  if (!accountRequireWorkspaceAccess('documents')) { renderDocs(); return; }
   const cfg = DOCS_TRACK_CONFIG[getDocsTrack()] || DOCS_TRACK_CONFIG.bachelor;
   const list = get(cfg.customKey, []).map(item => item.id === id ? { ...item, done: !!on } : item);
   try { put(cfg.customKey, list); renderDocs(); } catch (e) { toast(e.message); }
@@ -4531,13 +4534,29 @@ function accountApplyWorkspaceAccess() {
     if (id === 'profile') {
       section.querySelectorAll('[data-click="saveProfile"], [data-click="exportNotesReport"]').forEach(el => { el.disabled = !signedIn; });
     } else {
-      section.querySelectorAll('#docs input[type="checkbox"], #docs .doc-del-btn, #docs .doc-studio-btn, .docs-add-bar button').forEach(el => { el.disabled = !signedIn; });
+      const customInput = section.querySelector('#customDocInput');
+      if (customInput) {
+        customInput.readOnly = !signedIn;
+        customInput.setAttribute('aria-readonly', signedIn ? 'false' : 'true');
+        customInput.placeholder = signedIn
+          ? 'أضف مستنداً خاصاً بك (مثال: شهادة ميلاد، كشف حساب، شهادة خبرة)...'
+          : 'سجّل الدخول لإضافة مستنداتك الخاصة';
+      }
+      section.querySelectorAll('#docs input[type="checkbox"], #docs .doc-del-btn, #docs .doc-studio-btn, .docs-add-bar button').forEach(el => {
+        el.disabled = false;
+        el.removeAttribute('aria-disabled');
+      });
     }
   });
 }
 
 function accountClearSignedOutWorkspace() {
   if (accountUser) return;
+  // A signed-out visitor must never inherit or leave personal workspace data on this device.
+  try {
+    for (const key of Object.values(MINHATI_CLOUD_KEYS)) localStorage.removeItem(key);
+    [MINHATI_CLOUD_PENDING_KEY, MINHATI_CLOUD_OWNER_KEY, MINHATI_CLOUD_BACKUP_KEY].forEach(key => localStorage.removeItem(key));
+  } catch {}
   fields.forEach(k => { if ($(k)) $(k).value = ''; });
   if ($('profileSummary')) $('profileSummary').innerHTML = '';
   if ($('customDocInput')) $('customDocInput').value = '';
@@ -4788,10 +4807,6 @@ async function accountSubmit() {
     const confirmPw = $('accountPasswordConfirm')?.value || '';
     if (confirmPw !== password) { accountSetStatus('كلمتا المرور غير متطابقتين.', true); return; }
   }
-  try {
-    if ($('accountRememberEmail')?.checked) localStorage.setItem('minhati_remembered_email_v1', email);
-    else localStorage.removeItem('minhati_remembered_email_v1');
-  } catch {}
   if (btn) { btn.disabled = true; btn.textContent = 'جارٍ التنفيذ...'; }
   try {
     const result = await accountApi(accountMode === 'register' ? '/api/auth/register' : '/api/auth/login', {
@@ -4800,6 +4815,10 @@ async function accountSubmit() {
     if (!result.token || !result.user?.email) throw new Error('استجابة الحساب غير مكتملة.');
     accountSetToken(result.token);
     accountUser = result.user;
+    try {
+      if ($('accountRememberEmail')?.checked) localStorage.setItem('minhati_remembered_email_v1', email);
+      else localStorage.removeItem('minhati_remembered_email_v1');
+    } catch {}
     $('accountPassword').value = '';
     accountRender();
     accountSetStatus(accountMode === 'register' ? 'تم إنشاء الحساب وتسجيل الدخول بنجاح.' : 'تم تسجيل الدخول بنجاح.');
@@ -4830,8 +4849,8 @@ async function accountLogout() {
   catch (e) { accountSetStatus('تعذر تأكيد تسجيل الخروج من الخادم: ' + e.message, true); return; }
   clearTimeout(accountSyncTimer); accountSyncTimer = null;
   accountSetToken(''); accountUser = null; accountCloudRevision = null; accountRender(); accountClearSignedOutWorkspace();
-  accountSetSyncStatus('تم تسجيل الخروج. بياناتك محفوظة بأمان على الجهاز، ويمكنك معاينة الأقسام دون تسجيل الدخول.');
-  accountSetStatus('تم تسجيل الخروج. بيانات هذا الجهاز المحلية لم تُحذف.');
+  accountSetSyncStatus('تم تسجيل الخروج. لن تبقى بياناتك الشخصية محفوظة على هذا الجهاز.');
+  accountSetStatus('تم تسجيل الخروج وحذف بيانات مساحة العمل المحلية من هذا الجهاز.');
 }
 async function accountCheckRemote() {
   if (!accountUser) return;
@@ -7741,152 +7760,47 @@ function guardField(elOrId, opts) {
   }
 })();
 
-/* ---------- Profile-linked Documents + Public Three-Track Preview ---------- */
-(function installProfileLinkedDocuments() {
-  const validTracks = ['bachelor', 'master', 'job'];
-  const baseGetDocsTrack = getDocsTrack;
-  const baseSetDocsTrack = setDocsTrack;
-  const baseRenderDocs = renderDocs;
-  const baseLoadProfile = loadProfile;
-  const baseSaveProfile = saveProfile;
-  const basePersistProfileNow = persistProfileNow;
-  const baseAutoSaveProfile = autoSaveProfile;
-
-  function getProfileDocsTrack() {
-    if (!accountUser) return '';
-    const fieldValue = $('studyStage')?.value || '';
-    if (validTracks.includes(fieldValue)) return fieldValue;
-    const savedProfile = get('minhati_profile_v3', null);
-    return savedProfile && validTracks.includes(savedProfile.studyStage) ? savedProfile.studyStage : '';
-  }
-
-  function syncDocsToProfileTrack(refresh) {
-    if (!accountUser) return;
-    const track = getProfileDocsTrack();
-    if (!track) return;
-    let saved = '';
-    try {
-      saved = localStorage.getItem('minhati_docs_track_v1') || '';
-      try { saved = JSON.parse(saved); } catch {}
-    } catch {}
-    if (saved !== track) put('minhati_docs_track_v1', track);
-    if (refresh !== false && typeof renderDocs === 'function') renderDocs();
-  }
+/* ---------- Unified Documents Workspace: same preview before and after sign-in ---------- */
+(function installUnifiedDocumentsWorkspace() {
+  const validTracks = new Set(['bachelor', 'master', 'job']);
+  let guestTrack = 'bachelor';
 
   getDocsTrack = function() {
-    if (accountUser) return getProfileDocsTrack() || 'bachelor';
-    return baseGetDocsTrack();
+    if (!accountUser) return guestTrack;
+    try {
+      const saved = get('minhati_docs_track_v1', 'bachelor');
+      return validTracks.has(saved) ? saved : 'bachelor';
+    } catch { return 'bachelor'; }
   };
 
-  setDocsTrack = function(track, syncProfile, refresh) {
-    if (accountUser) {
-      const profileTrack = getProfileDocsTrack();
-      if (!profileTrack) {
-        toast(currentUiLang === 'en' ? 'Choose your study or career track in your profile first.' : 'اختر مرحلتك من الملف الشخصي أولاً لعرض المستندات المناسبة.');
-        return;
-      }
-      if (track !== profileTrack) {
-        toast(currentUiLang === 'en' ? 'Documents are linked to the track selected in your profile.' : 'المستندات مرتبطة بالمرحلة المحددة في ملفك الشخصي.');
-        return;
-      }
-      put('minhati_docs_track_v1', profileTrack);
-      if (refresh !== false) renderDocs();
-      return;
-    }
-    return baseSetDocsTrack(track, syncProfile, refresh);
-  };
-
-  renderDocs = function() {
-    const box = $('docs');
-    if (!box) return;
-    const picker = document.querySelector('#documents .cv-type-picker');
-    const progress = document.querySelector('#documents .docs-header-box');
-    const filters = document.querySelector('#documents .docs-filter-row');
-    const addBar = document.querySelector('#documents .docs-add-bar');
-    const intro = document.querySelector('#documents .card > p.muted');
-
+  setDocsTrack = function(track, syncProfile = false, refresh = true) {
+    if (!validTracks.has(track)) return;
     if (!accountUser) {
-      if (picker) picker.style.display = 'none';
-      if (progress) progress.style.display = 'none';
-      if (filters) filters.style.display = 'none';
-      if (addBar) addBar.style.display = 'none';
-      if (intro) intro.textContent = currentUiLang === 'en'
-        ? 'Explore the document checklists for all three tracks. Sign in to personalize and save your progress.'
-        : 'استعرض قوائم المستندات للمراحل الثلاث. سجّل الدخول لتخصيص قائمتك وحفظ تقدمك.';
-      const groups = [
-        ['bachelor', currentUiLang === 'en' ? "Bachelor's documents" : 'مستندات البكالوريوس'],
-        ['master', currentUiLang === 'en' ? "Master's documents" : 'مستندات الماجستير'],
-        ['job', currentUiLang === 'en' ? 'Employment documents' : 'مستندات التوظيف']
-      ];
-      box.innerHTML = groups.map(function(group) {
-        const cfg = DOCS_TRACK_CONFIG[group[0]];
-        const rows = cfg.items.map(function(item) {
-          const title = currentUiLang === 'en' ? item.en : item.ar;
-          return '<div class="doc-item-row public-doc-item"><span class="doc-item-text">' + esc(title) + '</span>' +
-            (item.studio ? '<span class="tag public-doc-tag">' + (currentUiLang === 'en' ? 'Available after sign in' : 'الأداة متاحة بعد تسجيل الدخول') + '</span>' : '') +
-            '</div>';
-        }).join('');
-        return '<section class="public-docs-track"><div class="public-docs-heading"><h3>' + esc(group[1]) + '</h3><span class="tag">' + cfg.items.length + ' ' + (currentUiLang === 'en' ? 'documents' : 'مستندات') + '</span></div><div class="public-docs-list">' + rows + '</div></section>';
-      }).join('');
-      if ($('docCount')) $('docCount').textContent = '—';
-      if (typeof accountApplyWorkspaceAccess === 'function') accountApplyWorkspaceAccess();
-      return;
+      // Guest selection is temporary UI state only; never write it to browser storage.
+      guestTrack = track;
+    } else {
+      try { put('minhati_docs_track_v1', track); }
+      catch (e) { toast(e.message); return; }
     }
-
-    if (picker) picker.style.display = '';
-    if (progress) progress.style.display = '';
-    if (filters) filters.style.display = '';
-    if (addBar) addBar.style.display = '';
-    if (intro) intro.textContent = currentUiLang === 'en'
-      ? 'Your documents are automatically filtered according to the track selected in your profile.'
-      : 'تُعرض مستنداتك تلقائياً وفق المرحلة التي اخترتها في ملفك الشخصي.';
-
-    const track = getProfileDocsTrack();
-    if (!track) {
-      if (picker) picker.style.display = 'none';
-      if (progress) progress.style.display = 'none';
-      if (filters) filters.style.display = 'none';
-      if (addBar) addBar.style.display = 'none';
-      box.innerHTML = '<div class="empty">' + (currentUiLang === 'en'
-        ? 'Choose Bachelor, Master or Employment in My Profile to display the matching documents.'
-        : 'اختر البكالوريوس أو الماجستير أو التوظيف في ملفك الشخصي حتى تظهر المستندات المناسبة لمرحلتك.') + '</div>';
-      if (typeof accountApplyWorkspaceAccess === 'function') accountApplyWorkspaceAccess();
-      return;
-    }
-
-    syncDocsToProfileTrack(false);
-    if (picker) {
-      picker.querySelectorAll('[data-docs-track]').forEach(function(btn) {
-        btn.hidden = btn.dataset.docsTrack !== track;
-        btn.disabled = true;
+    if (refresh !== false) {
+      renderDocs();
+      if (typeof commandRenderDocs === 'function') commandRenderDocs();
+    } else {
+      document.querySelectorAll('[data-docs-track]').forEach(btn => {
+        const active = btn.dataset.docsTrack === track;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
-    baseRenderDocs();
   };
 
-  loadProfile = function() {
-    const result = baseLoadProfile.apply(this, arguments);
-    syncDocsToProfileTrack(false);
-    renderDocs();
-    return result;
+  // Keep the original full checklist renderer for every visitor.
+  // Only the write actions are protected by accountRequireWorkspaceAccess().
+  const unifiedRenderDocs = renderDocs;
+  renderDocs = function() {
+    unifiedRenderDocs();
+    if (typeof accountApplyWorkspaceAccess === 'function') accountApplyWorkspaceAccess();
   };
-  saveProfile = function() {
-    const result = baseSaveProfile.apply(this, arguments);
-    syncDocsToProfileTrack(false);
-    renderDocs();
-    return result;
-  };
-  persistProfileNow = function() {
-    const result = basePersistProfileNow.apply(this, arguments);
-    syncDocsToProfileTrack(false);
-    return result;
-  };
-  autoSaveProfile = function() {
-    const result = baseAutoSaveProfile.apply(this, arguments);
-    syncDocsToProfileTrack(true);
-    return result;
-  };
-
   renderDocs();
 })();
 
