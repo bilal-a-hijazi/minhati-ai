@@ -5752,6 +5752,8 @@ function setCVInputMode(mode) {
   const structuredSettings = $('cvStructuredSettings');
   if (structuredForm && !isStruct) structuredForm.hidden = true;
   if (structuredSettings) structuredSettings.hidden = isStruct ? !Boolean($('cvTemplateChoice')?.querySelector('.active')) : true;
+  const generateBar = $('cvGenerateBar');
+  if (generateBar) generateBar.hidden = isStruct && !Boolean($('cvTemplateChoice')?.querySelector('.active'));
   try { localStorage.setItem('minhati_cv_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch {}
 }
 (function initCVInputMode() {
@@ -5774,6 +5776,8 @@ function setCVTemplateMode(mode) {
   const structuredActive = $('cvPanelStructured')?.classList.contains('active');
   if (form) form.hidden = !structuredActive;
   if (settings) settings.hidden = !structuredActive;
+  const generateBar = $('cvGenerateBar');
+  if (generateBar) generateBar.hidden = structuredActive;
   $('cvChooseATS')?.classList.toggle('active', tpl === 'standard');
   $('cvChooseEuropass')?.classList.toggle('active', tpl === 'europass');
   $('cvChooseATS')?.setAttribute('aria-pressed', tpl === 'standard' ? 'true' : 'false');
