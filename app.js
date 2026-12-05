@@ -2546,7 +2546,7 @@ function buildCVTemplate(text, outputLanguage = 'auto') {
   const lines = raw.split(/\r?\n/).map(cvCleanLine).filter(Boolean);
   const sections = [], header = [];
   let current = null;
-  const headings = ['PERSONAL INFORMATION','ABOUT ME','SUMMARY','PROFILE','ACADEMIC SUMMARY','EDUCATION','EDUCATION & TRAINING','EDUCATION AND TRAINING','EXPERIENCE','WORK EXPERIENCE','PROJECTS','VOLUNTEERING','VOLUNTEERING & LEADERSHIP','SKILLS','TECHNICAL SKILLS','PERSONAL SKILLS','LANGUAGES','LANGUAGE SKILLS','DIGITAL SKILLS','COMMUNICATION SKILLS','ORGANISATIONAL SKILLS','ORGANIZATIONAL SKILLS','JOB-RELATED SKILLS','CERTIFICATIONS & TRAINING','COURSES & TRAINING','CERTIFICATIONS','TRAINING','AWARDS','ACHIEVEMENTS','ADDITIONAL INFORMATION','PUBLICATIONS','CONFERENCES AND SEMINARS','DRIVING LICENCE','البيانات الشخصية','نبذة عني','المعلومات الشخصية','الملخص المهني','الملخص الأكاديمي','التعليم','التعليم والتدريب','الخبرات المهنية','الخبرة العملية','المشاريع','التطوع والقيادة','العمل التطوعي','المهارات','المهارات الرقمية','المهارات اللغوية','مهارات التواصل','المهارات التنظيمية','الدورات والتدريب','الشهادات','اللغات','الجوائز والإنجازات','معلومات إضافية'];
+  const headings = ['PERSONAL INFORMATION','ABOUT ME','SUMMARY','PROFILE','ACADEMIC SUMMARY','EDUCATION','EDUCATION & TRAINING','EDUCATION AND TRAINING','EXPERIENCE','WORK EXPERIENCE','PROJECTS','VOLUNTEERING','VOLUNTEERING & LEADERSHIP','SKILLS','TECHNICAL SKILLS','PERSONAL SKILLS','LANGUAGES','LANGUAGE SKILLS','DIGITAL SKILLS','COMMUNICATION SKILLS','ORGANISATIONAL SKILLS','ORGANIZATIONAL SKILLS','JOB-RELATED SKILLS','CERTIFICATIONS & TRAINING','COURSES & TRAINING','CERTIFICATIONS','TRAINING','AWARDS','ACHIEVEMENTS','ADDITIONAL INFORMATION','PUBLICATIONS','CONFERENCES AND SEMINARS','DRIVING LICENCE','البيانات الشخصية','نبذة عني','المعلومات الشخصية','الملخص المهني','الملخص الأكاديمي','التعليم','التعليم والتدريب','الخبرات المهنية','الخبرة العملية','المشاريع','التطوع والقيادة','العمل التطوعي','المهارات','المهارات الرقمية','المهارات اللغوية','مهارات التواصل','المهارات التنظيمية','الدورات والتدريب','الشهادات','اللغات','الجوائز والإنجازات', 'معلومات إضافية', ...(window.__MINHATI_EUROPASS_CUSTOM_HEADINGS || [])];
   const cleanH = x => x.replace(/^#+\s*/, '').replace(/^\*{1,2}/, '').replace(/\*{1,2}$/, '').trim();
   for (const line of lines) {
     const c = cleanH(line).toUpperCase();
@@ -7903,6 +7903,7 @@ function guardField(elOrId, opts) {
     if(kind!=='cv'||$id('cvTemplate')?.value!=='europass')return base.apply(this,arguments);
     const lf=$id('cvLanguages'),ef=$id('cvExtraInfo'),oldL=lf.value,oldE=ef.value;
     const languages=collectLanguages(),custom=collectCustom();
+    window.__MINHATI_EUROPASS_CUSTOM_HEADINGS=custom.map(x=>x.title.toUpperCase());
     if(languages)lf.value=[oldL,languages].filter(Boolean).join('\n');
     if(custom.length)ef.value=[oldE,tr('أقسام إضافية مخصصة:','Custom sections:'),...custom.map(x=>x.title.toUpperCase()+'\n'+x.content)].filter(Boolean).join('\n\n');
     try{return await base.apply(this,arguments);}finally{lf.value=oldL;ef.value=oldE;}
