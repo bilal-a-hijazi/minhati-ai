@@ -834,33 +834,13 @@
 </div>
 <textarea id="cvOutput" placeholder="ستظهر السيرة الذاتية هنا..." rows="16"></textarea>
 <section class="ats-analysis-panel" id="atsAnalysisPanel">
-  <div class="ats-panel-heading"><div><span class="ats-eyebrow">SMART ATS MATCH</span><h3>تحليل توافق السيرة الذاتية مع الوظيفة</h3><p>الصق وصف الوظيفة لاستخراج الكلمات المفتاحية وقياس المطابقة مع فحص بنية السيرة.</p></div><span class="ats-panel-icon">ATS</span></div>
-  <div class="compat-mode-actions">
-    <button type="button" class="teal-btn" data-click="analyzeATSCompatibility" data-args='["standard"]'>تحليل التوافق مع معيار ATS</button>
-    <button type="button" class="light" data-click="analyzeATSCompatibility" data-args='["opportunity"]'>تحليل التوافق مع فرصة محددة</button>
-  </div>
-  <div class="compat-opportunity-fields" id="atsOpportunityFields">
-    <label for="atsOpportunityType">نوع الفرصة</label>
-    <select id="atsOpportunityType" onchange="updateCompatibilityOpportunityLabels()"><option value="bachelor">منحة / قبول بكالوريوس</option><option value="master">منحة / قبول ماجستير</option><option value="job">وظيفة</option></select>
-    <label for="atsJobDescription" id="atsOpportunityLabel">متطلبات المنحة أو القبول الأكاديمي</label>
-    <textarea id="atsJobDescription" rows="5" placeholder="الصق شروط المنحة أو متطلبات القبول الأكاديمي هنا..."></textarea>
-  </div>
-  <div id="atsAnalysisResult" aria-live="polite"><div class="hint">سيظهر هنا تقييم الجاهزية البنيوية ومطابقة الكلمات المفتاحية.</div></div>
-</section>
+<div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED ATS REVIEW</span><h3>تحليل توافق المستند مع معيار ATS</h3><p>فحص ذكي للسيرة الناتجة وفق قابلية القراءة الآلية وبنية الأقسام ووضوح البيانات.</p></div><span class="ats-panel-icon">ATS</span></div>
+<div class="compat-mode-actions"><button type="button" class="teal-btn" id="atsAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["ats"]'>حلّل المستند وفق معيار ATS بالذكاء الاصطناعي</button></div>
+<div id="atsAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر التحليل للحصول على درجة واقعية ونقاط التحسين.</div></div></section>
 <section class="ats-analysis-panel europass-analysis-panel" id="europassAnalysisPanel" hidden>
-  <div class="ats-panel-heading"><div><span class="ats-eyebrow">EUROPASS CV MATCH</span><h3>تحليل توافق السيرة الذاتية مع معيار Europass</h3><p>يقيس مدى اكتمال بنية السيرة وتوافق أقسامها مع معايير Europass الأوروبية.</p></div><span class="ats-panel-icon europass-panel-icon" aria-label="Europass">EU</span></div>
-  <div class="compat-mode-actions">
-    <button type="button" class="teal-btn" data-click="analyzeEuropassCompatibility" data-args='["standard"]'>تحليل التوافق مع معيار Europass</button>
-    <button type="button" class="light" data-click="analyzeEuropassCompatibility" data-args='["opportunity"]'>تحليل التوافق مع فرصة محددة</button>
-  </div>
-  <div class="compat-opportunity-fields" id="europassOpportunityFields">
-    <label for="europassOpportunityType">نوع الفرصة</label>
-    <select id="europassOpportunityType" onchange="updateCompatibilityOpportunityLabels()"><option value="bachelor">منحة / قبول بكالوريوس</option><option value="master">منحة / قبول ماجستير</option><option value="job">وظيفة</option></select>
-    <label for="europassOpportunityDescription" id="europassOpportunityLabel">متطلبات المنحة أو القبول الأكاديمي</label>
-    <textarea id="europassOpportunityDescription" rows="5" placeholder="الصق شروط المنحة أو متطلبات القبول الأكاديمي هنا..."></textarea>
-  </div>
-  <div id="europassAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة الذاتية أولاً، ثم ابدأ تحليل توافق Europass.</div></div>
-</section>
+<div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED EUROPASS REVIEW</span><h3>تحليل توافق المستند مع معيار Europass</h3><p>فحص ذكي لبنية السيرة وأقسامها واللغات والمهارات وفق إرشادات Europass.</p></div><span class="ats-panel-icon europass-panel-icon" aria-label="Europass">EU</span></div>
+<div class="compat-mode-actions"><button type="button" class="teal-btn" id="europassAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["europass"]'>حلّل المستند وفق معيار Europass بالذكاء الاصطناعي</button></div>
+<div id="europassAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر التحليل للحصول على درجة واقعية ونقاط التحسين.</div></div></section>
 <div class="toolbar">
 <button class="teal-btn" id="cvPreviewBtn" data-click="toggleCVPreview"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-eye"></use></svg>معاينة القالب (ATS)</button>
 <button class="light" data-click="copyOutput" data-args="[&quot;cvOutput&quot;]">نسخ السيرة</button>
