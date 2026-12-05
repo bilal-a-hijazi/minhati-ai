@@ -841,7 +841,7 @@
   </div>
   <div class="compat-opportunity-fields" id="atsOpportunityFields">
     <label for="atsOpportunityType">نوع الفرصة</label>
-    <select id="atsOpportunityType"><option value="bachelor">منحة / قبول بكالوريوس</option><option value="master">منحة / قبول ماجستير</option><option value="job">وظيفة</option></select>
+    <select id="atsOpportunityType" onchange="updateCompatibilityOpportunityLabels()"><option value="bachelor">منحة / قبول بكالوريوس</option><option value="master">منحة / قبول ماجستير</option><option value="job">وظيفة</option></select>
     <label for="atsJobDescription" id="atsOpportunityLabel">متطلبات المنحة أو القبول الأكاديمي</label>
     <textarea id="atsJobDescription" rows="5" placeholder="الصق شروط المنحة أو متطلبات القبول الأكاديمي هنا..."></textarea>
   </div>
@@ -855,7 +855,7 @@
   </div>
   <div class="compat-opportunity-fields" id="europassOpportunityFields">
     <label for="europassOpportunityType">نوع الفرصة</label>
-    <select id="europassOpportunityType"><option value="bachelor">منحة / قبول بكالوريوس</option><option value="master">منحة / قبول ماجستير</option><option value="job">وظيفة</option></select>
+    <select id="europassOpportunityType" onchange="updateCompatibilityOpportunityLabels()"><option value="bachelor">منحة / قبول بكالوريوس</option><option value="master">منحة / قبول ماجستير</option><option value="job">وظيفة</option></select>
     <label for="europassOpportunityDescription" id="europassOpportunityLabel">متطلبات المنحة أو القبول الأكاديمي</label>
     <textarea id="europassOpportunityDescription" rows="5" placeholder="الصق شروط المنحة أو متطلبات القبول الأكاديمي هنا..."></textarea>
   </div>
