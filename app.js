@@ -2554,9 +2554,11 @@ function cvInline(text) {
 function normalizeATSWords(value) {
   return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[^\p{L}\p{N}+.#-]+/gu,' ').split(/\s+/).filter(Boolean);
 }
-function analyzeATSCompatibility() {
+function analyzeATSCompatibility(mode = 'opportunity') {
   const cv = $('cvOutput')?.value?.trim() || '';
-  const jd = $('atsJobDescription')?.value?.trim() || '';
+  const opportunityType = $('atsOpportunityType')?.value || 'bachelor';
+  const jd = mode === 'opportunity' ? ($('atsJobDescription')?.value?.trim() || '') : '';
+  if (mode === 'opportunity' && !jd) { if(result) result.innerHTML='<div class="notice info">أدخل متطلبات المنحة أو القبول الأكاديمي أو إعلان الوظيفة أولاً، ثم أعد التحليل.</div>'; return; }
   const result = $('atsAnalysisResult');
   if (!cv) { if(result) result.innerHTML='<div class="notice info">أنشئ السيرة أو الصق نصها أولاً، ثم أعد الفحص.</div>'; return; }
   const low=cv.toLowerCase(), words=normalizeATSWords(cv);
@@ -2592,9 +2594,12 @@ function analyzeATSCompatibility() {
 }
 
 
-function analyzeEuropassCompatibility() {
+function analyzeEuropassCompatibility(mode = 'standard') {
   const cv = $('cvOutput')?.value?.trim() || '';
   const result = $('europassAnalysisResult');
+  const opportunityType = $('europassOpportunityType')?.value || 'bachelor';
+  const opportunityText = mode === 'opportunity' ? ($('europassOpportunityDescription')?.value?.trim() || '') : '';
+  if (mode === 'opportunity' && !opportunityText) { if (result) result.innerHTML = '<div class="notice info">أدخل متطلبات المنحة أو القبول الأكاديمي أو إعلان الوظيفة أولاً، ثم أعد التحليل.</div>'; return; }
   if (!cv) { if (result) result.innerHTML = '<div class="notice info">أنشئ السيرة أو الصق نصها أولاً، ثم أعد التحليل.</div>'; return; }
   const checks = [];
   const add = (label, ok, weight, detail) => checks.push({label, ok, weight, detail});
@@ -2608,10 +2613,21 @@ function analyzeEuropassCompatibility() {
   add('التواريخ والترتيب الزمني', /\b(19|20)\d{2}\b/.test(cv), 8, 'أضف تواريخ دقيقة ورتب السجلات من الأحدث إلى الأقدم');
   add('أقسام إضافية منظمة', /(certifications|training|courses|awards|additional information|الشهادات|الدورات|التدريب|معلومات إضافية)/i.test(cv), 7, 'أضف الشهادات والدورات والمعلومات الإضافية عند توفرها');
   add('تنسيق نصي واضح بعناوين أقسام', !/[★◆■●]{3,}/.test(cv) && /\n/.test(cv), 7, 'استخدم عناوين واضحة وتنسيقاً نصياً يسهل قراءته');
-  const score = checks.reduce((sum, item) => sum + (item.ok ? item.weight : 0), 0);
+  const baseScore = checks.reduce((sum, item) => sum + (item.ok ? item.weight : 0), 0);
+  let opportunityMatched = [], opportunityMissing = [];
+  if (opportunityText) {
+    const stop = new Set('the and for with from that this your are was were have has will can should into about using required preferred skills experience education work role team knowledge support including applicant candidate responsibilities qualifications degree bachelor master scholarship university admission program programme'.split(' '));
+    const terms = [...new Set(normalizeATSWords(opportunityText).filter(w => w.length >= 3 && !stop.has(w)))].slice(0, 24);
+    const normalizedCv = normalizeATSWords(cv);
+    opportunityMatched = terms.filter(w => normalizedCv.includes(w) || cv.toLowerCase().includes(w));
+    opportunityMissing = terms.filter(w => !opportunityMatched.includes(w));
+  }
+  const opportunityScore = opportunityText && opportunityMatched.length + opportunityMissing.length ? Math.round(opportunityMatched.length / (opportunityMatched.length + opportunityMissing.length) * 20) : 0;
+  const score = Math.min(100, baseScore + (opportunityText ? opportunityScore : 0));
   const grade = score >= 85 ? 'توافق مرتفع مبدئياً' : score >= 70 ? 'توافق جيد مع فرص للتحسين' : score >= 50 ? 'توافق جزئي ويحتاج استكمالاً' : 'يحتاج إلى استكمال أقسام أساسية';
   const color = score >= 85 ? 'success' : score >= 65 ? 'info' : 'warning';
   const rows = checks.map(item => '<div class="ats-check-row"><span>' + (item.ok ? '✓ ' : '! ') + esc(item.label) + '</span><small>' + esc(item.detail) + '</small></div>').join('');
+  const opportunityDetails = opportunityText ? '<div class="ats-terms"><b>متطلبات متطابقة (' + opportunityMatched.length + ')</b><p>' + esc(opportunityMatched.join('، ') || 'لا توجد مطابقة واضحة بعد') + '</p><b>متطلبات غير ظاهرة في السيرة (' + opportunityMissing.length + ')</b><p>' + esc(opportunityMissing.join('، ') || 'لا توجد عناصر ناقصة ضمن العينة') + '</p></div>' : '';
   result.innerHTML = '<div class="ats-score-head"><div><span class="ats-eyebrow">EUROPASS COMPATIBILITY</span><h4>نتيجة التوافق: ' + score + '/100</h4><span class="badge ' + color + '">' + grade + '</span></div><div class="ats-score-ring" style="--ats-score:' + score + '"><strong>' + score + '%</strong></div></div><p class="hint">هذه درجة إرشادية لمدى اكتمال وتوافق محتوى السيرة مع بنية Europass، وليست اعتماداً رسمياً من الاتحاد الأوروبي.</p><div class="ats-check-list">' + rows + '</div><div class="notice info">أضف فقط المعلومات الصحيحة التي تنطبق عليك. لا يلزم وجود خبرة عمل أو شهادات إذا لم تكن لديك.</div>';
   result.dataset.score = String(score);
 }
@@ -5792,6 +5808,15 @@ function setCVInputMode(mode) {
 })();
 
 /* ---------- CV Template System Switcher (ATS vs. Europass CV) ---------- */
+function updateCompatibilityOpportunityLabels() {
+  const type = $('atsOpportunityType')?.value || 'bachelor';
+  const labels = {bachelor:'متطلبات المنحة أو القبول الأكاديمي للبكالوريوس',master:'متطلبات المنحة أو القبول الأكاديمي للماجستير',job:'الوصف الوظيفي ومتطلبات الوظيفة'};
+  const placeholders = {bachelor:'الصق شروط منحة البكالوريوس أو متطلبات القبول...',master:'الصق شروط منحة الماجستير أو متطلبات القبول...',job:'الصق إعلان الوظيفة ومتطلباتها...'};
+  const aLabel=$('atsOpportunityLabel'),aText=$('atsJobDescription');
+  const eLabel=$('europassOpportunityLabel'),eText=$('europassOpportunityDescription');
+  if(aLabel)aLabel.textContent=labels[type]; if(aText)aText.placeholder=placeholders[type];
+  if(eLabel)eLabel.textContent=labels[type]; if(eText)eText.placeholder=placeholders[type];
+}
 function updateCVTemplateGuide() {
   const tpl = $('cvTemplate')?.value || 'standard';
   const box = $('cvTemplateGuide');
@@ -5807,6 +5832,7 @@ function updateCVTemplateGuide() {
         : 'النظام الدولي (ATS): عمود واحد نظيف، بلا صور أو جداول، يركّز على الإنجازات المختصرة والكلمات المفتاحية للفرصة.';
     }
   }
+  updateCompatibilityOpportunityLabels();
   const isEuro = tpl === 'europass';
   const atsPanel = $('atsAnalysisPanel');
   const euroPanel = $('europassAnalysisPanel');
