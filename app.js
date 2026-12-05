@@ -1620,6 +1620,7 @@ async function runSearchMode(mode = activeSearchMode) {
         applicantNationality,
         scope,
         freshness: age,
+        availability: $('searchAvailability')?.value || 'open',
         domains,
         language: 'auto',
         multilingual: true
