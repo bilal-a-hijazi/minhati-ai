@@ -1681,3 +1681,20 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .euro-guidance,.euro-footnote{margin:9px 0;color:var(--muted);font-size:10px;line-height:1.7}.euro-divider{height:1px;background:var(--line);margin:16px 0}
 .euro-custom-head{margin-bottom:8px}.euro-custom-title{flex:1;min-width:0}.euro-custom-actions{display:flex;gap:4px}.euro-custom-actions button{min-width:30px}.euro-custom-row textarea{width:100%}
 @media(max-width:640px){.europass-studio-panel{padding:12px;border-radius:14px}.euro-panel-head{align-items:flex-start}.euro-cefr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.euro-cefr-grid label:last-child{grid-column:1/-1}.euro-custom-head{align-items:stretch;flex-direction:column}.euro-custom-actions{justify-content:flex-end}.euro-subhead{align-items:flex-start}.euro-add{padding:7px 8px;font-size:10px}}
+
+/* ATS analysis panel */
+.ats-analysis-panel{margin:16px 0;padding:16px;border:1px solid var(--border,#dfe5ec);border-radius:16px;background:var(--surface,#fff)}
+.ats-panel-heading,.ats-score-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ats-panel-heading h3,.ats-score-head h4{margin:4px 0;font-size:1rem}
+.ats-panel-heading p{margin:4px 0 12px;color:var(--muted,#687386);font-size:.86rem}
+.ats-eyebrow{font-size:.68rem;letter-spacing:.12em;font-weight:800;color:#138b75}
+.ats-panel-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#e9f7f3;color:#087b68;font-weight:900}
+.ats-score-ring{--ats-score:0;width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#159477 calc(var(--ats-score)*1%),#e8edf2 0);position:relative}
+.ats-score-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--surface,#fff)}
+.ats-score-ring strong{position:relative;font-size:.95rem}
+.ats-check-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0}
+.ats-check-row{padding:10px;border:1px solid var(--border,#e2e8ef);border-radius:10px;font-size:.83rem}
+.ats-check-row small{display:block;color:var(--muted,#687386);margin-top:4px}
+.ats-terms{padding:12px;border-radius:12px;background:var(--surface-soft,#f7f9fb);margin:12px 0;font-size:.85rem}
+.ats-terms p{margin:5px 0 12px;overflow-wrap:anywhere}
+@media(max-width:600px){.ats-analysis-panel{padding:12px}.ats-panel-heading{align-items:flex-start}.ats-check-list{grid-template-columns:1fr}}
