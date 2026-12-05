@@ -5782,6 +5782,23 @@ function updateCVTemplateGuide() {
         : 'النظام الدولي (ATS): عمود واحد نظيف، بلا صور أو جداول، يركّز على الإنجازات المختصرة والكلمات المفتاحية للفرصة.';
     }
   }
+  const isEuro = tpl === 'europass';
+  const atsPanel = $('atsAnalysisPanel');
+  if (atsPanel) {
+    atsPanel.hidden = isEuro;
+    atsPanel.setAttribute('aria-hidden', isEuro ? 'true' : 'false');
+  }
+  const outputHeading = document.querySelector('.document-output-pane .output-pane-heading');
+  if (outputHeading) {
+    const kicker = outputHeading.querySelector('.output-kicker');
+    const title = outputHeading.querySelector('h3');
+    const desc = outputHeading.querySelector('p');
+    if (kicker) kicker.textContent = isEuro ? 'EUROPASS CV WORKSPACE' : 'LIVE ATS WORKSPACE';
+    if (title) title.textContent = isEuro ? 'معاينة ومخرجات السيرة الأوروبية' : 'معاينة ومخرجات سيرة ATS';
+    if (desc) desc.textContent = isEuro ? 'راجع بنية Europass والأقسام والبيانات قبل تصدير سيرتك.' : 'حلّل توافق السيرة مع الوظيفة، راجع الكلمات المفتاحية ثم صدّرها.';
+  }
+  const auditTitle = document.querySelector('.document-output-pane .audit-panel h3');
+  if (auditTitle) auditTitle.textContent = isEuro ? 'مراجعة Europass قبل التصدير' : 'التدقيق الذكي قبل التصدير';
   const previewBox = $('cvLivePreview');
   const isOpen = Boolean(previewBox && previewBox.classList.contains('open'));
   const btn = $('cvPreviewBtn');
