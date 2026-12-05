@@ -1720,3 +1720,21 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .compat-mode-actions button{flex:1 1 220px;min-height:44px}
 
 .compat-mode-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.compat-mode-actions button{width:100%;min-height:46px;font-weight:700}.cv-ai-review-raw{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:10px;background:var(--surface-soft,#f7f9fb);font-size:.85rem}
+
+
+/* CV template-first workflow */
+.cv-template-choice { padding: 16px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-subtle); }
+.cv-template-choice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 14px 0; }
+.cv-template-choice-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 148px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: start; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.cv-template-choice-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cv-template-choice-btn.active { border: 2px solid var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+.cv-template-choice-btn strong { font-size: 14px; font-weight: 800; }
+.cv-template-choice-btn small { color: var(--muted); font-size: 12px; line-height: 1.65; }
+.cv-template-choice-mark { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 30px; padding: 0 9px; border-radius: 8px; background: var(--surface-alt); color: var(--ink); font-size: 12px; font-weight: 900; letter-spacing: .04em; }
+.cv-structured-form[hidden], .cv-structured-settings[hidden], .cv-template-choice[hidden] { display: none !important; }
+.cv-structured-settings { margin-top: 14px; }
+.cv-length-row { margin-top: 12px; }
+@media (max-width: 640px) {
+  .cv-template-choice-grid { grid-template-columns: 1fr; }
+  .cv-template-choice-btn { min-height: 0; }
+}
