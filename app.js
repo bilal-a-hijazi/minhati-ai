@@ -5809,13 +5809,12 @@ function setCVInputMode(mode) {
 
 /* ---------- CV Template System Switcher (ATS vs. Europass CV) ---------- */
 function updateCompatibilityOpportunityLabels() {
-  const type = $('atsOpportunityType')?.value || 'bachelor';
   const labels = {bachelor:'متطلبات المنحة أو القبول الأكاديمي للبكالوريوس',master:'متطلبات المنحة أو القبول الأكاديمي للماجستير',job:'الوصف الوظيفي ومتطلبات الوظيفة'};
   const placeholders = {bachelor:'الصق شروط منحة البكالوريوس أو متطلبات القبول...',master:'الصق شروط منحة الماجستير أو متطلبات القبول...',job:'الصق إعلان الوظيفة ومتطلباتها...'};
-  const aLabel=$('atsOpportunityLabel'),aText=$('atsJobDescription');
-  const eLabel=$('europassOpportunityLabel'),eText=$('europassOpportunityDescription');
-  if(aLabel)aLabel.textContent=labels[type]; if(aText)aText.placeholder=placeholders[type];
-  if(eLabel)eLabel.textContent=labels[type]; if(eText)eText.placeholder=placeholders[type];
+  [['atsOpportunityType','atsOpportunityLabel','atsJobDescription'],['europassOpportunityType','europassOpportunityLabel','europassOpportunityDescription']].forEach(([selectId,labelId,textId])=>{
+    const type=$(selectId)?.value||'bachelor',label=$(labelId),field=$(textId);
+    if(label)label.textContent=labels[type]; if(field)field.placeholder=placeholders[type];
+  });
 }
 function updateCVTemplateGuide() {
   const tpl = $('cvTemplate')?.value || 'standard';
