@@ -7904,6 +7904,8 @@ function guardField(elOrId, opts) {
     baseGuide.apply(this, arguments);
     const isEuro = ($('cvTemplate')?.value || 'standard') === 'europass';
     const isEn = currentUiLang === 'en';
+    const modeMark = $('cvModeMark');
+    if (modeMark) { modeMark.hidden = !isEuro; modeMark.textContent = isEuro ? 'EU' : 'ATS'; modeMark.setAttribute('aria-label', isEuro ? 'Europass' : 'ATS'); }
     const kicker = document.querySelector('#cv .output-kicker');
     const heading = document.querySelector('#cv .output-pane-heading h3');
     const description = document.querySelector('#cv .output-pane-heading p');
