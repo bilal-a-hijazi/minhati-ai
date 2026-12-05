@@ -2591,6 +2591,31 @@ function analyzeATSCompatibility() {
   result.dataset.score=String(score);
 }
 
+
+function analyzeEuropassCompatibility() {
+  const cv = $('cvOutput')?.value?.trim() || '';
+  const result = $('europassAnalysisResult');
+  if (!cv) { if (result) result.innerHTML = '<div class="notice info">أنشئ السيرة أو الصق نصها أولاً، ثم أعد التحليل.</div>'; return; }
+  const checks = [];
+  const add = (label, ok, weight, detail) => checks.push({label, ok, weight, detail});
+  add('البيانات الشخصية ووسائل التواصل', /@|linkedin\\.com|github\\.com|\\+?\\d[\\d\\s().-]{6,}\\d/i.test(cv), 12, 'تأكد من وجود بيانات اتصال صحيحة وقابلة للقراءة');
+  add('نبذة شخصية أو ملخص مهني', /(about me|profile|summary|نبذة عني|الملخص المهني|الملخص الأكاديمي)/i.test(cv), 10, 'أضف نبذة موجزة تعكس هدفك وخلفيتك');
+  add('التعليم والتدريب', /(education|education and training|التعليم|التعليم والتدريب)/i.test(cv), 14, 'استخدم قسماً واضحاً للتعليم والمؤهلات');
+  add('الخبرات أو الأنشطة التطوعية', /(experience|work experience|volunteer|volunteering|الخبرة|الخبرات|التطوع|الأنشطة)/i.test(cv), 10, 'أدرج الخبرات أو التطوع إن وجدت، دون اختلاق خبرة');
+  add('المشاريع والإنجازات', /(projects|achievements|المشاريع|الإنجازات)/i.test(cv), 10, 'أضف المشاريع أو الإنجازات ذات الصلة إن وجدت');
+  add('المهارات', /(skills|المهارات)/i.test(cv), 10, 'أدرج المهارات التقنية والشخصية ذات الصلة');
+  add('اللغات ومستوى CEFR', /(languages|language skills|اللغات)/i.test(cv) && /\\b(A1|A2|B1|B2|C1|C2)\\b/i.test(cv), 12, 'اذكر اللغات ومستواها وفق CEFR عند توفر تقييم موثوق');
+  add('التواريخ والترتيب الزمني', /\\b(19|20)\\d{2}\\b/.test(cv), 8, 'أضف تواريخ دقيقة ورتب السجلات من الأحدث إلى الأقدم');
+  add('أقسام إضافية منظمة', /(certifications|training|courses|awards|additional information|الشهادات|الدورات|التدريب|معلومات إضافية)/i.test(cv), 7, 'أضف الشهادات والدورات والمعلومات الإضافية عند توفرها');
+  add('تنسيق نصي واضح بعناوين أقسام', !/[★◆■●]{3,}/.test(cv) && /\\n/.test(cv), 7, 'استخدم عناوين واضحة وتنسيقاً نصياً يسهل قراءته');
+  const score = checks.reduce((sum, item) => sum + (item.ok ? item.weight : 0), 0);
+  const grade = score >= 85 ? 'توافق مرتفع مبدئياً' : score >= 70 ? 'توافق جيد مع فرص للتحسين' : score >= 50 ? 'توافق جزئي ويحتاج استكمالاً' : 'يحتاج إلى استكمال أقسام أساسية';
+  const color = score >= 85 ? 'success' : score >= 65 ? 'info' : 'warning';
+  const rows = checks.map(item => '<div class="ats-check-row"><span>' + (item.ok ? '✓ ' : '! ') + esc(item.label) + '</span><small>' + esc(item.detail) + '</small></div>').join('');
+  result.innerHTML = '<div class="ats-score-head"><div><span class="ats-eyebrow">EUROPASS COMPATIBILITY</span><h4>نتيجة التوافق: ' + score + '/100</h4><span class="badge ' + color + '">' + grade + '</span></div><div class="ats-score-ring" style="--ats-score:' + score + '"><strong>' + score + '%</strong></div></div><p class="hint">هذه درجة إرشادية لمدى اكتمال وتوافق محتوى السيرة مع بنية Europass، وليست اعتماداً رسمياً من الاتحاد الأوروبي.</p><div class="ats-check-list">' + rows + '</div><div class="notice info">أضف فقط المعلومات الصحيحة التي تنطبق عليك. لا يلزم وجود خبرة عمل أو شهادات إذا لم تكن لديك.</div>';
+  result.dataset.score = String(score);
+}
+
 function buildCVTemplate(text, outputLanguage = 'auto') {
   const raw = String(text || '').replace(/^\uFEFF/, '').replace(/```[\s\S]*?```/g, '');
   const lines = raw.split(/\r?\n/).map(cvCleanLine).filter(Boolean);
@@ -5784,9 +5809,14 @@ function updateCVTemplateGuide() {
   }
   const isEuro = tpl === 'europass';
   const atsPanel = $('atsAnalysisPanel');
+  const euroPanel = $('europassAnalysisPanel');
   if (atsPanel) {
     atsPanel.hidden = isEuro;
     atsPanel.setAttribute('aria-hidden', isEuro ? 'true' : 'false');
+  }
+  if (euroPanel) {
+    euroPanel.hidden = !isEuro;
+    euroPanel.setAttribute('aria-hidden', isEuro ? 'false' : 'true');
   }
   const outputHeading = document.querySelector('.document-output-pane .output-pane-heading');
   if (outputHeading) {
