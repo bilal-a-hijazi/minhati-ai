@@ -5774,7 +5774,9 @@ function setCVTemplateMode(mode) {
   if (uploadSelect) uploadSelect.value = tpl;
   const form = $('cvStructuredForm');
   const settings = $('cvStructuredSettings');
+  const europassEditor = $('europassStudioV2');
   const structuredActive = $('cvPanelStructured')?.classList.contains('active');
+  if (europassEditor) europassEditor.hidden = tpl !== 'europass';
   if (form) form.hidden = !structuredActive;
   if (settings) settings.hidden = !structuredActive;
   const generateBar = $('cvGenerateBar');
@@ -5844,6 +5846,8 @@ function updateCVTemplateGuide() {
 
   applyCVTemplateFields();
   const isEuro = tpl === 'europass';
+  const europassEditor = $('europassStudioV2');
+  if (europassEditor) europassEditor.hidden = !isEuro;
   const atsPanel = $('atsAnalysisPanel');
   const euroPanel = $('europassAnalysisPanel');
   if (atsPanel) {
@@ -8017,6 +8021,7 @@ function guardField(elOrId, opts) {
   function mount() {
     const dynamic=$id('cvDynamicFields'); if(!dynamic||$id('europassStudioV2')) return;
     const panel=document.createElement('section'); panel.id='europassStudioV2'; panel.className='europass-studio-panel';
+    panel.hidden = $id('cvTemplate')?.value !== 'europass';
     panel.innerHTML='<div class="euro-panel-head"><div><span class="euro-eyebrow">EUROPASS PROFILE BUILDER</span><h3>'+tr('محرر Europass المتقدم','Advanced Europass editor')+'</h3><p>'+tr('أدخل تقييمك بنفسك. لن يستنتج النظام مستوى لغة لم تحدده.','Enter your own assessment. The system will never infer an unselected language level.')+'</p></div><span class="euro-mark">EU</span></div><div class="euro-subhead"><div><b>'+tr('تقييم اللغات وفق CEFR','CEFR language self-assessment')+'</b><small>'+tr('خمسة أبعاد مستقلة لكل لغة من A1 إلى C2','Five independent dimensions per language, A1–C2')+'</small></div><button type="button" class="euro-add" id="euroAddLanguage">+ '+tr('إضافة لغة','Add language')+'</button></div><div id="euroLanguageRows" class="euro-language-list"></div><div class="euro-guidance">'+tr('اختر المستوى الذي تستطيع إثباته فعليًا. اترك البعد فارغًا إذا لم تقيّمه بعد.','Choose only a level you can demonstrate. Leave a dimension blank if it has not been assessed.')+'</div><div class="euro-divider"></div><div class="euro-subhead"><div><b>'+tr('الأقسام الإضافية المخصصة','Custom CV sections')+'</b><small>'+tr('أضف أقسامًا مثل العضويات أو المؤتمرات أو المنشورات أو أي قسم مناسب.','Add memberships, conferences, publications, or another relevant section.')+'</small></div><button type="button" class="euro-add" id="euroAddSection">+ '+tr('إضافة قسم','Add section')+'</button></div><div id="euroCustomRows" class="euro-custom-list"></div><p class="euro-footnote">'+tr('ستدخل هذه البيانات ضمن طلب إنشاء السيرة وتدقيقها.','These details are included in CV generation and review.')+'</p>';
     const lang=dynamic.querySelector('[data-cv-field="languages"]'); if(lang)lang.insertAdjacentElement('afterend',panel);else dynamic.appendChild(panel);
     $id('euroAddLanguage').addEventListener('click',addLanguage); $id('euroAddSection').addEventListener('click',addCustom);
