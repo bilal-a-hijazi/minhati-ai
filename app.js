@@ -2077,6 +2077,7 @@ function wordCountStatus(count, range) {
 function updateCVStats() {
   if ($('cvStats')) $('cvStats').textContent = 'عدد الكلمات: ' + letterWordCount($('cvOutput')?.value || '');
   if ($('cvLivePreview')?.classList.contains('open')) renderLiveCVPreview();
+  if ($('atsAnalysisResult')?.dataset.score) analyzeATSCompatibility();
 }
 function updateMotivationGuide() {
   const cfg = letterTypeConfig('mot'), count = letterWordCount($('motOutput')?.value || '');
@@ -2548,6 +2549,48 @@ function cvInline(text) {
     .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
     .replace(/\*{2,}/g, '');
 }
+
+/* ---------- ATS Readiness & Job Match Analyzer ---------- */
+function normalizeATSWords(value) {
+  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[ًٌٍَُِّْٰ]/g,'').replace(/[^\p{L}\p{N}+.#-]+/gu,' ').split(/\s+/).filter(Boolean);
+}
+function analyzeATSCompatibility() {
+  const cv = $('cvOutput')?.value?.trim() || '';
+  const jd = $('atsJobDescription')?.value?.trim() || '';
+  const result = $('atsAnalysisResult');
+  if (!cv) { if(result) result.innerHTML='<div class="notice info">أنشئ السيرة أو الصق نصها أولاً، ثم أعد الفحص.</div>'; return; }
+  const low=cv.toLowerCase(), words=normalizeATSWords(cv);
+  const stop=new Set(('the and for with from that this your you our are was were have has had will can may should into about across using use used required preferred ability skills experience education work role team strong excellent good knowledge support including such their they them his her its not all any per who what when where how as an to of in on at by or is be do we i a an applicant candidate responsibilities qualifications requirement requirements job description apply application bachelor master degree university college scholarship position company'.split(' ')).concat(['من','في','على','إلى','عن','مع','هذا','هذه','ذلك','التي','الذي','وهو','وهي','أن','إن','كان','تم','كل','بعض','لدى','لذلك','كما','أو','ثم','قد','لا','ما','هو','هي','منها','لها','له','ضمن','خلال','بعد','قبل','حتى','أكثر','أقل']));
+  const checks=[];
+  const add=(label,ok,weight,detail)=>checks.push({label,ok,weight,detail});
+  add('بيانات الاتصال والبريد الإلكتروني',/@/.test(cv)&&/(\+?\d[\d\s().-]{6,}\d)/.test(cv),12,'وجود بريد إلكتروني ورقم هاتف قابلين للاستخراج');
+  add('اسم واضح في بداية السيرة',words.length>2&&words.slice(0,8).length>=2,7,'ابدأ بالاسم ثم بيانات الاتصال');
+  add('أقسام تعليم ومهارات',/(education|education and training|التعليم|التعليم والتدريب)/i.test(cv)&&/(skills|المهارات|digital skills)/i.test(cv),14,'عناوين نصية قياسية يسهل على الأنظمة التعرف عليها');
+  add('خبرة أو مشاريع أو أنشطة',/(experience|projects|volunteer|المشاريع|الخبرة|التطوع|الأنشطة)/i.test(cv),10,'أضف الأقسام ذات الصلة فقط');
+  add('نقاط ومسؤوليات قابلة للقراءة',/(^|\n)\s*[-•*]/m.test(cv),8,'استخدم نقاطًا نصية واضحة بدل الفقرات الطويلة');
+  add('تواريخ أو فترات زمنية',/\b(19|20)\d{2}\b|\b(present|current|الحالي|حتى الآن)\b/i.test(cv),7,'أضف تواريخ صحيحة لكل سجل حيث تتوفر');
+  add('روابط مهنية قابلة للاستخراج',/(linkedin\.com|github\.com|https?:\/\/)/i.test(cv),4,'أضف الروابط المهنية عند توفرها');
+  add('حجم محتوى مناسب مبدئيًا',words.length>=80&&words.length<=1300,8,'المحتوى الحالي '+words.length+' كلمة؛ لا تختصر معلومات مهمة لمجرد بلوغ رقم');
+  add('نص واضح دون زخرفة مفرطة',!/[★◆■●]{3,}/.test(cv)&&!/(\|\s*\|\s*\|){2,}/.test(cv),5,'تجنب الزخارف والجداول النصية المعقدة');
+  let matched=[],missing=[],keywordScore=0;
+  if(jd){
+    const jdWords=normalizeATSWords(jd).filter(w=>w.length>=3&&!stop.has(w)&&!/^\d+$/.test(w));
+    const freq=new Map(); jdWords.forEach(w=>freq.set(w,(freq.get(w)||0)+1));
+    const terms=[...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,18).map(x=>x[0]);
+    matched=terms.filter(t=>words.includes(t)||low.includes(t));
+    missing=terms.filter(t=>!matched.includes(t));
+    keywordScore=terms.length?Math.round(matched.length/terms.length*25):0;
+  }
+  const base=checks.reduce((n,c)=>n+(c.ok?c.weight:0),0);
+  const score=Math.min(100,base+(jd?keywordScore:0));
+  const grade=score>=85?'قوي مبدئيًا':score>=70?'جيد ويحتاج تحسينات':score>=50?'يحتاج تحسينًا':'يحتاج مراجعة شاملة';
+  const color=score>=85?'success':score>=65?'info':'warning';
+  const checkHtml=checks.map(c=>'<div class="ats-check-row"><span>'+ (c.ok?'✓':'!') +' '+esc(c.label)+'</span><small>'+esc(c.detail)+'</small></div>').join('');
+  const termsHtml=jd?'<div class="ats-terms"><b>كلمات مطابقة ('+matched.length+')</b><p>'+esc(matched.join('، ')||'لا توجد مطابقة واضحة بعد')+'</p><b>كلمات تحتاج إضافتها إذا كانت صحيحة وتنطبق عليك ('+missing.length+')</b><p>'+esc(missing.join('، ')||'لا توجد كلمات أساسية مفقودة ضمن العينة')+'</p></div>':'<div class="hint">أضف وصف الوظيفة للحصول على تحليل الكلمات المفتاحية والمطابقة. الدرجة الحالية تقيس الجاهزية البنيوية فقط.</div>';
+  result.innerHTML='<div class="ats-score-head"><div><span class="ats-eyebrow">ATS READINESS CHECK</span><h4>نتيجة الفحص: '+score+'/100</h4><span class="badge '+color+'">'+grade+'</span></div><div class="ats-score-ring" style="--ats-score:'+score+'"><strong>'+score+'%</strong></div></div><p class="hint">هذه درجة إرشادية داخلية وليست نتيجة مضمونة من أي نظام توظيف أو ضمانًا لاجتياز ATS.</p><div class="ats-check-list">'+checkHtml+'</div>'+termsHtml+'<div class="notice info">لا تضف أي كلمة مفتاحية أو مهارة لا تمتلكها فعليًا. أعد صياغة الحقائق الموجودة فقط.</div>';
+  result.dataset.score=String(score);
+}
+
 function buildCVTemplate(text, outputLanguage = 'auto') {
   const raw = String(text || '').replace(/^\uFEFF/, '').replace(/```[\s\S]*?```/g, '');
   const lines = raw.split(/\r?\n/).map(cvCleanLine).filter(Boolean);
