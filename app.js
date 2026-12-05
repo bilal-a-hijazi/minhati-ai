@@ -2176,6 +2176,7 @@ function setCVType(type) {
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
   reorderCVFieldsForType(type);
+  applyCVTemplateFields();
   const note = $('cvModeNote'), label = $('cvScholarshipLabel'), target = $('cvTarget'), gen = $('cvGenerate');
   if (type === 'job') {
     note.textContent = 'يركّز على الخبرات العملية والمهارات والإنجازات أولاً، ثم المشاريع والتعليم.';
@@ -5747,6 +5748,10 @@ function setCVInputMode(mode) {
   $('cvModeBtnUpload')?.setAttribute('aria-selected', !isStruct ? 'true' : 'false');
   $('cvPanelStructured')?.classList.toggle('active', isStruct);
   $('cvPanelUpload')?.classList.toggle('active', !isStruct);
+  const structuredForm = $('cvStructuredForm');
+  const structuredSettings = $('cvStructuredSettings');
+  if (structuredForm && !isStruct) structuredForm.hidden = true;
+  if (structuredSettings) structuredSettings.hidden = isStruct ? !Boolean($('cvTemplateChoice')?.querySelector('.active')) : true;
   try { localStorage.setItem('minhati_cv_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch {}
 }
 (function initCVInputMode() {
@@ -5758,6 +5763,63 @@ function setCVInputMode(mode) {
 
 /* ---------- CV Template System Switcher (ATS vs. Europass CV) ---------- */
 
+function setCVTemplateMode(mode) {
+  const tpl = mode === 'europass' ? 'europass' : 'standard';
+  const select = $('cvTemplate');
+  if (select) select.value = tpl;
+  const uploadSelect = $('cvTemplateUpload');
+  if (uploadSelect) uploadSelect.value = tpl;
+  const form = $('cvStructuredForm');
+  const settings = $('cvStructuredSettings');
+  if (form) form.hidden = false;
+  if (settings) settings.hidden = false;
+  $('cvChooseATS')?.classList.toggle('active', tpl === 'standard');
+  $('cvChooseEuropass')?.classList.toggle('active', tpl === 'europass');
+  $('cvChooseATS')?.setAttribute('aria-pressed', tpl === 'standard' ? 'true' : 'false');
+  $('cvChooseEuropass')?.setAttribute('aria-pressed', tpl === 'europass' ? 'true' : 'false');
+  const title = $('cvStructuredFieldsTitle');
+  if (title) title.textContent = tpl === 'europass' ? 'بيانات السيرة وفق أقسام Europass' : 'بيانات السيرة وفق نظام ATS';
+  updateCVTemplateGuide();
+  applyCVTemplateFields();
+}
+function applyCVTemplateFields() {
+  const tpl = $('cvTemplate')?.value || 'standard';
+  const type = $('cvType')?.value || 'bachelor';
+  const container = $('cvDynamicFields');
+  if (!container) return;
+  const eu = tpl === 'europass';
+  const order = eu
+    ? ['summary','education','experience','volunteering','projects','languages','skills','certificates','research','awards','references']
+    : (type === 'job'
+      ? ['summary','experience','skills','projects','education','certificates','languages','volunteering','awards','research','references']
+      : ['summary','education','projects','skills','certificates','languages','volunteering','experience','awards','research','references']);
+  order.forEach((key,index) => {
+    const block = container.querySelector('[data-cv-field="' + key + '"]');
+    if (block) block.style.order = String(index);
+  });
+  const refs = container.querySelector('[data-cv-field="references"]');
+  if (refs) refs.classList.toggle('is-hidden', !eu);
+  const research = container.querySelector('[data-cv-field="research"]');
+  if (research) research.classList.toggle('is-hidden', type !== 'master' && !$('cvResearchInterests')?.value.trim());
+  const labels = {
+    summary: eu ? 'ABOUT ME — نبذة عني' : 'الملخص الشخصي أو الأكاديمي',
+    education: eu ? 'EDUCATION AND TRAINING — التعليم والتدريب' : 'التعليم',
+    experience: eu ? 'WORK EXPERIENCE — الخبرة العملية (إن وجدت)' : 'الخبرات العملية أو التدريب',
+    volunteering: eu ? 'VOLUNTEERING AND ACTIVITIES — التطوع والأنشطة' : 'التطوع والأنشطة والقيادة',
+    projects: eu ? 'PROJECTS — المشاريع' : 'المشاريع',
+    skills: eu ? 'DIGITAL AND OTHER SKILLS — المهارات الرقمية وغيرها' : 'المهارات',
+    certificates: eu ? 'CERTIFICATIONS AND TRAINING — الشهادات والدورات' : 'الشهادات والدورات والتدريب',
+    languages: eu ? 'LANGUAGE SKILLS — اللغات ومستوياتها الحقيقية' : 'اللغات ومستوياتها',
+    awards: eu ? 'HONOURS AND AWARDS — الجوائز والإنجازات' : 'الجوائز والإنجازات (اختياري)',
+    references: 'REFERENCES — المراجع (اختياري)',
+    research: 'RESEARCH INTERESTS — الاهتمامات البحثية'
+  };
+  Object.entries(labels).forEach(([key,label]) => {
+    const block = container.querySelector('[data-cv-field="' + key + '"]');
+    const el = block?.querySelector('label');
+    if (el) el.textContent = label;
+  });
+}
 function updateCVTemplateGuide() {
   const tpl = $('cvTemplate')?.value || 'standard';
   const box = $('cvTemplateGuide');
@@ -5774,6 +5836,7 @@ function updateCVTemplateGuide() {
     }
   }
 
+  applyCVTemplateFields();
   const isEuro = tpl === 'europass';
   const atsPanel = $('atsAnalysisPanel');
   const euroPanel = $('europassAnalysisPanel');
