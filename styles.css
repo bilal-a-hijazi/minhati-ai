@@ -1708,3 +1708,7 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .cv-mode-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:#fff4dc;color:#b77912;border:1px solid #f2d9a5;font-size:12px;font-weight:900;letter-spacing:.04em}
 .cv-mode-mark[hidden]{display:none!important}
 @media(max-width:600px){.cv-mode-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}}
+
+/* Europass review badge: same placement and visual weight as ATS badge */
+.europass-panel-heading{margin-bottom:12px}
+.europass-panel-icon{background:#e9f7f3!important;color:#087b68!important;border:1px solid #ccebe1}
