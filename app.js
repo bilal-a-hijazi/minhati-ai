@@ -5777,7 +5777,7 @@ function setCVTemplateMode(mode) {
   if (form) form.hidden = !structuredActive;
   if (settings) settings.hidden = !structuredActive;
   const generateBar = $('cvGenerateBar');
-  if (generateBar) generateBar.hidden = structuredActive;
+  if (generateBar) generateBar.hidden = false;
   $('cvChooseATS')?.classList.toggle('active', tpl === 'standard');
   $('cvChooseEuropass')?.classList.toggle('active', tpl === 'europass');
   $('cvChooseATS')?.setAttribute('aria-pressed', tpl === 'standard' ? 'true' : 'false');
