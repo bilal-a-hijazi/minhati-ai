@@ -5752,7 +5752,7 @@ function setCVInputMode(mode) {
   const structuredSettings = $('cvStructuredSettings');
   const hasTemplate = Boolean($('cvTemplateChoice')?.querySelector('.active'));
   if (structuredForm) structuredForm.hidden = !isStruct || !hasTemplate;
-  if (structuredSettings) structuredSettings.hidden = !isStruct || !hasTemplate;
+  if (structuredSettings) structuredSettings.hidden = isStruct && !hasTemplate;
   const generateBar = $('cvGenerateBar');
   if (generateBar) generateBar.hidden = isStruct && !hasTemplate;
   try { localStorage.setItem('minhati_cv_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch {}
