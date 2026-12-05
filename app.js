@@ -5750,10 +5750,11 @@ function setCVInputMode(mode) {
   $('cvPanelUpload')?.classList.toggle('active', !isStruct);
   const structuredForm = $('cvStructuredForm');
   const structuredSettings = $('cvStructuredSettings');
-  if (structuredForm && !isStruct) structuredForm.hidden = true;
-  if (structuredSettings) structuredSettings.hidden = isStruct ? !Boolean($('cvTemplateChoice')?.querySelector('.active')) : true;
+  const hasTemplate = Boolean($('cvTemplateChoice')?.querySelector('.active'));
+  if (structuredForm) structuredForm.hidden = !isStruct || !hasTemplate;
+  if (structuredSettings) structuredSettings.hidden = !isStruct || !hasTemplate;
   const generateBar = $('cvGenerateBar');
-  if (generateBar) generateBar.hidden = isStruct && !Boolean($('cvTemplateChoice')?.querySelector('.active'));
+  if (generateBar) generateBar.hidden = isStruct && !hasTemplate;
   try { localStorage.setItem('minhati_cv_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch {}
 }
 (function initCVInputMode() {
