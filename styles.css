@@ -1701,3 +1701,10 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 
 /* Keep ATS-only tools out of the Europass workspace */
 #atsAnalysisPanel[hidden]{display:none!important}
+
+/* Europass identity mark matching the ATS workspace badge */
+.cv-output-heading{display:flex;align-items:flex-start;gap:12px}
+.cv-output-heading-copy{flex:1;min-width:0}
+.cv-mode-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:#fff4dc;color:#b77912;border:1px solid #f2d9a5;font-size:12px;font-weight:900;letter-spacing:.04em}
+.cv-mode-mark[hidden]{display:none!important}
+@media(max-width:600px){.cv-mode-mark{width:42px;height:42px;flex-basis:42px;border-radius:12px}}
