@@ -1431,7 +1431,7 @@ function setSearchMode(mode = 'global') {
   setVis('searchQuickChipsWrap', cfg.showChips);
   setVis('searchFilterNatWrap', cfg.showNat);
   setVis('searchFilterCountryWrap', cfg.showCountry);
-  setVis('searchFilterStageWrap', cfg.showStage);
+  setVis('searchFilterStageWrap', activeSearchMode === 'filters' && cfg.showStage);
   setVis('searchGlobalStageWrap', activeSearchMode === 'global' && cfg.showStage);
   setVis('searchFilterLangWrap', cfg.showLang);
   setVis('searchFilterFreshWrap', cfg.showFresh);
