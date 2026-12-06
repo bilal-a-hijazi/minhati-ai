@@ -1901,3 +1901,42 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 @media (prefers-reduced-motion: reduce) {
   #googleSignInBtn.google-auth-mount { transition: none; }
 }
+
+
+/* Responsive Google sign-in: match the account card and site typography */
+.auth-single-wrap { width: min(100% - 32px, 620px); max-width: 620px; }
+.auth-single-card { width: 100%; }
+#googleSignInBtn.google-auth-mount {
+  width: 100%;
+  max-width: 560px;
+  min-height: 54px;
+  height: 54px;
+  margin: 4px auto 12px;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+#googleSignInBtn.google-auth-mount > div {
+  width: 100% !important;
+  max-width: 560px !important;
+}
+#googleSignInBtn.google-auth-mount iframe {
+  width: 100% !important;
+  max-width: 560px !important;
+  min-height: 54px;
+}
+@media (max-width: 600px) {
+  .auth-single-wrap { width: calc(100% - 24px); max-width: 100%; margin: 8px auto 20px; }
+  .auth-single-card { padding: 22px 16px !important; }
+  #googleSignInBtn.google-auth-mount {
+    width: 100%;
+    max-width: 100%;
+    min-height: 50px;
+    height: 50px;
+    margin: 2px auto 10px;
+  }
+  #googleSignInBtn.google-auth-mount > div,
+  #googleSignInBtn.google-auth-mount iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 50px;
+  }
+}
