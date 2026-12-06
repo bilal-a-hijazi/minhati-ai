@@ -4868,6 +4868,14 @@ function accountClearLocalCloudData() {
 }
 function accountApplyCloudData(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('نسخة الحساب السحابية غير صالحة.');
+  // Preserve a local recovery snapshot before any cloud restore can replace fields.
+  try {
+    const currentLocal = accountCollectLocalData();
+    if (accountHasData(currentLocal)) accountSaveLocalBackup(currentLocal, accountGetOwner());
+  } catch (backupError) {
+    console.warn('تعذر إنشاء نسخة استرداد قبل مزامنة السحابة؛ أُوقفت عملية الاستبدال.', backupError);
+    throw new Error('تعذر إنشاء نسخة أمان قبل تحديث بياناتك. لم يتم استبدال بيانات الجهاز.');
+  }
   accountSyncSuppressed = true;
   try {
     for (const [field, key] of Object.entries(MINHATI_CLOUD_KEYS)) {
@@ -5051,12 +5059,24 @@ async function accountInit() {
   await accountRefresh();
 }
 async function accountLogout() {
-  try { if (accountToken()) await accountApi('/api/auth/logout', { method: 'POST' }); }
-  catch (e) { accountSetStatus('تعذر تأكيد تسجيل الخروج من الخادم: ' + e.message, true); return; }
+  // Flush every account field before ending the session; never log out after a failed save.
+  try {
+    if (accountUser) {
+      for (const field of Object.keys(MINHATI_CLOUD_KEYS)) accountDirtyFields.add(field);
+      accountPersistPendingFields();
+      await accountRunSync(true);
+      if (accountDirtyFields.size) throw new Error('لم نتأكد من حفظ جميع بياناتك سحابياً. أُوقف تسجيل الخروج لحمايتها.');
+    }
+    if (accountToken()) await accountApi('/api/auth/logout', { method: 'POST' });
+  } catch (e) {
+    accountSetStatus('لم يتم تسجيل الخروج حفاظاً على بياناتك: ' + e.message, true);
+    accountSetSyncStatus('تعذر تأكيد حفظ جميع بيانات الحساب. ابقَ مسجلاً وحاول المزامنة مجدداً.', true);
+    return;
+  }
   clearTimeout(accountSyncTimer); accountSyncTimer = null;
   accountSetToken(''); accountUser = null; accountCloudRevision = null; accountRender(); accountClearSignedOutWorkspace();
-  accountSetSyncStatus('تم تسجيل الخروج. لن تبقى بياناتك الشخصية محفوظة على هذا الجهاز.');
-  accountSetStatus('تم تسجيل الخروج وحذف بيانات مساحة العمل المحلية من هذا الجهاز.');
+  accountSetSyncStatus('تم تسجيل الخروج. بيانات الحساب محفوظة في السحابة ويمكن استرجاعها عند الدخول مجدداً.');
+  accountSetStatus('تم تسجيل الخروج. لم تُحذف بيانات الحساب السحابية.');
 }
 async function accountCheckRemote() {
   if (!accountUser) return;
