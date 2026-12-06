@@ -2108,29 +2108,63 @@ function setLetterType(type) {
   if (!['bachelor', 'master', 'job'].includes(type)) return;
   clearGeneratedResult('mot');
   $('motType').value = type;
+  const builder = $('motBuilderContent');
+  if (builder) builder.style.display = '';
   document.querySelectorAll('[data-letter-type]').forEach(btn => {
     const active = btn.dataset.letterType === type;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
+
   const note = $('motModeNote'), label = $('motTargetLabel'), input = $('motScholarship'), gen = $('motGenerate');
+  const bgLabel = $('motBackgroundLabel'), whyLabel = $('motWhyProgramLabel'), goalsLabel = $('motGoalsLabel');
+  const bg = $('motBackground'), why = $('motWhyProgram'), goals = $('motGoals');
+  const universityLabel = $('motUniversity')?.previousElementSibling;
+  const requirementsLabel = $('motRequirements')?.previousElementSibling;
+
   if (type === 'master') {
-    note.textContent = 'يركّز على الخلفية الأكاديمية والاهتمامات البحثية والاستعداد للدراسات العليا دون اختراع أبحاث.';
-    label.textContent = 'اسم برنامج الماجستير *'; input.placeholder = 'اسم برنامج الماجستير والتخصص'; gen.textContent = 'أنشئ بيان الغرض للماجستير';
+    note.textContent = 'مسار أكاديمي للدراسات العليا: ركّز على الخلفية الأكاديمية، الاهتمامات البحثية، ملاءمة البرنامج، وخطتك بعد الماجستير.';
+    label.textContent = 'اسم برنامج الماجستير *'; input.placeholder = 'اسم البرنامج والدرجة والتخصص';
+    if (bgLabel) bgLabel.textContent = 'الخلفية الأكاديمية والمقررات أو المشاريع ذات الصلة';
+    if (bg) bg.placeholder = 'اذكر دراستك السابقة، مشروع التخرج، المقررات المهمة، والخبرات البحثية الحقيقية إن وجدت...';
+    if (whyLabel) whyLabel.textContent = 'لماذا هذا البرنامج والجامعة تحديداً؟';
+    if (why) why.placeholder = 'اذكر مساقات أو مختبرات أو محاور بحثية محددة، وسبب توافقها مع اهتماماتك...';
+    if (goalsLabel) goalsLabel.textContent = 'اهتماماتك البحثية وأهدافك بعد الماجستير';
+    if (goals) goals.placeholder = 'ما الموضوع الذي ترغب في دراسته؟ وما الأثر الأكاديمي أو المهني الذي تسعى إليه؟';
+    if (universityLabel) universityLabel.textContent = 'الجامعة / القسم الأكاديمي';
+    if (requirementsLabel) requirementsLabel.textContent = 'متطلبات القبول أو وصف البرنامج الرسمي';
+    gen.textContent = 'أنشئ بيان الغرض للدراسات العليا';
   } else if (type === 'job') {
-    note.textContent = 'يركّز على ملاءمتك لوظيفة محددة وخبراتك ومهاراتك وما تقدمه لصاحب العمل.';
-    label.textContent = 'المسمى الوظيفي / جهة التوظيف *'; input.placeholder = 'المسمى الوظيفي واسم الشركة'; gen.textContent = 'أنشئ خطاب التغطية للوظيفة';
+    note.textContent = 'مسار مهني لوظيفة محددة: اربط خبراتك ومهاراتك الفعلية بمتطلبات الإعلان، ووضّح القيمة التي ستضيفها لجهة العمل.';
+    label.textContent = 'المسمى الوظيفي / جهة التوظيف *'; input.placeholder = 'المسمى الوظيفي واسم الشركة';
+    if (bgLabel) bgLabel.textContent = 'خبراتك العملية ومهاراتك وأبرز إنجازاتك';
+    if (bg) bg.placeholder = 'اذكر خبراتك، مسؤولياتك، مهاراتك ذات الصلة، وإنجازاتك القابلة للإثبات...';
+    if (whyLabel) whyLabel.textContent = 'لماذا تقدمت لهذه الوظيفة وهذه الشركة؟';
+    if (why) why.placeholder = 'ما الذي يجذبك للدور؟ وما المتطلبات التي تتوافق مع خبرتك؟';
+    if (goalsLabel) goalsLabel.textContent = 'ما القيمة التي ستضيفها للفريق؟';
+    if (goals) goals.placeholder = 'اذكر مساهمتك المتوقعة وكيف ستستخدم مهاراتك لتحقيق نتائج في هذا الدور...';
+    if (universityLabel) universityLabel.textContent = 'الشركة / القسم أو الفريق (إن عُرف)';
+    if (requirementsLabel) requirementsLabel.textContent = 'وصف الوظيفة ومتطلبات الإعلان';
+    gen.textContent = 'أنشئ خطاب التغطية الوظيفي';
   } else {
-    note.textContent = 'يركّز على دوافع دراسة البكالوريوس والاستعداد الأكاديمي والأنشطة وسبب اختيار المنحة والتخصص.';
-    label.textContent = 'اسم المنحة أو البرنامج *'; input.placeholder = 'اسم المنحة أو برنامج البكالوريوس'; gen.textContent = 'أنشئ رسالة الدافع للبكالوريوس';
+    note.textContent = 'مسار منح البكالوريوس: وضّح خلفيتك التعليمية، دوافع اختيار التخصص والمنحة، الأنشطة والإنجازات، وخطتك المستقبلية.';
+    label.textContent = 'اسم المنحة أو البرنامج *'; input.placeholder = 'اسم المنحة أو برنامج البكالوريوس';
+    if (bgLabel) bgLabel.textContent = 'خلفيتك التعليمية والأنشطة وأبرز الإنجازات';
+    if (bg) bg.placeholder = 'اذكر دراستك، المواد المميزة، المشاريع، التطوع، والإنجازات الحقيقية التي تدعم طلبك...';
+    if (whyLabel) whyLabel.textContent = 'لماذا هذا التخصص والمنحة والجامعة تحديداً؟';
+    if (why) why.placeholder = 'اذكر أسباب اختيار التخصص والجامعة أو المنحة، وأي تفاصيل محددة تعرفها عن البرنامج...';
+    if (goalsLabel) goalsLabel.textContent = 'أهدافك بعد البكالوريوس والأثر الذي تسعى لتحقيقه';
+    if (goals) goals.placeholder = 'ما الذي تطمح إلى تحقيقه بعد التخرج؟ وكيف ستوظف ما تتعلمه لخدمة مجتمعك أو مجالك؟';
+    if (universityLabel) universityLabel.textContent = 'الجامعة / التخصص (إن عُرف)';
+    if (requirementsLabel) requirementsLabel.textContent = 'شروط المنحة أو البرنامج من المصدر الرسمي';
+    gen.textContent = 'أنشئ رسالة الدافع للبكالوريوس';
   }
+
   note.dataset.base = note.textContent;
   updateMotivationGuide();
   const motBox = $('motLivePreview');
   const motOpen = Boolean(motBox && motBox.classList.contains('open'));
-  if ($('motPreviewBtn') && typeof getLetterPreviewButtonLabel === 'function') {
-    $('motPreviewBtn').innerHTML = getLetterPreviewButtonLabel('mot', motOpen);
-  }
+  if ($('motPreviewBtn') && typeof getLetterPreviewButtonLabel === 'function') $('motPreviewBtn').innerHTML = getLetterPreviewButtonLabel('mot', motOpen);
   if (motOpen && typeof renderLiveLetterPreview === 'function') renderLiveLetterPreview('mot');
 }
 function letterFilename() {
@@ -2351,6 +2385,7 @@ async function generateSingle(kind) {
     }
   }
   const isMot = kind === 'motivation', prefix = isMot ? 'mot' : 'cv';
+  if (isMot && !['bachelor', 'master', 'job'].includes($('motType')?.value)) { toast('اختر نوع الرسالة أولاً لعرض النموذج المناسب.'); $('motType')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   const scholarship = $(prefix + 'Scholarship').value.trim(), btn = $(prefix + 'Generate');
   const motStructuredText = isMot ? [
     $('motBackground')?.value.trim() ? 'الخلفية والإنجازات: ' + $('motBackground').value.trim() : '',
@@ -5792,7 +5827,7 @@ function rerenderAllDynamicWidgets() {
   safeCall(() => { if (typeof commandRefresh === 'function') commandRefresh(); });
   safeCall(() => { if (typeof journeyRefresh === 'function') journeyRefresh(); });
   safeCall(() => { if (typeof setCVType === 'function' && $('cvType')) setCVType($('cvType').value || 'bachelor'); });
-  safeCall(() => { if (typeof setLetterType === 'function' && $('motType')) setLetterType($('motType').value || 'bachelor'); });
+  safeCall(() => { if (typeof setLetterType === 'function' && $('motType')?.value) setLetterType($('motType').value); });
   safeCall(() => { if (typeof setRecType === 'function' && $('recType')) setRecType($('recType').value || 'scholarship'); });
   safeCall(() => { if (typeof updateVoiceLiveMetrics === 'function') updateVoiceLiveMetrics(); });
   // Sync theme toggle label cleanly
