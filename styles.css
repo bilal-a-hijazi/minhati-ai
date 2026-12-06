@@ -2014,3 +2014,57 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   align-self: center !important;
   text-align: center !important;
 }
+
+/* Google sign-in button: center the real GIS button, not a wide empty shell */
+#account #googleSignInBtn.google-auth-mount {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(100%, 400px) !important;
+  max-width: 400px !important;
+  min-width: 0 !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  margin: 8px auto 14px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  position: relative !important;
+  inset-inline: auto !important;
+  float: none !important;
+  transform: none !important;
+  text-align: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#account #googleSignInBtn.google-auth-mount > div {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 400px !important;
+  margin: 0 auto !important;
+  float: none !important;
+}
+#account #googleSignInBtn.google-auth-mount iframe {
+  display: block !important;
+  width: 100% !important;
+  max-width: 400px !important;
+  margin: 0 auto !important;
+}
+#account #googleSignInBtn.google-auth-mount .google-auth-loading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 54px !important;
+  text-align: center !important;
+}
+@media (max-width: 600px) {
+  #account #googleSignInBtn.google-auth-mount {
+    width: 100% !important;
+    max-width: 400px !important;
+    margin-inline: auto !important;
+  }
+}
