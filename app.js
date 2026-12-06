@@ -2195,6 +2195,9 @@ function setCVType(type) {
     target.placeholder = 'مثال: طالب متقدم لمنحة بكالوريوس';
     gen.textContent = 'أنشئ CV البكالوريوس';
   }
+  // Changing the CV track must not erase the information already entered.
+  restoreCVDraft(draft);
+  if (typeof saveFormState === 'function' && accountUser) saveFormState();
 }
 function updateRecommendationGuide() {
   const t = $('recType')?.value || 'scholarship', g = $('recTypeGuide');
@@ -5960,7 +5963,6 @@ function setCVTemplateMode(mode) {
 
   // The chosen template controls which complete workspace is visible.
   const structuredActive = $('cvPanelStructured')?.classList.contains('active');
-  const hasTemplate = true;
   const form = $('cvStructuredForm');
   const settings = $('cvStructuredSettings');
   const generateBar = $('cvGenerateBar');
