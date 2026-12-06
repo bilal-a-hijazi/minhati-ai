@@ -796,6 +796,13 @@
   <select id="cvLength" aria-describedby="cvLengthHelp"><option value="1">صفحة واحدة — للمعلومات المركزة والخبرات المحدودة</option><option value="2" selected>صفحتان — عند وجود تعليم ومشاريع وخبرات متعددة</option></select>
   <p class="cv-length-help" id="cvLengthHelp">سيُراعي الذكاء الاصطناعي كمية معلوماتك ومستواك الدراسي وخبراتك. لن يحذف معلومة مهمة لمجرد الوصول إلى عدد الصفحات؛ العدد المختار هدف تنسيقي وليس وعدًا قاطعًا.</p>
 </div>
+<div class="cv-font-row">
+  <div class="cv-length-heading"><label for="cvFont">نوع الخط</label><span id="cvFontHint">خطوط مناسبة لقالب ATS</span></div>
+  <select id="cvFont" aria-describedby="cvFontHelp" onchange="setCVFont(this.value)">
+    <option value="Arial">Arial</option><option value="Calibri">Calibri</option><option value="Aptos">Aptos</option><option value="Verdana">Verdana</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="Helvetica">Helvetica</option>
+  </select>
+  <p class="cv-length-help" id="cvFontHelp">سيُستخدم الخط المختار في المعاينة والطباعة وتصدير Word وPDF. قد يعتمد توفر الخط في Word على الجهاز الذي يفتح الملف.</p>
+</div>
 <div class="cv-scope-box">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>نطاق وإعدادات السيرة الذاتية</span></div>
   <input id="cvScope" type="hidden" value="general"/>
