@@ -5886,19 +5886,31 @@ function toggleAppLanguage() {
 /* ---------- CV Input Mode Switcher (Structured vs. Improve Existing) ---------- */
 function setCVInputMode(mode) {
   const isStruct = mode !== 'upload';
+  const hasTemplate = Boolean($('cvChooseATS')?.classList.contains('active') || $('cvChooseEuropass')?.classList.contains('active'));
   $('cvModeBtnStructured')?.classList.toggle('active', isStruct);
   $('cvModeBtnUpload')?.classList.toggle('active', !isStruct);
   $('cvModeBtnStructured')?.setAttribute('aria-selected', isStruct ? 'true' : 'false');
   $('cvModeBtnUpload')?.setAttribute('aria-selected', !isStruct ? 'true' : 'false');
-  $('cvPanelStructured')?.classList.toggle('active', isStruct);
-  $('cvPanelUpload')?.classList.toggle('active', !isStruct);
-  const structuredForm = $('cvStructuredForm');
-  const structuredSettings = $('cvStructuredSettings');
-  const hasTemplate = Boolean($('cvTemplateChoice')?.querySelector('.active'));
-  if (structuredForm) structuredForm.hidden = !isStruct || !hasTemplate;
-  if (structuredSettings) structuredSettings.hidden = isStruct && !hasTemplate;
-  const generateBar = $('cvGenerateBar');
-  if (generateBar) generateBar.hidden = isStruct && !hasTemplate;
+  const structured = $('cvPanelStructured');
+  const upload = $('cvPanelUpload');
+  if (structured) {
+    structured.classList.toggle('active', isStruct);
+    structured.hidden = !hasTemplate || !isStruct;
+  }
+  if (upload) {
+    upload.classList.toggle('active', !isStruct);
+    upload.hidden = !hasTemplate || isStruct;
+  }
+  const tabs = document.querySelector('.cv-input-mode-tabs');
+  if (tabs) tabs.hidden = !hasTemplate;
+  const form = $('cvStructuredForm');
+  if (form) form.hidden = !hasTemplate || !isStruct;
+  const settings = $('cvStructuredSettings');
+  if (settings) settings.hidden = !hasTemplate;
+  const generate = $('cvGenerateBar');
+  if (generate) generate.hidden = !hasTemplate;
+  const output = document.querySelector('.document-output-pane');
+  if (output) output.hidden = !hasTemplate;
   try { localStorage.setItem('minhati_cv_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch {}
 }
 (function initCVInputMode() {
@@ -5962,17 +5974,9 @@ function setCVTemplateMode(mode) {
     : 'بيانات السيرة وفق نظام ATS';
 
   // The chosen template controls which complete workspace is visible.
-  const structuredActive = $('cvPanelStructured')?.classList.contains('active');
-  const form = $('cvStructuredForm');
-  const settings = $('cvStructuredSettings');
-  const generateBar = $('cvGenerateBar');
-  const outputPane = document.querySelector('.document-output-pane');
-  if (form) form.hidden = !structuredActive;
-  if (settings) settings.hidden = !structuredActive;
-  if (generateBar) generateBar.hidden = !structuredActive;
-  if (outputPane) outputPane.hidden = false;
-
+  const activeMode = $('cvModeBtnUpload')?.classList.contains('active') ? 'upload' : 'structured';
   updateCVTemplateGuide();
+  setCVInputMode(activeMode);
   applyCVTemplateFields();
 
   // Restore all typed values after the UI has switched; never clear the draft.
@@ -6037,15 +6041,27 @@ function updateCVTemplateGuide() {
   applyCVTemplateFields();
   const isEuro = tpl === 'europass';
   const hasTemplate = Boolean($('cvChooseATS')?.classList.contains('active') || $('cvChooseEuropass')?.classList.contains('active'));
-  const structuredActive = $('cvPanelStructured')?.classList.contains('active');
+  const structuredActive = $('cvModeBtnStructured')?.classList.contains('active') ?? true;
+  const tabs = document.querySelector('.cv-input-mode-tabs');
+  if (tabs) tabs.hidden = !hasTemplate;
+  const structuredPanel = $('cvPanelStructured');
+  const uploadPanel = $('cvPanelUpload');
+  if (structuredPanel) {
+    structuredPanel.classList.toggle('active', structuredActive);
+    structuredPanel.hidden = !hasTemplate || !structuredActive;
+  }
+  if (uploadPanel) {
+    uploadPanel.classList.toggle('active', !structuredActive);
+    uploadPanel.hidden = !hasTemplate || structuredActive;
+  }
   const outputPane = document.querySelector('.document-output-pane');
   if (outputPane) outputPane.hidden = !hasTemplate;
   const structuredForm = $('cvStructuredForm');
+  if (structuredForm) structuredForm.hidden = !hasTemplate || !structuredActive;
   const structuredSettings = $('cvStructuredSettings');
+  if (structuredSettings) structuredSettings.hidden = !hasTemplate;
   const generateBar = $('cvGenerateBar');
-  if (structuredForm && structuredActive) structuredForm.hidden = !hasTemplate;
-  if (structuredSettings && structuredActive) structuredSettings.hidden = !hasTemplate;
-  if (generateBar && structuredActive) generateBar.hidden = !hasTemplate;
+  if (generateBar) generateBar.hidden = !hasTemplate;
   const europassEditor = $('europassStudioV2');
   if (europassEditor) europassEditor.hidden = !isEuro;
   const atsPanel = $('atsAnalysisPanel');
