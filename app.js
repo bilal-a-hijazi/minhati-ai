@@ -6385,7 +6385,7 @@ async function initGoogleSignInButton() {
       });
       googleIdentityInitialized = true;
     }
-    const width = Math.max(220, Math.min(400, Math.floor(mount.getBoundingClientRect().width || 400)));
+    const width = Math.max(220, Math.min(400, Math.floor((mount.clientWidth || mount.getBoundingClientRect().width || 400) - 2)));
     mount.innerHTML = '';
     googleId.renderButton(mount, {
       type: 'standard',
