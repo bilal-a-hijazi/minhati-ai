@@ -2168,6 +2168,7 @@ function setCVScope(scope) {
 }
 function setCVType(type) {
   if (!['bachelor', 'master', 'job'].includes(type)) return;
+  const draft = captureCVDraft();
   clearGeneratedResult('cv');
   $('cvType').value = type;
   document.querySelectorAll('.cv-type-btn[data-cv-type]').forEach(btn => {
@@ -5100,6 +5101,8 @@ function initApp() {
   updateMotivationGuide();
   updateRecommendationStats();
   updateCVStats();
+  // Start at the required format-choice step; reveal the matching workspace only after selection.
+  updateCVTemplateGuide();
   if ($('oppTimezone') && !$('oppTimezone').value) $('oppTimezone').value = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   renderProfile();
   renderDocs();
@@ -5902,34 +5905,78 @@ function setCVInputMode(mode) {
   } catch {}
 })();
 
+/* Preserve the user's CV draft when switching between ATS and Europass.
+   This is an in-memory UI snapshot only; it does not create guest-device storage. */
+let cvDraftSnapshot = Object.create(null);
+function captureCVDraft() {
+  const roots = ['cvStructuredForm', 'cvStructuredSettings', 'cvPanelUpload'];
+  const snapshot = Object.create(null);
+  roots.forEach(id => {
+    const root = $(id);
+    if (!root) return;
+    root.querySelectorAll('input[id], textarea[id], select[id]').forEach(el => {
+      if (el.type === 'file' || /Output$/.test(el.id)) return;
+      snapshot[el.id] = el.type === 'checkbox' || el.type === 'radio'
+        ? { type: el.type, checked: el.checked, value: el.value }
+        : { type: el.tagName, value: el.value };
+    });
+  });
+  cvDraftSnapshot = snapshot;
+  return snapshot;
+}
+function restoreCVDraft(snapshot = cvDraftSnapshot) {
+  Object.entries(snapshot || {}).forEach(([id, saved]) => {
+    const el = $(id);
+    if (!el || !saved) return;
+    if (saved.type === 'checkbox' || saved.type === 'radio') {
+      el.checked = !!saved.checked;
+    } else if (el.type !== 'file') {
+      el.value = String(saved.value ?? '');
+    }
+  });
+}
 /* ---------- CV Template System Switcher (ATS vs. Europass CV) ---------- */
 
 function setCVTemplateMode(mode) {
   const tpl = mode === 'europass' ? 'europass' : 'standard';
+  // Snapshot before changing any template-dependent controls or visibility.
+  const draft = captureCVDraft();
   const select = $('cvTemplate');
   if (select) select.value = tpl;
   const uploadSelect = $('cvTemplateUpload');
   if (uploadSelect) uploadSelect.value = tpl;
+
   setCVFontOptions();
-  const form = $('cvStructuredForm');
-  const settings = $('cvStructuredSettings');
-  const outputPane = document.querySelector('.document-output-pane');
-  if (outputPane) outputPane.hidden = false;
-  const europassEditor = $('europassStudioV2');
-  const structuredActive = $('cvPanelStructured')?.classList.contains('active');
-  if (europassEditor) europassEditor.hidden = tpl !== 'europass';
-  if (form) form.hidden = !structuredActive;
-  if (settings) settings.hidden = !structuredActive;
-  const generateBar = $('cvGenerateBar');
-  if (generateBar) generateBar.hidden = false;
+
   $('cvChooseATS')?.classList.toggle('active', tpl === 'standard');
   $('cvChooseEuropass')?.classList.toggle('active', tpl === 'europass');
   $('cvChooseATS')?.setAttribute('aria-pressed', tpl === 'standard' ? 'true' : 'false');
   $('cvChooseEuropass')?.setAttribute('aria-pressed', tpl === 'europass' ? 'true' : 'false');
+
   const title = $('cvStructuredFieldsTitle');
-  if (title) title.textContent = tpl === 'europass' ? 'بيانات السيرة وفق أقسام Europass' : 'بيانات السيرة وفق نظام ATS';
+  if (title) title.textContent = tpl === 'europass'
+    ? 'بيانات السيرة وفق أقسام Europass'
+    : 'بيانات السيرة وفق نظام ATS';
+
+  // The chosen template controls which complete workspace is visible.
+  const structuredActive = $('cvPanelStructured')?.classList.contains('active');
+  const hasTemplate = true;
+  const form = $('cvStructuredForm');
+  const settings = $('cvStructuredSettings');
+  const generateBar = $('cvGenerateBar');
+  const outputPane = document.querySelector('.document-output-pane');
+  if (form) form.hidden = !structuredActive;
+  if (settings) settings.hidden = !structuredActive;
+  if (generateBar) generateBar.hidden = !structuredActive;
+  if (outputPane) outputPane.hidden = false;
+
   updateCVTemplateGuide();
   applyCVTemplateFields();
+
+  // Restore all typed values after the UI has switched; never clear the draft.
+  restoreCVDraft(draft);
+  if (typeof updateCVStats === 'function') updateCVStats();
+  if (typeof saveFormState === 'function' && accountUser) saveFormState();
 }
 function applyCVTemplateFields() {
   const tpl = $('cvTemplate')?.value || 'standard';
