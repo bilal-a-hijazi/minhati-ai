@@ -6385,14 +6385,15 @@ async function initGoogleSignInButton() {
       });
       googleIdentityInitialized = true;
     }
-    const width = Math.max(220, Math.min(400, Math.floor((mount.clientWidth || mount.getBoundingClientRect().width || 400) - 2)));
+    const availableWidth = mount.parentElement ? mount.parentElement.getBoundingClientRect().width : mount.getBoundingClientRect().width;
+    const width = Math.max(220, Math.min(400, Math.floor(availableWidth || 400)));
     mount.innerHTML = '';
     googleId.renderButton(mount, {
       type: 'standard',
       theme: 'outline',
       size: 'large',
       text: 'continue_with',
-      shape: 'rectangular',
+      shape: 'pill',
       logo_alignment: 'left',
       width
     });
