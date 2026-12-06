@@ -6317,10 +6317,13 @@ function updatePasswordStrength() {
 
 async function handleGoogleCredentialResponse(response) {
   const idToken = response?.credential;
-  if (!idToken) return;
   const btn = $('googleSignInBtn');
-  if (btn) btn.disabled = true;
-  accountSetStatus('جارٍ التحقق من حساب Google...');
+  if (!idToken) {
+    accountSetStatus('لم يتم استلام تأكيد الحساب من Google. حاول اختيار الحساب مرة أخرى.', true);
+    return;
+  }
+  if (btn) { btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-verifying'); }
+  accountSetStatus('تم اختيار الحساب؛ جارٍ التحقق الآمن وإنشاء الجلسة...');
   try {
     const result = await accountApi('/api/auth/google', {
       method: 'POST',
@@ -6337,37 +6340,80 @@ async function handleGoogleCredentialResponse(response) {
   } catch (e) {
     accountSetStatus('تعذر تسجيل الدخول عبر Google: ' + e.message, true);
   } finally {
-    if (btn) btn.disabled = false;
+    if (btn) { btn.removeAttribute('aria-busy'); btn.classList.remove('is-verifying'); }
+  }
+}
+
+let googleIdentityInitPromise = null;
+let googleIdentityInitialized = false;
+let googleButtonRendered = false;
+
+function waitForGoogleIdentityServices(timeoutMs = 15000) {
+  if (window.google?.accounts?.id) return Promise.resolve(window.google.accounts.id);
+  if (googleIdentityInitPromise) return googleIdentityInitPromise;
+  googleIdentityInitPromise = new Promise((resolve, reject) => {
+    const started = Date.now();
+    const timer = setInterval(() => {
+      if (window.google?.accounts?.id) {
+        clearInterval(timer);
+        resolve(window.google.accounts.id);
+      } else if (Date.now() - started >= timeoutMs) {
+        clearInterval(timer);
+        reject(new Error('تعذر تحميل خدمة Google. تحقق من اتصال الإنترنت أو إعدادات المتصفح، ثم أعد تحميل الصفحة.'));
+      }
+    }, 100);
+  }).catch(error => {
+    googleIdentityInitPromise = null;
+    throw error;
+  });
+  return googleIdentityInitPromise;
+}
+
+async function initGoogleSignInButton() {
+  const mount = $('googleSignInBtn');
+  if (!mount || googleButtonRendered) return;
+  try {
+    if (!GOOGLE_CLIENT_ID) throw new Error('إعداد تسجيل الدخول باستخدام Google غير مكتمل.');
+    const googleId = await waitForGoogleIdentityServices();
+    if (!googleIdentityInitialized) {
+      googleId.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredentialResponse,
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        itp_support: true
+      });
+      googleIdentityInitialized = true;
+    }
+    const width = Math.max(220, Math.min(400, Math.floor(mount.getBoundingClientRect().width || 400)));
+    mount.innerHTML = '';
+    googleId.renderButton(mount, {
+      type: 'standard',
+      theme: 'outline',
+      size: 'large',
+      text: 'continue_with',
+      shape: 'rectangular',
+      logo_alignment: 'left',
+      width
+    });
+    googleButtonRendered = true;
+    mount.setAttribute('aria-label', 'المتابعة باستخدام حساب Google');
+    accountSetStatus('اختر حساب Google للمتابعة.');
+  } catch (error) {
+    mount.innerHTML = '<span class="google-auth-loading">تعذر تجهيز زر Google. أعد تحميل الصفحة أو استخدم البريد الإلكتروني.</span>';
+    accountSetStatus(error.message, true);
   }
 }
 
 function triggerGoogleSignIn() {
-  const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
-  if (!GOOGLE_CLIENT_ID) {
-    accountSetStatus(
-      isEn
-        ? 'Google Sign-In is ready! Add your GOOGLE_CLIENT_ID and /api/auth/google in Cloudflare Worker to activate one-tap Chrome login.'
-        : 'زر الدخول عبر Google جاهز برمجياً! لتفعيله على موقعك، أضف GOOGLE_CLIENT_ID في الملف وفعّل مسار /api/auth/google في Cloudflare Worker.',
-      true
-    );
-    toast(isEn ? 'Configure GOOGLE_CLIENT_ID to activate Google login' : 'أضف GOOGLE_CLIENT_ID لتفعيل الدخول الفوري بـ Google');
-    return;
-  }
-  if (!window.google?.accounts?.id) {
-    accountSetStatus(isEn ? 'Google Sign-In service is still loading. Try again in a moment.' : 'خدمة Google قيد التحميل، حاول مرة أخرى بعد لحظة.', true);
-    return;
-  }
-  try {
-    window.google.accounts.id.initialize({
-      client_id: GOOGLE_CLIENT_ID,
-      callback: handleGoogleCredentialResponse,
-      auto_select: false
-    });
-    window.google.accounts.id.prompt();
-  } catch (e) {
-    accountSetStatus(e.message, true);
-  }
+  // Kept as a compatibility entry point for older cached markup.
+  return initGoogleSignInButton();
 }
+
+setTimeout(initGoogleSignInButton, 0);
+window.addEventListener('pageshow', () => {
+  if (!googleButtonRendered) initGoogleSignInButton();
+});
 
 (function initAuthV22() {
   try {
