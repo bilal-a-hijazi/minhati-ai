@@ -1768,3 +1768,65 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   .cv-template-choice-grid { grid-template-columns: 1fr; }
   .cv-template-choice-btn { min-height: 0; }
 }
+
+
+/* Compact template picker: keep ATS and Europass clear without wasting vertical space */
+#cvTemplateChoice.cv-template-choice {
+  padding: 10px 12px;
+  margin: 8px 0 10px;
+  border-radius: 14px;
+  box-shadow: none;
+}
+#cvTemplateChoice > .cv-subblock-title {
+  font-size: 14px;
+  margin: 0 0 3px;
+}
+#cvTemplateChoice > p.muted {
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 0;
+}
+#cvTemplateChoice .cv-template-choice-grid {
+  gap: 8px;
+  margin: 9px 0;
+}
+#cvTemplateChoice .cv-template-choice-btn {
+  min-height: 0;
+  padding: 10px 11px;
+  gap: 5px;
+  border-radius: 11px;
+}
+#cvTemplateChoice .cv-template-choice-mark {
+  min-width: 34px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+#cvTemplateChoice .cv-template-choice-btn strong {
+  font-size: 12px;
+  line-height: 1.35;
+}
+#cvTemplateChoice .cv-template-choice-btn small {
+  font-size: 10px;
+  line-height: 1.4;
+}
+#cvTemplateChoice .cv-template-card-meta {
+  padding-top: 5px;
+  font-size: 9px;
+  line-height: 1.3;
+}
+#cvTemplateChoice .notice {
+  margin: 7px 0 0;
+  padding: 8px 10px;
+  font-size: 10px;
+  line-height: 1.45;
+  border-radius: 9px;
+}
+@media (max-width: 600px) {
+  #cvTemplateChoice.cv-template-choice { padding: 9px; }
+  #cvTemplateChoice .cv-template-choice-grid { gap: 7px; }
+  #cvTemplateChoice .cv-template-choice-btn { padding: 9px 8px; }
+  #cvTemplateChoice .cv-template-choice-btn small { font-size: 9px; }
+  #cvTemplateChoice .cv-template-card-meta { font-size: 8px; }
+}
