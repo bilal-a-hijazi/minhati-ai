@@ -1977,3 +1977,40 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
     min-width: 60px;
   }
 }
+
+/* Account icon: force true center alignment (including inherited flex layouts) */
+#account .auth-single-card > .auth-center-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+#account .auth-single-card > .auth-center-head > .auth-icon-badge {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  flex: 0 0 68px !important;
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  margin: 0 auto 14px !important;
+  position: relative !important;
+  inset-inline: auto !important;
+  transform: none !important;
+  border-radius: 19px !important;
+}
+#account .auth-single-card > .auth-center-head > .auth-icon-badge svg {
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+}
+#account .auth-single-card > .auth-center-head > .section-kicker,
+#account .auth-single-card > .auth-center-head > h2,
+#account .auth-single-card > .auth-center-head > p {
+  align-self: center !important;
+  text-align: center !important;
+}
