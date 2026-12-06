@@ -1830,3 +1830,10 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   #cvTemplateChoice .cv-template-choice-btn small { font-size: 9px; }
   #cvTemplateChoice .cv-template-card-meta { font-size: 8px; }
 }
+
+/* Google Identity Services: stable, responsive official sign-in button */
+.google-auth-mount { position: relative; min-height: 48px; padding: 2px 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.google-auth-mount > div { max-width: 100%; }
+.google-auth-mount iframe { max-width: 100% !important; }
+.google-auth-loading { display: block; padding: 8px; color: var(--muted); font-size: 12px; text-align: center; line-height: 1.5; }
+.google-auth-mount.is-verifying { opacity: .72; pointer-events: none; }
