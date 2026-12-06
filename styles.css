@@ -1940,3 +1940,9 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
     min-height: 50px;
   }
 }
+
+/* CV Studio: enforce the required template-first flow on every viewport */
+.cv-mode-panel[hidden], .cv-input-mode-tabs[hidden], .document-output-pane[hidden], .cv-structured-form[hidden], .cv-structured-settings[hidden], .cv-generate-bar[hidden] { display:none !important; }
+.cv-template-choice { margin-bottom:16px; }
+.cv-upload-template-note { margin:10px 0 0; }
+@media (max-width:640px) { .cv-template-choice-grid { grid-template-columns:1fr; } .cv-template-choice-btn { min-height:130px; } }
