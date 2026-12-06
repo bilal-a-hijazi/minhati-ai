@@ -5892,6 +5892,8 @@ function setCVTemplateMode(mode) {
   setCVFontOptions();
   const form = $('cvStructuredForm');
   const settings = $('cvStructuredSettings');
+  const outputPane = document.querySelector('.document-output-pane');
+  if (outputPane) outputPane.hidden = false;
   const europassEditor = $('europassStudioV2');
   const structuredActive = $('cvPanelStructured')?.classList.contains('active');
   if (europassEditor) europassEditor.hidden = tpl !== 'europass';
@@ -5964,6 +5966,16 @@ function updateCVTemplateGuide() {
 
   applyCVTemplateFields();
   const isEuro = tpl === 'europass';
+  const hasTemplate = Boolean($('cvChooseATS')?.classList.contains('active') || $('cvChooseEuropass')?.classList.contains('active'));
+  const structuredActive = $('cvPanelStructured')?.classList.contains('active');
+  const outputPane = document.querySelector('.document-output-pane');
+  if (outputPane) outputPane.hidden = !hasTemplate;
+  const structuredForm = $('cvStructuredForm');
+  const structuredSettings = $('cvStructuredSettings');
+  const generateBar = $('cvGenerateBar');
+  if (structuredForm && structuredActive) structuredForm.hidden = !hasTemplate;
+  if (structuredSettings && structuredActive) structuredSettings.hidden = !hasTemplate;
+  if (generateBar && structuredActive) generateBar.hidden = !hasTemplate;
   const europassEditor = $('europassStudioV2');
   if (europassEditor) europassEditor.hidden = !isEuro;
   const atsPanel = $('atsAnalysisPanel');
@@ -5977,7 +5989,7 @@ function updateCVTemplateGuide() {
     euroPanel.setAttribute('aria-hidden', isEuro ? 'false' : 'true');
   }
   const outputHeading = document.querySelector('.document-output-pane .output-pane-heading');
-  if (outputHeading) {
+  if (outputHeading && hasTemplate) {
     const kicker = outputHeading.querySelector('.output-kicker');
     const title = outputHeading.querySelector('h3');
     const desc = outputHeading.querySelector('p');
