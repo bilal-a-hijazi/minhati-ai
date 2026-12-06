@@ -713,7 +713,7 @@
 <button aria-pressed="false" class="cv-type-btn" data-cv-type="master" data-click="setCVType" data-args="[&quot;master&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-book"></use></svg></span><div><b>CV الماجستير</b><small>أكاديمي وبحثي</small></div></button>
 <button aria-pressed="false" class="cv-type-btn" data-cv-type="job" data-click="setCVType" data-args="[&quot;job&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-briefcase"></use></svg></span><div><b>CV الوظائف والعمل</b><small>للتوظيف والمسار المهني</small></div></button>
 </div>
-<div class="document-builder-grid" id="motBuilderContent" style="display:none">
+<div class="document-builder-grid">
 <div class="document-input-pane">
 <input id="cvType" type="hidden" value="bachelor"/>
 
@@ -889,13 +889,13 @@
 <h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg>إنشاء الرسائل الأكاديمية والمهنية</h2>
 <p class="muted">اختر نوع الرسالة المناسب لهدفك، ثم أدخل معلوماتك ومتطلبات الجهة.</p>
 <div aria-label="اختر نوع الرسالة" class="cv-type-picker" role="group">
-<button aria-pressed="false" class="cv-type-btn" data-letter-type="bachelor" data-click="setLetterType" data-args="[&quot;bachelor&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-grad-cap"></use></svg></span><div><b>رسالة الدافع</b><small>Motivation Letter · بكالوريوس</small></div></button>
+<button aria-pressed="true" class="cv-type-btn active" data-letter-type="bachelor" data-click="setLetterType" data-args="[&quot;bachelor&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-grad-cap"></use></svg></span><div><b>رسالة الدافع</b><small>Motivation Letter · بكالوريوس</small></div></button>
 <button aria-pressed="false" class="cv-type-btn" data-letter-type="master" data-click="setLetterType" data-args="[&quot;master&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-book"></use></svg></span><div><b>بيان الغرض من الدراسة</b><small>Statement of Purpose · ماجستير</small></div></button>
 <button aria-pressed="false" class="cv-type-btn" data-letter-type="job" data-click="setLetterType" data-args="[&quot;job&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-briefcase"></use></svg></span><div><b>خطاب التغطية</b><small>Cover Letter · وظائف</small></div></button>
 </div>
 <div class="document-builder-grid">
 <div class="document-input-pane">
-<input id="motType" type="hidden" value=""/>
+<input id="motType" type="hidden" value="bachelor"/>
 <div class="cv-mode-note" id="motModeNote">يركّز على دوافع دراسة البكالوريوس، والاستعداد الأكاديمي، والأنشطة، وسبب اختيار المنحة والتخصص.</div>
 <div class="cv-input-mode-tabs" role="tablist" aria-label="طريقة إدخال الرسالة">
   <button type="button" class="cv-input-mode-btn active" id="motModeBtnStructured" data-click="setMotInputMode" data-args="[&quot;structured&quot;]" aria-selected="true">
@@ -911,11 +911,11 @@
 <div class="cv-mode-panel active" id="motPanelStructured">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span>بيانات الرسالة المنظمة</span></div>
   <p class="muted">أجب باختصار وبحقائق واقعية فقط، وسيصوغ النظام الرسالة بأسلوب أكاديمي ومهني متماسك.</p>
-  <label id="motBackgroundLabel" for="motBackground">خلفيتك الأكاديمية أو المهنية وأبرز إنجازاتك</label>
+  <label for="motBackground">خلفيتك الأكاديمية أو المهنية وأبرز إنجازاتك</label>
   <textarea id="motBackground" placeholder="اذكر دراستك، مشاريعك الحقيقية، أنشطتك، وما يثبت جاهزيتك للتخصص..." rows="3"></textarea>
-  <label id="motWhyProgramLabel" for="motWhyProgram">لماذا هذا البرنامج / المنحة / الوظيفة تحديداً؟</label>
+  <label for="motWhyProgram">لماذا هذا البرنامج / المنحة / الوظيفة تحديداً؟</label>
   <textarea id="motWhyProgram" placeholder="مقررات محددة، بيئة الجامعة، مسار التخصص، أو سبب اختيار هذه الجهة..." rows="3"></textarea>
-  <label id="motGoalsLabel" for="motGoals">أهدافك المستقبلية والأثر الذي تسعى لتحقيقه</label>
+  <label for="motGoals">أهدافك المستقبلية والأثر الذي تسعى لتحقيقه</label>
   <textarea id="motGoals" placeholder="ماذا تريد أن تفعل بعد التخرج أو خلال العمل؟ وكيف ستربط دراستك بخطتك؟" rows="3"></textarea>
 </div>
 
@@ -951,7 +951,7 @@
       <select id="motOppImport" onchange="importTrackedOppToStudio('mot', this.value)"><option value="">— اختر فرصة لتعبئة الحقول تلقائياً —</option></select>
     </div>
     <div class="row">
-      <div><label id="motTargetLabel" for="motScholarship">اسم المنحة أو البرنامج *</label><input id="motScholarship" placeholder="اسم المنحة أو برنامج البكالوريوس"/></div>
+      <div><label id="motTargetLabel">اسم المنحة أو البرنامج *</label><input id="motScholarship" placeholder="اسم المنحة أو برنامج البكالوريوس"/></div>
       <div><label>الجامعة / التخصص (إن عُرف)</label><input id="motUniversity" placeholder="اسم الجامعة والتخصص"/></div>
     </div>
     <div class="row">
@@ -2863,7 +2863,7 @@ $$الصق الرسالة$$
 </div>
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=17"></script>
 <script>
 /* Google Sign-In recovery bootstrap: runs independently if the main app initializer fails. */
 (function () {
