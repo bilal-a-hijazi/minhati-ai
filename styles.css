@@ -1725,6 +1725,27 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 /* CV template-first workflow */
 .cv-template-choice { padding: 16px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-subtle); }
 .cv-template-choice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 14px 0; }
+.cv-template-choice { padding: 20px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg,var(--surface-subtle),var(--surface)); box-shadow: var(--shadow-xs); }
+.cv-template-choice > .cv-subblock-title { font-size: 16px; margin-bottom: 6px; }
+.cv-template-choice > p.muted { margin: 0; line-height: 1.7; }
+.cv-template-choice-grid { align-items: stretch; }
+.cv-template-choice-btn { position: relative; min-height: 174px; padding: 18px; border-width: 1.5px; overflow: hidden; }
+.cv-template-choice-btn::after { content: ""; position: absolute; inset-inline-end: 0; top: 0; width: 5px; height: 100%; background: var(--line-strong); opacity: .65; }
+#cvChooseATS::after { background: #3976c6; }
+#cvChooseEuropass::after { background: #168b79; }
+#cvChooseATS .cv-template-choice-mark { color: #245fa9; background: rgba(57,118,198,.12); }
+#cvChooseEuropass .cv-template-choice-mark { color: #087866; background: rgba(22,139,121,.12); }
+.cv-template-choice-btn.active { border-width: 2px; transform: translateY(-1px); }
+#cvChooseATS.active { border-color: #3976c6; box-shadow: 0 0 0 3px rgba(57,118,198,.12); }
+#cvChooseEuropass.active { border-color: #168b79; box-shadow: 0 0 0 3px rgba(22,139,121,.12); }
+.cv-template-card-meta { margin-top: auto; padding-top: 8px; color: var(--muted); font-size: 10.5px; font-weight: 700; border-top: 1px solid var(--line); width: 100%; }
+.document-output-pane[hidden], .ats-analysis-panel[hidden], .europass-studio-panel[hidden] { display: none !important; }
+.document-output-pane { border-radius: 18px; box-shadow: var(--shadow-sm); }
+.document-output-pane .output-pane-heading { padding: 4px 2px 14px; }
+.document-output-pane .output-pane-heading h3 { font-size: 17px; }
+.document-output-pane .audit-panel { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.ats-analysis-panel { border-radius: 16px; }
+
 .cv-template-choice-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 148px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: start; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
 .cv-template-choice-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
 .cv-template-choice-btn.active { border: 2px solid var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
