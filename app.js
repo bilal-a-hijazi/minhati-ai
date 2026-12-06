@@ -6456,7 +6456,7 @@ async function initGoogleSignInButton() {
       googleIdentityInitialized = true;
     }
     const availableWidth = mount.parentElement ? mount.parentElement.getBoundingClientRect().width : mount.getBoundingClientRect().width;
-    const width = Math.max(220, Math.min(400, Math.floor(availableWidth || 400)));
+    const width = Math.max(220, Math.min(560, Math.floor(availableWidth || 560)));
     mount.innerHTML = '';
     googleId.renderButton(mount, {
       type: 'standard',
