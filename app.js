@@ -2582,6 +2582,31 @@ async function analyzeCVFormatWithAI(format) {
   finally{button.disabled=false;button.textContent=label}
 }
 
+const CV_FONT_SETS = {
+  standard: [['Arial','Arial'],['Calibri','Calibri'],['Aptos','Aptos'],['Verdana','Verdana'],['Georgia','Georgia'],['Times New Roman','Times New Roman'],['Helvetica','Helvetica']],
+  europass: [['Arial','Arial'],['Calibri','Calibri'],['Aptos','Aptos'],['Verdana','Verdana'],['Times New Roman','Times New Roman'],['Tahoma','Tahoma'],['Cairo','Cairo (للعربية والإنجليزية)']]
+};
+function getCVFontName() { return $('cvFont')?.value || 'Arial'; }
+function getCVFontStack(name = getCVFontName()) {
+  const safe = String(name || 'Arial').replace(/[^a-zA-Z0-9 -]/g,'');
+  return '"' + safe + '", Tahoma, Arial, sans-serif';
+}
+function setCVFontOptions() {
+  const select = $('cvFont'); if (!select) return;
+  const tpl = $('cvTemplate')?.value === 'europass' ? 'europass' : 'standard';
+  const options = CV_FONT_SETS[tpl], previous = select.value || '';
+  select.innerHTML = options.map(([v,l]) => '<option value="' + esc(v) + '">' + esc(l) + '</option>').join('');
+  let stored = ''; try { stored = localStorage.getItem('minhati_cv_font_' + tpl) || ''; } catch {}
+  select.value = [previous,stored].find(v => options.some(o => o[0] === v)) || 'Arial';
+  const hint = $('cvFontHint'); if (hint) hint.textContent = tpl === 'europass' ? 'خطوط مناسبة لتنسيق Europass ودعم العربية' : 'خطوط شائعة وواضحة لمستندات ATS';
+  if ($('cvLivePreview')?.classList.contains('open')) renderLiveCVPreview();
+}
+function setCVFont(value) {
+  const select = $('cvFont'); if (select && [...select.options].some(o => o.value === value)) select.value = value;
+  const tpl = $('cvTemplate')?.value === 'europass' ? 'europass' : 'standard';
+  try { localStorage.setItem('minhati_cv_font_' + tpl, select?.value || 'Arial'); } catch {}
+  if ($('cvLivePreview')?.classList.contains('open')) renderLiveCVPreview();
+}
 function buildCVTemplate(text, outputLanguage = 'auto') {
   const raw = String(text || '').replace(/^\uFEFF/, '').replace(/```[\s\S]*?```/g, '');
   const lines = raw.split(/\r?\n/).map(cvCleanLine).filter(Boolean);
@@ -2632,7 +2657,8 @@ function buildCVTemplate(text, outputLanguage = 'auto') {
     if (inner) body += `<section class="cv-section"><h2>${esc(sec.title)}</h2>${inner}</section>`;
   }
   const templateClass = ($('cvTemplate')?.value || 'standard') === 'europass' ? 'cv-paper-europass' : 'cv-paper-ats';
-  return `<article class="cv-paper ${templateClass}" dir="${rtl ? 'rtl' : 'ltr'}" style="direction:${rtl ? 'rtl' : 'ltr'};text-align:${rtl ? 'right' : 'left'}"><div class="cv-head"><h1>${cvInline(name)}</h1>${target ? `<p class="cv-target">${cvInline(target)}</p>` : ''}${contact ? `<div class="cv-contact">${cvInline(contact)}</div>` : ''}</div>${body}</article>`;
+  const fontStack = getCVFontStack();
+  return `<article class="cv-paper ${templateClass}" dir="${rtl ? 'rtl' : 'ltr'}" style="font-family:${esc(fontStack)};direction:${rtl ? 'rtl' : 'ltr'};text-align:${rtl ? 'right' : 'left'}"><div class="cv-head"><h1>${cvInline(name)}</h1>${target ? `<p class="cv-target">${cvInline(target)}</p>` : ''}${contact ? `<div class="cv-contact">${cvInline(contact)}</div>` : ''}</div>${body}</article>`;
 }
 
 function renderLiveCVPreview() {
@@ -2668,7 +2694,8 @@ async function downloadCVDocx() {
     const isEuro = ($('cvTemplate')?.value || 'standard') === 'europass';
     const isOnePage = $('cvLength')?.value === '1';
     const paras = [];
-    const run = (v, o = {}) => new TextRun({ text: String(v || ''), font: 'Arial', size: isOnePage ? 18 : 20, ...o });
+    const selectedFont = getCVFontName();
+    const run = (v, o = {}) => new TextRun({ text: String(v || ''), font: selectedFont, size: isOnePage ? 18 : 20, ...o });
     const para = (c, o = {}) => new Paragraph({ children: Array.isArray(c) ? c : [run(c)], alignment: align, bidirectional: rtl, spacing: { after: isOnePage ? 25 : 70, line: isOnePage ? 235 : 276 }, ...o });
 
     const h1 = paper.querySelector('.cv-head h1');
@@ -2708,18 +2735,41 @@ async function downloadCVDocx() {
 }
 
 function printCV() {
-  const text = $('cvOutput').value.trim();
+  const text = $('cvOutput')?.value.trim() || '';
   if (!text) { toast('أنشئ السيرة أولاً'); return; }
-  const markup = buildCVTemplate(text, $('cvLanguage').value);
+  const markup = buildCVTemplate(text, $('cvLanguage')?.value || 'auto');
   const w = window.open('', '_blank');
-  if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة وحفظ PDF.'); return; }
-  const printLang = $('cvLanguage').value === 'ar' || /[\u0600-\u06FF]/.test(text) ? 'ar' : 'en';
-  const isOnePage = $('cvLength')?.value === '1';
-  const css = `@page{size:A4 portrait;margin:${isOnePage ? '9mm 11mm' : '15mm 16mm'}}body{margin:0;background:#fff;color:#111;font:${isOnePage ? '9pt/1.22' : '10pt/1.38'} Arial,sans-serif}.cv-head{text-align:center}.cv-paper h1{font-size:22pt;margin:0 0 5px}.cv-target{font-size:10pt;font-weight:600;margin:0 0 4px}.cv-contact{font-size:9pt;margin:0 0 13px}.cv-section{margin-top:11px}.cv-section h2{font-size:11pt;border-bottom:1px solid #333;padding-bottom:3px;margin:0 0 6px;text-transform:uppercase}.cv-entry{margin-bottom:7px;break-inside:avoid}.cv-entry-head{display:flex;justify-content:space-between;gap:8px}.cv-entry-title{font-weight:700;margin:0}.cv-entry-date{font-size:9pt}.cv-entry-meta{font-size:9.5pt;margin:0 0 3px}ul{margin:3px 0 5px;padding-inline-start:20px}p{margin:2px 0 4px;white-space:pre-wrap}.cv-paper-europass{border-top:7px solid #003399;padding-top:24px}.cv-paper-europass .cv-head{text-align:left;border-bottom:2px solid #d6e2f5;padding:0 0 12px;margin-bottom:12px}.cv-paper-europass h1{color:#003399}.cv-paper-europass .cv-target{color:#244b82}.cv-paper-europass .cv-contact{color:#34445f}.cv-paper-europass .cv-section h2{color:#003399;border-bottom:1px solid #8ba9d8;letter-spacing:.35px}.cv-paper-europass .cv-entry-date{color:#315a91}`;
+  if (!w) { toast('اسمح بالنوافذ المنبثقة لتجهيز PDF.'); return; }
+  const tpl = $('cvTemplate')?.value === 'europass' ? 'europass' : 'standard';
+  const font = getCVFontName(), isOnePage = $('cvLength')?.value === '1';
+  const rtl = $('cvLanguage')?.value === 'ar' || /[\u0600-\u06FF]/.test(text), euro = tpl === 'europass';
+  const css = `
+    @page { size:A4 portrait; margin:${isOnePage ? '10mm 12mm' : '14mm 15mm'}; }
+    * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    html,body { margin:0; padding:0; background:#fff; color:#172033; font-family:"${font}",Arial,Tahoma,sans-serif; font-size:${isOnePage ? '9pt' : '10pt'}; line-height:${isOnePage ? '1.24' : '1.38'}; direction:${rtl ? 'rtl' : 'ltr'}; }
+    .cv-paper { width:100%; max-width:none; min-width:0; margin:0 auto; padding:0; border:0; border-radius:0; box-shadow:none; background:#fff; color:#172033; font-family:"${font}",Arial,Tahoma,sans-serif; font-size:inherit; line-height:inherit; direction:${rtl ? 'rtl' : 'ltr'}; text-align:${rtl ? 'right' : 'left'}; }
+    .cv-head { text-align:${euro ? (rtl ? 'right':'left') : 'center'}; margin:0 0 10pt; padding:0 0 8pt; ${euro ? 'border-bottom:2px solid #d6e2f5;' : 'border-bottom:1px solid #d7dde5;'} }
+    .cv-paper h1 { font-size:21pt; line-height:1.2; margin:0 0 5pt; color:${euro ? '#003399':'#111827'}; font-weight:800; overflow-wrap:anywhere; }
+    .cv-target { font-size:10pt; margin:0 0 4pt; font-weight:600; color:${euro ? '#244b82':'#334155'}; }
+    .cv-contact { font-size:8.5pt; line-height:1.5; color:#334155; margin:0; overflow-wrap:anywhere; }
+    .cv-section { margin:10pt 0 0; break-inside:auto; page-break-inside:auto; }
+    .cv-section h2 { font-size:10.5pt; color:${euro ? '#003399':'#111827'}; border-bottom:1px solid ${euro ? '#8ba9d8':'#64748b'}; padding:0 0 3pt; margin:0 0 5pt; font-weight:800; text-transform:uppercase; letter-spacing:.15pt; break-after:avoid; page-break-after:avoid; }
+    .cv-entry { margin:0 0 7pt; break-inside:avoid; page-break-inside:avoid; }
+    .cv-entry-head { display:flex; justify-content:space-between; align-items:baseline; gap:10pt; }
+    .cv-entry-title { font-weight:700; color:#111827; margin:0; }
+    .cv-entry-date { font-size:8.5pt; white-space:nowrap; color:${euro ? '#315a91':'#334155'}; }
+    .cv-entry-meta { margin:2pt 0; color:#334155; font-size:9pt; }
+    p { margin:2pt 0 4pt; white-space:pre-wrap; overflow-wrap:anywhere; }
+    ul { margin:3pt 0 5pt; padding-inline-start:18pt; } li { margin:0 0 2pt; padding-inline-start:1pt; }
+    .cv-paper-europass { border-top:5pt solid #003399; padding-top:10pt; } .cv-paper-ats { border:0; }
+    @media screen { body { background:#eef2f7; padding:22px; } .cv-paper { max-width:210mm; min-height:297mm; padding:18mm 17mm; box-shadow:0 5px 28px rgba(15,23,42,.12); } }
+    @media print { html,body { width:auto; min-height:0; } .cv-paper { padding:0; box-shadow:none; } }
+  `;
+  const googleFont = font === 'Cairo' ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">' : '';
   w.document.open();
-  w.document.write(`<!doctype html><html lang="${printLang}"><head><meta charset="utf-8"><title>Curriculum Vitae</title><style>${css}</style></head><body>${markup}</body></html>`);
-  w.document.close(); w.focus();
-  setTimeout(() => { try { w.print(); } catch {} }, 600);
+  w.document.write(`<!doctype html><html lang="${rtl ? 'ar' : 'en'}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curriculum Vitae</title>${googleFont}<style>${css}</style></head><body>${markup}<script>window.addEventListener('load',()=>{const go=()=>setTimeout(()=>{window.focus();window.print()},350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go()});</script></body></html>`);
+  w.document.close();
+  toast('تم تجهيز نسخة الطباعة؛ اختر «حفظ كملف PDF» من نافذة الطباعة.');
 }
 
 function formatLetterHtml(text) {
@@ -5772,6 +5822,7 @@ function setCVTemplateMode(mode) {
   if (select) select.value = tpl;
   const uploadSelect = $('cvTemplateUpload');
   if (uploadSelect) uploadSelect.value = tpl;
+  setCVFontOptions();
   const form = $('cvStructuredForm');
   const settings = $('cvStructuredSettings');
   const europassEditor = $('europassStudioV2');
