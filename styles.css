@@ -1837,3 +1837,49 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .google-auth-mount iframe { max-width: 100% !important; }
 .google-auth-loading { display: block; padding: 8px; color: var(--muted); font-size: 12px; text-align: center; line-height: 1.5; }
 .google-auth-mount.is-verifying { opacity: .72; pointer-events: none; }
+
+/* Refined Google sign-in surface: remove nested frame and use the full form width */
+#googleSignInBtn.google-auth-mount {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  height: 52px;
+  padding: 0;
+  margin: 0 auto 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#googleSignInBtn.google-auth-mount > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex;
+  justify-content: center;
+}
+#googleSignInBtn.google-auth-mount iframe {
+  display: block;
+  max-width: 100% !important;
+  border-radius: 10px;
+}
+#googleSignInBtn.google-auth-mount:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+#googleSignInBtn.google-auth-mount .google-auth-loading {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 13px 12px;
+}
+@media (max-width: 600px) {
+  #googleSignInBtn.google-auth-mount { min-height: 50px; height: 50px; }
+}
