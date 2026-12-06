@@ -2862,5 +2862,59 @@ $$الصق الرسالة$$
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
 <script src="app.js?v=10"></script>
+<script>
+/* Google Sign-In recovery bootstrap: runs independently if the main app initializer fails. */
+(function () {
+  var started = Date.now();
+  var timer = setInterval(function () {
+    var mount = document.getElementById('googleSignInBtn');
+    if (!mount) { if (Date.now() - started > 20000) clearInterval(timer); return; }
+    if (mount.querySelector('iframe') || mount.dataset.googleReady === '1') {
+      clearInterval(timer);
+      return;
+    }
+    var gis = window.google && window.google.accounts && window.google.accounts.id;
+    var callback = window.handleGoogleCredentialResponse;
+    if (!gis || typeof callback !== 'function') {
+      if (Date.now() - started > 25000) {
+        clearInterval(timer);
+        mount.textContent = 'تعذر تحميل تسجيل الدخول من Google. أعد تحميل الصفحة أو استخدم البريد الإلكتروني مؤقتًا.';
+      }
+      return;
+    }
+    try {
+      clearInterval(timer);
+      if (!window.__minhatiGoogleRecoveryInitialized) {
+        gis.initialize({
+          client_id: '189604080337-lp2t0nc9n5ogu28da2ikqedlfv04bm5h.apps.googleusercontent.com',
+          callback: function (response) {
+            if (typeof window.handleGoogleCredentialResponse === 'function') {
+              window.handleGoogleCredentialResponse(response);
+            }
+          },
+          auto_select: false,
+          cancel_on_tap_outside: true,
+          itp_support: true
+        });
+        window.__minhatiGoogleRecoveryInitialized = true;
+      }
+      mount.innerHTML = '';
+      gis.renderButton(mount, {
+        type: 'standard',
+        theme: 'outline',
+        size: 'large',
+        text: 'continue_with',
+        shape: 'rectangular',
+        logo_alignment: 'left',
+        width: Math.max(220, Math.min(400, Math.floor(mount.getBoundingClientRect().width || 400)))
+      });
+      mount.dataset.googleReady = '1';
+      mount.setAttribute('aria-label', 'المتابعة باستخدام حساب Google');
+    } catch (error) {
+      mount.textContent = 'تعذر تجهيز زر Google: ' + (error && error.message ? error.message : 'خطأ غير معروف');
+    }
+  }, 150);
+})();
+</script>
 </body>
 </html>
