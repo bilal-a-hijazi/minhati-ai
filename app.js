@@ -259,7 +259,7 @@ function syncNavigationState(targetId) {
     b.classList.toggle('active', isAct);
     b.setAttribute('aria-selected', isAct ? 'true' : 'false');
   });
-  const mainMobileTabs = new Set(['dashboard', 'opportunities', 'search', 'documents']);
+  const mainMobileTabs = new Set(['dashboard', 'opportunities', 'search', 'profile']);
   document.querySelectorAll('.mobile-nav button').forEach(b => {
     const mp = b.dataset.mpage;
     if (mp) b.classList.toggle('active', mp === targetId);
