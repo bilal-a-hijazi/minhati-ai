@@ -1946,3 +1946,34 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .cv-template-choice { margin-bottom:16px; }
 .cv-upload-template-note { margin:10px 0 0; }
 @media (max-width:640px) { .cv-template-choice-grid { grid-template-columns:1fr; } .cv-template-choice-btn { min-height:130px; } }
+
+
+/* Account header icon: optically centered and slightly larger */
+.auth-center-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.auth-center-head .auth-icon-badge {
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+.auth-center-head .auth-icon-badge .icon {
+  width: 29px;
+  height: 29px;
+}
+@media (max-width: 600px) {
+  .auth-center-head .auth-icon-badge {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+  }
+}
