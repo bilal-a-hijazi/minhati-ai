@@ -718,7 +718,22 @@
 <input id="cvType" type="hidden" value="bachelor"/>
 
 <div class="cv-mode-note" id="cvModeNote">يركّز على التعليم والمشاريع والأنشطة والاستعداد للدراسة الجامعية.</div>
-<div class="cv-input-mode-tabs" role="tablist" aria-label="طريقة إدخال السيرة الذاتية">
+<div class="cv-template-choice" id="cvTemplateChoice">
+  <div class="cv-subblock-title">اختر نظام السيرة الذاتية أولاً</div>
+  <p class="muted">اختر القالب المناسب، وبعدها ستظهر لك حقول البيانات المرتبة وفق النظام الذي اخترته.</p>
+  <div class="cv-template-choice-grid" role="group" aria-label="اختيار نظام السيرة الذاتية">
+    <button type="button" class="cv-template-choice-btn" id="cvChooseATS" data-click="setCVTemplateMode" data-args='["standard"]' aria-pressed="false">
+      <span class="cv-template-choice-mark">ATS</span><strong>مسار ATS الدولي</strong><small>سيرة بعمود واحد، أقسام قياسية، وتنسيق واضح لبرامج الفرز الآلي.</small><span class="cv-template-card-meta">المعاينة · تحليل ATS · التصدير</span>
+    </button>
+    <button type="button" class="cv-template-choice-btn" id="cvChooseEuropass" data-click="setCVTemplateMode" data-args='["europass"]' aria-pressed="false">
+      <span class="cv-template-choice-mark">EU</span><strong>مسار Europass الأوروبي</strong><small>أقسام أوروبية منظمة، التعليم والتدريب، اللغات وفق CEFR، والمهارات الرقمية.</small><span class="cv-template-card-meta">محرر Europass · تحليل EU · التصدير</span>
+    </button>
+  </div>
+  <select id="cvTemplate" hidden aria-hidden="true"><option value="standard">ATS</option><option value="europass">Europass</option></select>
+  <div class="notice info" id="cvTemplateGuide">اختر ATS أو Europass للمتابعة.</div>
+</div>
+
+<div hidden class="cv-input-mode-tabs" role="tablist" aria-label="طريقة إدخال السيرة الذاتية">
   <button type="button" class="cv-input-mode-btn active" id="cvModeBtnStructured" data-click="setCVInputMode" data-args="[&quot;structured&quot;]" aria-selected="true">
     <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg>
     <span>إنشاء سيرة ببيانات منظمة</span>
@@ -729,21 +744,8 @@
   </button>
 </div>
 
-<div class="cv-mode-panel active" id="cvPanelStructured">
-  <div class="cv-template-choice" id="cvTemplateChoice">
-    <div class="cv-subblock-title">اختر نظام السيرة الذاتية أولاً</div>
-    <p class="muted">اختر القالب المناسب، وبعدها ستظهر لك حقول البيانات المرتبة وفق النظام الذي اخترته.</p>
-    <div class="cv-template-choice-grid" role="group" aria-label="اختيار نظام السيرة الذاتية">
-      <button type="button" class="cv-template-choice-btn" id="cvChooseATS" data-click="setCVTemplateMode" data-args='["standard"]' aria-pressed="false">
-        <span class="cv-template-choice-mark">ATS</span><strong>مسار ATS الدولي</strong><small>سيرة بعمود واحد، أقسام قياسية، وتنسيق واضح لبرامج الفرز الآلي.</small><span class="cv-template-card-meta">المعاينة · تحليل ATS · التصدير</span>
-      </button>
-      <button type="button" class="cv-template-choice-btn" id="cvChooseEuropass" data-click="setCVTemplateMode" data-args='["europass"]' aria-pressed="false">
-        <span class="cv-template-choice-mark">EU</span><strong>مسار Europass الأوروبي</strong><small>أقسام أوروبية منظمة، التعليم والتدريب، اللغات وفق CEFR، والمهارات الرقمية.</small><span class="cv-template-card-meta">محرر Europass · تحليل EU · التصدير</span>
-      </button>
-    </div>
-    <select id="cvTemplate" hidden aria-hidden="true"><option value="standard">ATS</option><option value="europass">Europass</option></select>
-    <div class="notice info" id="cvTemplateGuide">اختر ATS أو Europass للمتابعة.</div>
-  </div>
+<div class="cv-mode-panel active" id="cvPanelStructured" hidden>
+
   <div id="cvStructuredForm" class="cv-structured-form" hidden>
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span id="cvStructuredFieldsTitle">بيانات السيرة الذاتية المنظمة</span></div>
   <div class="toolbar" style="margin-top:0;margin-bottom:10px">
@@ -779,14 +781,14 @@
 </div>
 </div>
 
-<div class="cv-mode-panel" id="cvPanelUpload">
+<div class="cv-mode-panel" id="cvPanelUpload" hidden>
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg><span>رفع أو لصق سيرتك الحالية للتطوير والتصحيح</span></div>
   <label>ارفع سيرتك الذاتية الحالية (PDF / DOCX / TXT)</label>
 <input accept=".pdf,.docx,.txt" id="cvFile" type="file"/>
 <div class="hint" id="cvFileStatus">يمكنك أيضاً لصق النص أو تعديله في المربع أدناه.</div>
 <label>نص سيرتك الذاتية الحالية (اختياري إذا أكملت الخانات أدناه)</label>
 <textarea id="cvSource" placeholder="الصق هنا نص سيرتك الحالية، أو ارفع ملفك أعلاه..." rows="6"></textarea>
-  <label for="cvTemplateUpload">قالب السيرة الذاتية عند التطوير</label><select id="cvTemplateUpload" onchange="setCVTemplateMode(this.value)"><option value="standard">النظام الدولي (ATS)</option><option value="europass">نظام Europass الأوروبي</option></select>
+  <p class="muted cv-upload-template-note">سيتم تطوير سيرتك وفق القالب الذي اخترته في الخطوة السابقة.</p>
 </div>
 
 
@@ -847,7 +849,7 @@
 <button class="primary" id="cvGenerate" data-click="generateSingle" data-args="[&quot;cv&quot;]">أنشئ CV البكالوريوس</button>
 </div>
 </div>
-<div class="document-output-pane">
+<div class="document-output-pane" hidden>
 <div class="output-pane-heading"><span class="output-kicker">CV WORKSPACE</span><h3>مساحة معاينة السيرة الذاتية</h3><p>اختر ATS أو Europass أولاً لعرض مساحة العمل الخاصة بالقالب الذي اخترته.</p></div>
 <div class="audit-panel">
 <h3>التدقيق الذكي قبل التصدير</h3>
