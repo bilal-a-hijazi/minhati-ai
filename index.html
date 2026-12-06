@@ -2904,9 +2904,9 @@ $$الصق الرسالة$$
         theme: 'outline',
         size: 'large',
         text: 'continue_with',
-        shape: 'rectangular',
+        shape: 'pill',
         logo_alignment: 'left',
-        width: Math.max(220, Math.min(400, Math.floor(mount.getBoundingClientRect().width || 400)))
+        width: Math.max(220, Math.min(400, Math.floor((mount.parentElement && mount.parentElement.getBoundingClientRect().width) || mount.getBoundingClientRect().width || 400)))
       });
       mount.dataset.googleReady = '1';
       mount.setAttribute('aria-label', 'المتابعة باستخدام حساب Google');
