@@ -4735,17 +4735,31 @@ function accountApplyWorkspaceAccess() {
 
 function accountClearSignedOutWorkspace() {
   if (accountUser) return;
-  // A signed-out visitor must never inherit or leave personal workspace data on this device.
+  // Strict guest privacy: no personal workspace data or backups remain on this device.
   try {
     for (const key of Object.values(MINHATI_CLOUD_KEYS)) localStorage.removeItem(key);
-    [MINHATI_CLOUD_PENDING_KEY, MINHATI_CLOUD_OWNER_KEY, MINHATI_CLOUD_BACKUP_KEY].forEach(key => localStorage.removeItem(key));
+    [
+      MINHATI_CLOUD_PENDING_KEY,
+      MINHATI_CLOUD_OWNER_KEY,
+      MINHATI_CLOUD_BACKUP_KEY,
+      'minhati_remembered_email_v1'
+    ].forEach(key => localStorage.removeItem(key));
   } catch {}
+  accountDirtyFields = new Set();
+  accountCloudRevision = null;
   fields.forEach(k => { if ($(k)) $(k).value = ''; });
+  if ($('accountEmail')) $('accountEmail').value = '';
+  if ($('accountRememberEmail')) $('accountRememberEmail').checked = false;
   if ($('profileSummary')) $('profileSummary').innerHTML = '';
   if ($('customDocInput')) $('customDocInput').value = '';
-  try { renderProfile(); renderDocs(); } catch {}
+  try {
+    latestResults = [];
+    loadProfile(); loadFormState(); loadChecklists();
+    restoreChatHistory(); restoreAnalysisResult(); restoreNewTools();
+    renderProfile(); renderDocs(); renderSources(); renderSaved();
+    renderOpportunityTracker(); renderDashboardDeadlines(); renderStats();
+  } catch {}
 }
-
 function accountRender() {
   const signedIn = !!accountUser;
   if ($('accountSignedOut')) $('accountSignedOut').style.display = signedIn ? 'none' : '';
@@ -4875,42 +4889,47 @@ async function accountSyncAfterLogin() {
   accountSyncStarted = true;
   const email = String(accountUser.email || '').trim().toLowerCase();
   const previousOwner = accountGetOwner();
-  accountDirtyFields = new Set(accountReadPendingFields());
+  const sameAccount = previousOwner === email;
   try {
-    let localData = accountCollectLocalData();
-    if (previousOwner && previousOwner !== email) {
-      accountSaveLocalBackup(localData, previousOwner);
+    // Guest data is never imported into an account. Only retain offline changes
+    // when this exact account was already authenticated on this device.
+    if (!sameAccount) {
       accountClearLocalCloudData();
       accountClearPendingFields();
-      localData = {};
+      accountDirtyFields = new Set();
+    } else {
+      accountDirtyFields = new Set(accountReadPendingFields());
     }
+
     const cloud = await accountApi('/api/student/data', { method: 'GET' });
     accountCloudRevision = Number(cloud.revision || 0);
+
     if (accountCloudRevision > 0) {
-      if (previousOwner === email && accountDirtyFields.size) {
-        accountSetSyncStatus('تم العثور على تعديلات محلية؛ جارٍ دمجها تلقائياً مع بيانات حسابك...');
+      if (sameAccount && accountDirtyFields.size) {
+        accountSetSyncStatus('جارٍ دمج التعديلات غير المتزامنة الخاصة بحسابك...');
         await accountRunSync(true);
       } else {
-        if (accountHasData(localData) && !previousOwner) accountSaveLocalBackup(localData, 'زائر قبل إنشاء الحساب');
         accountApplyCloudData(cloud.data || {});
         accountClearPendingFields();
         accountCloudRevision = Number(cloud.revision || 0);
         accountSetSyncStatus('تم استرجاع بيانات حسابك ومزامنتها بنجاح.');
       }
+    } else if (sameAccount && accountDirtyFields.size) {
+      await accountRunSync(true);
     } else {
-      // First account use: automatically attach this device's existing local data to the signed-in account.
-      localData = accountCollectLocalData();
-      if (accountHasData(localData)) {
-        for (const field of Object.keys(localData)) accountDirtyFields.add(field);
-        accountPersistPendingFields();
-        await accountRunSync(true);
-      } else {
-        accountSetSyncStatus('حسابك جاهز. ستُحفَظ أي تغييرات جديدة تلقائياً في السحابة.');
-      }
+      // A new account starts with its own empty cloud workspace.
+      accountClearLocalCloudData();
+      accountClearPendingFields();
+      accountSetSyncStatus('حسابك جاهز. ستُحفَظ بياناتك بعد تسجيل الدخول فقط.');
+      loadProfile(); loadFormState(); loadChecklists();
+      latestResults = [];
+      restoreChatHistory(); restoreAnalysisResult(); restoreNewTools();
+      renderProfile(); renderDocs(); renderSources(); renderSaved();
+      renderOpportunityTracker(); renderDashboardDeadlines(); renderStats();
     }
     accountSetOwner(email);
   } catch (e) {
-    accountSetSyncStatus('تم تسجيل الدخول، لكن تعذرت المزامنة حالياً. بياناتك محفوظة على الجهاز وستُعاد المحاولة تلقائياً عند عودة الاتصال: ' + e.message, true);
+    accountSetSyncStatus('تعذرت مزامنة الحساب حالياً. ستبقى التغييرات محلية مؤقتاً بعد تسجيل الدخول، وتُعاد المحاولة عند عودة الاتصال: ' + e.message, true);
   } finally {
     accountSyncStarted = false;
   }
@@ -5061,6 +5080,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function initApp() {
+  // Clear any legacy guest cache before any workspace data is read or rendered.
+  if (!accountToken()) { accountUser = null; accountClearSignedOutWorkspace(); }
   loadProfile();
   $('studyStage')?.addEventListener('change', () => {
     updateProfileStageFields();
