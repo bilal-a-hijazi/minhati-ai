@@ -4903,35 +4903,51 @@ async function accountSyncAfterLogin() {
   const previousOwner = accountGetOwner();
   const sameAccount = previousOwner === email;
   try {
-    // Guest data is never imported into an account. Only retain offline changes
-    // when this exact account was already authenticated on this device.
+    // Never clear the current workspace until the authenticated cloud record
+    // has been fetched successfully. Preserve a recovery copy on account switch.
     if (!sameAccount) {
-      accountClearLocalCloudData();
-      accountClearPendingFields();
-      accountDirtyFields = new Set();
+      try {
+        const localSnapshot = accountCollectLocalData();
+        if (accountHasData(localSnapshot)) accountSaveLocalBackup(localSnapshot, previousOwner || 'unassigned');
+      } catch (backupError) {
+        throw new Error('تعذر إنشاء نسخة أمان محلية قبل تبديل الحساب؛ لم يتم مسح أي بيانات.');
+      }
     } else {
       accountDirtyFields = new Set(accountReadPendingFields());
     }
 
+    // Fetch first. If this fails, keep the existing workspace and owner untouched.
     const cloud = await accountApi('/api/student/data', { method: 'GET' });
-    accountCloudRevision = Number(cloud.revision || 0);
+    const revision = Number(cloud.revision || 0);
+    const cloudData = cloud.data && typeof cloud.data === 'object' && !Array.isArray(cloud.data) ? cloud.data : {};
 
-    if (accountCloudRevision > 0) {
+    if (revision > 0) {
+      accountCloudRevision = revision;
       if (sameAccount && accountDirtyFields.size) {
         accountSetSyncStatus('جارٍ دمج التعديلات غير المتزامنة الخاصة بحسابك...');
         await accountRunSync(true);
       } else {
-        accountApplyCloudData(cloud.data || {});
+        accountApplyCloudData(cloudData);
+        accountDirtyFields = new Set();
         accountClearPendingFields();
-        accountCloudRevision = Number(cloud.revision || 0);
+        accountCloudRevision = revision;
+        accountSetOwner(email);
         accountSetSyncStatus('تم استرجاع بيانات حسابك ومزامنتها بنجاح.');
       }
     } else if (sameAccount && accountDirtyFields.size) {
+      accountCloudRevision = 0;
       await accountRunSync(true);
+      accountSetOwner(email);
     } else {
-      // A new account starts with its own empty cloud workspace.
-      accountClearLocalCloudData();
-      accountClearPendingFields();
+      // Only after a successful GET confirms an empty record may a different
+      // account receive a clean workspace. The previous account remains in D1.
+      if (!sameAccount) {
+        accountClearLocalCloudData();
+        accountClearPendingFields();
+      }
+      accountDirtyFields = new Set();
+      accountCloudRevision = 0;
+      accountSetOwner(email);
       accountSetSyncStatus('حسابك جاهز. ستُحفَظ بياناتك بعد تسجيل الدخول فقط.');
       loadProfile(); loadFormState(); loadChecklists();
       latestResults = [];
@@ -4939,9 +4955,8 @@ async function accountSyncAfterLogin() {
       renderProfile(); renderDocs(); renderSources(); renderSaved();
       renderOpportunityTracker(); renderDashboardDeadlines(); renderStats();
     }
-    accountSetOwner(email);
   } catch (e) {
-    accountSetSyncStatus('تعذرت مزامنة الحساب حالياً. ستبقى التغييرات محلية مؤقتاً بعد تسجيل الدخول، وتُعاد المحاولة عند عودة الاتصال: ' + e.message, true);
+    accountSetSyncStatus('تعذرت مزامنة الحساب. احتفظنا بالبيانات الموجودة على الجهاز ولم نمسحها: ' + e.message, true);
   } finally {
     accountSyncStarted = false;
   }
