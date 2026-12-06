@@ -1733,7 +1733,12 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .cv-template-choice-mark { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 30px; padding: 0 9px; border-radius: 8px; background: var(--surface-alt); color: var(--ink); font-size: 12px; font-weight: 900; letter-spacing: .04em; }
 .cv-structured-form[hidden], .cv-structured-settings[hidden], .cv-template-choice[hidden] { display: none !important; }
 .cv-structured-settings { margin-top: 14px; }
-.cv-length-row { margin-top: 12px; }
+.cv-length-row { margin: 12px 0 16px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-alt); display: grid; gap: 8px; }
+.cv-length-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cv-length-heading label { margin: 0; font-weight: 800; }
+.cv-length-heading span, .cv-length-help { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.cv-length-row select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--surface); color: var(--ink); font: inherit; }
+.cv-length-help { margin: 0; }
 @media (max-width: 640px) {
   .cv-template-choice-grid { grid-template-columns: 1fr; }
   .cv-template-choice-btn { min-height: 0; }
