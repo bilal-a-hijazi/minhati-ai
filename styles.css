@@ -1739,6 +1739,10 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .cv-length-heading span, .cv-length-help { color: var(--muted); font-size: 12px; line-height: 1.7; }
 .cv-length-row select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--surface); color: var(--ink); font: inherit; }
 .cv-length-help { margin: 0; }
+.cv-font-row { margin: 0 0 16px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-alt); display: grid; gap: 8px; }
+.cv-font-row select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--surface); color: var(--ink); font: inherit; }
+.cv-font-row select option { font-family: inherit; }
+.cv-font-row .cv-length-heading { margin: 0; }
 @media (max-width: 640px) {
   .cv-template-choice-grid { grid-template-columns: 1fr; }
   .cv-template-choice-btn { min-height: 0; }
