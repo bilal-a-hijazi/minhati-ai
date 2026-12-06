@@ -2560,26 +2560,93 @@ function parseCVFormatReview(raw) {
   return null;
 }
 async function analyzeCVFormatWithAI(format) {
-  const eu=format==='europass',cv=$('cvOutput')?.value?.trim()||'';
-  const result=$(eu?'europassAnalysisResult':'atsAnalysisResult'),button=$(eu?'europassAiAnalyzeBtn':'atsAiAnalyzeBtn');
-  if(!cv){if(result)result.innerHTML='<div class="notice info">أنشئ السيرة أو الصق نصها أولاً، ثم اضغط التحليل.</div>';return}
-  if(!result||!button)return;
-  button.disabled=true;const label=button.textContent;button.textContent='جارٍ تحليل المستند بالذكاء الاصطناعي...';
-  result.innerHTML='<div class="notice info">يجري فحص المستند نفسه. لا تُستخدم درجة ثابتة أو تلقائية.</div>';
-  const name=eu?'Europass CV':'ATS-friendly CV';
-  const criteria=eu?'وضوح البيانات الشخصية والاتصال، About Me عند ملاءمتها، Education and Training، الخبرة أو التطوع، المشاريع، المهارات، اللغات ومستويات CEFR المذكورة فعلاً، المهارات الرقمية، ترتيب زمني واضح، عناوين الأقسام وقابلية القراءة. لا تعتبر الأقسام غير المنطبقة نقصاً.':'قابلية الاستخراج والقراءة الآلية، عناوين الأقسام القياسية، ترتيب منطقي، بيانات الاتصال، التواريخ، وضوح النص والنقاط، مهارات وكلمات موجودة فعلاً، وتجنب الجداول والأعمدة والزخارف المعطلة للاستخراج. لا تربط التحليل بوظيفة أو منحة محددة.';
-  const prompt='راجع نص السيرة الذاتية وفق '+name+'. قيّم فقط ما يظهر في النص.\nالمعايير: '+criteria+'\nأعط score من 0 إلى 100 وفق الأدلة الفعلية، دون مجاملة أو درجة افتراضية. لا تفرض 75 ولا تمنح 100 إلا عند استيفاء جميع العناصر ذات الصلة. ميّز بين المعلومات غير المنطبقة والنواقص الحقيقية. لا تطلب خبرة أو شهادة أو بيانات غير لازمة، ولا تخترع حقائق أو مستويات لغة.\nأعد JSON صالحاً فقط: {"score":عدد,"verdict":"خلاصة","strengths":["نقطة قوة"],"issues":["نقص أو ملاحظة"],"recommendations":["توصية عملية"],"criteria":[{"name":"المعيار","status":"مستوفى أو جزئي أو غير ظاهر","evidence":"الدليل من النص"}]}\nالسيرة الذاتية:\n'+cv;
-  try{
-    const raw=await aiCall([{role:'system',content:'أنت مراجع سير ذاتية دقيق ومحايد. لا تمنح درجات مجاملة والتزم بالأدلة.'},{role:'user',content:prompt}],0.15);
-    const r=parseCVFormatReview(raw);
-    if(!r||!Number.isFinite(Number(r.score))||Number(r.score)<0||Number(r.score)>100){result.innerHTML='<div class="notice warning">تعذر استخراج نتيجة منظمة. رد الذكاء الاصطناعي:</div><pre class="cv-ai-review-raw">'+esc(raw)+'</pre>';return}
-    const score=Math.round(Number(r.score)),color=score>=85?'success':score>=65?'info':'warning';
-    const list=x=>Array.isArray(x)&&x.length?'<ul>'+x.map(v=>'<li>'+esc(String(v))+'</li>').join('')+'</ul>':'<p class="hint">لا توجد ملاحظات إضافية.</p>';
-    const rows=Array.isArray(r.criteria)?'<div class="ats-check-list">'+r.criteria.map(x=>'<div class="ats-check-row"><span>'+esc(String(x.name||'معيار'))+' · '+esc(String(x.status||''))+'</span><small>'+esc(String(x.evidence||''))+'</small></div>').join('')+'</div>':'';
-    result.innerHTML='<div class="ats-score-head"><div><span class="ats-eyebrow">AI REVIEW · '+(eu?'EUROPASS':'ATS')+'</span><h4>درجة التوافق: '+score+'/100</h4><span class="badge '+color+'">'+esc(String(r.verdict||'نتيجة التحليل'))+'</span></div><div class="ats-score-ring" style="--ats-score:'+score+'"><strong>'+score+'%</strong></div></div><p class="hint">تقييم إرشادي للمستند الحالي، وليس اعتماداً رسمياً أو ضماناً للقبول أو اجتياز أنظمة التوظيف.</p><h4>نقاط القوة</h4>'+list(r.strengths)+'<h4>الملاحظات والنواقص</h4>'+list(r.issues)+'<h4>التوصيات</h4>'+list(r.recommendations)+(rows?'<h4>تفصيل المعايير</h4>'+rows:'')+'<div class="notice info">لا تضف أي معلومة غير صحيحة لمجرد رفع الدرجة.</div>';
-    result.dataset.score=String(score);
-  }catch(e){result.innerHTML='<div class="notice danger">تعذر إكمال التحليل: '+esc(e.message)+'</div>'}
-  finally{button.disabled=false;button.textContent=label}
+  const eu = format === 'europass';
+  const cv = $('cvOutput')?.value?.trim() || '';
+  const result = $(eu ? 'europassAnalysisResult' : 'atsAnalysisResult');
+  const button = $(eu ? 'europassAiAnalyzeBtn' : 'atsAiAnalyzeBtn');
+  if (!cv) { if (result) result.innerHTML = '<div class="notice info">أنشئ السيرة أو الصق نصها أولاً، ثم اضغط التحليل.</div>'; return; }
+  if (!result || !button) return;
+
+  const rubric = eu ? [
+    {id:'contact',name:'البيانات الشخصية ووسائل الاتصال',weight:10,guide:'وضوح الاسم ووسائل الاتصال والموقع والروابط المهنية عند توفرها'},
+    {id:'profile',name:'الملف الشخصي / About Me',weight:10,guide:'ملخص مهني أو أكاديمي موجز وملائم؛ لا تعاقب غيابه إذا كان غير ضروري لطبيعة السيرة'},
+    {id:'education',name:'التعليم والتدريب',weight:20,guide:'المؤهلات والمؤسسات والتواريخ والتخصصات والتفاصيل ذات الصلة'},
+    {id:'experience',name:'الخبرة والعمل التطوعي والمشاريع',weight:15,guide:'عرض الخبرة أو التدريب أو التطوع أو المشاريع بشكل واضح؛ إذا لم يكن لدى الشخص خبرة فلا تعتبر ذلك نقصاً تلقائياً'},
+    {id:'languages',name:'اللغات ومستويات CEFR',weight:15,guide:'ذكر اللغات ومستوياتها بدقة وفق CEFR عند توفرها، وعدم اختراع مستوى أو اشتراط شهادة غير مذكورة'},
+    {id:'digital',name:'المهارات الرقمية',weight:10,guide:'مهارات رقمية محددة وواقعية وأدوات معروفة، دون مبالغة'},
+    {id:'skills',name:'المهارات والكفاءات',weight:10,guide:'تنظيم المهارات الشخصية والمهنية والتقنية ذات الصلة'},
+    {id:'chronology',name:'الترتيب الزمني واتساق التواريخ',weight:10,guide:'تسلسل زمني واضح واتساق التواريخ دون تناقضات'}
+  ] : [
+    {id:'parsing',name:'قابلية الاستخراج والقراءة الآلية',weight:20,guide:'نص قابل للاستخراج، بنية خطية، تجنب الأعمدة والجداول والعناصر التي تربك ATS؛ لا يمكن الجزم من النص وحده بشكل PDF النهائي'},
+    {id:'headings',name:'عناوين الأقسام القياسية',weight:15,guide:'عناوين واضحة ومألوفة مثل Summary, Education, Experience, Projects, Skills'},
+    {id:'order',name:'ترتيب الأقسام والتسلسل المنطقي',weight:15,guide:'ترتيب واضح يناسب المرحلة والخبرة مع إبراز الأهم'},
+    {id:'contact',name:'بيانات الاتصال والروابط',weight:10,guide:'اسم واضح وبريد ووسائل اتصال وروابط مهنية عند توفرها'},
+    {id:'dates',name:'وضوح التواريخ والاتساق',weight:10,guide:'تواريخ مفهومة ومتسقة، وعدم وجود تواريخ مستقبلية أو متناقضة دون تفسير'},
+    {id:'bullets',name:'النقاط والإنجازات والوضوح',weight:10,guide:'عبارات مباشرة ونقاط موجزة وإنجازات أو مسؤوليات محددة عند توفرها'},
+    {id:'keywords',name:'المهارات والكلمات المفتاحية',weight:10,guide:'مهارات محددة مستندة إلى المحتوى الفعلي؛ لا تربطها بوظيفة أو إعلان محدد'},
+    {id:'format',name:'بساطة التنسيق واتساقه',weight:10,guide:'تنسيق نصي واضح ومتسق دون رموز أو زخارف تعيق القراءة'}
+  ];
+  button.disabled = true;
+  const originalLabel = button.textContent;
+  button.textContent = 'جارٍ تحليل المستند وفق معايير القالب...';
+  result.innerHTML = '<div class="notice info">يجري تحليل المستند وفق قائمة معايير مستقلة لهذا القالب. تُحسب الدرجة من تقييم كل معيار وأدلته، لا من رقم يختاره النظام مباشرة.</div>';
+
+  const rubricText = rubric.map(x => x.id + ' | ' + x.name + ' | الوزن ' + x.weight + '% | ' + x.guide).join('\n');
+  const prompt = [
+    'حلّل السيرة التالية وفق معيار ' + (eu ? 'Europass' : 'ATS') + ' فقط. لا تخلط بين المعيارين.',
+    'قيّم كل معيار من 0 إلى 5: 0 غير متحقق، 1 ضعيف جداً، 2 ضعيف، 3 مقبول جزئياً، 4 جيد، 5 متحقق بوضوح.',
+    'أعد جميع المعرّفات التالية مرة واحدة فقط، ولا تضف معايير أخرى:',
+    rubricText,
+    'إذا كان المعيار غير منطبق فعلاً (مثل الخبرة العملية لشخص لا يملك خبرة)، استخدم score:null وstatus:"غير منطبق" ولا تخصم وزنه من الدرجة. إذا كان مطلوباً لكنه غير موجود فاستخدم score:0 وstatus:"غير ظاهر". لا تستخدم غير منطبق لتجاوز نقص حقيقي.',
+    'لكل معيار اكتب evidence مقتبساً أو ملخصاً دقيقاً لما يظهر في السيرة. لا تخترع حقائق، ولا تعتبر التوصيات معلومات موجودة بالفعل.',
+    'أعد JSON صالحاً فقط بالشكل: {"verdict":"خلاصة قصيرة","criteria":[{"id":"المعرّف","score":0,"status":"مستوفى أو جزئي أو غير ظاهر أو غير منطبق","evidence":"الدليل من السيرة"}],"issues":["ملاحظة مثبتة"],"recommendations":["توصية عملية"]}. لا تضع score إجمالياً؛ سيُحسب آلياً من الأوزان.',
+    'نص السيرة الذاتية:\n' + cv
+  ].join('\n\n');
+
+  try {
+    const raw = await aiCall([
+      {role:'system',content:'أنت مدقق متخصص في تقييم السير الذاتية. كن صارماً ومحايداً، وافصل بين المعايير المطلوبة وغير المنطبقة. استند إلى النص فقط ولا تخترع معلومات.'},
+      {role:'user',content:prompt}
+    ],0.1,[]);
+    const parsed = parseCVFormatReview(raw);
+    if (!parsed || !Array.isArray(parsed.criteria)) throw new Error('لم يُرجع الذكاء الاصطناعي تفصيلاً صالحاً للمعايير.');
+    const returned = new Map(parsed.criteria.map(x => [String(x.id || ''),x]));
+    const rows = [];
+    let weighted = 0, totalWeight = 0;
+    for (const item of rubric) {
+      const found = returned.get(item.id);
+      if (!found) throw new Error('نتيجة التحليل ناقصة: ' + item.name);
+      const notApplicable = found.score === null || found.status === 'غير منطبق';
+      if (notApplicable) {
+        rows.push({...item,status:'غير منطبق',evidence:String(found.evidence || 'لا ينطبق على الحالة بحسب المعلومات المتاحة.'),score:null});
+        continue;
+      }
+      const n = Number(found.score);
+      if (!Number.isFinite(n) || n < 0 || n > 5) throw new Error('درجة غير صالحة للمعيار: ' + item.name);
+      weighted += (n / 5) * item.weight;
+      totalWeight += item.weight;
+      rows.push({...item,score:n,status:String(found.status || (n >= 4 ? 'مستوفى' : n >= 2 ? 'جزئي' : 'غير ظاهر')),evidence:String(found.evidence || 'لم يقدم الذكاء الاصطناعي دليلاً واضحاً.')});
+    }
+    if (!totalWeight) throw new Error('لا توجد معايير كافية لحساب نتيجة موثوقة.');
+    const score = Math.round(weighted / totalWeight * 100);
+    const color = score >= 85 ? 'success' : score >= 65 ? 'info' : 'warning';
+    const list = arr => Array.isArray(arr) && arr.length ? '<ul>' + arr.map(v => '<li>' + esc(String(v)) + '</li>').join('') + '</ul>' : '<p class="hint">لا توجد ملاحظات إضافية.</p>';
+    const criterionRows = rows.map(x => '<div class="ats-check-row"><span><b>' + esc(x.name) + '</b> · ' + (x.score === null ? 'غير منطبق' : esc(String(x.score) + '/5 · وزن ' + x.weight + '% · ' + x.status)) + '</span><small>' + esc(x.evidence) + '</small></div>').join('');
+    result.innerHTML =
+      '<div class="ats-score-head"><div><span class="ats-eyebrow">AI REVIEW · ' + (eu ? 'EUROPASS RUBRIC' : 'ATS RUBRIC') + '</span><h4>درجة التوافق: ' + score + '/100</h4><span class="badge ' + color + '">' + esc(String(parsed.verdict || 'نتيجة التقييم الموزون')) + '</span></div><div class="ats-score-ring" style="--ats-score:' + score + '"><strong>' + score + '%</strong></div></div>' +
+      '<p class="hint">حُسبت الدرجة من تقييم المعايير الخاصة بقالب ' + (eu ? 'Europass' : 'ATS') + ' وأوزانها. المعايير غير المنطبقة مستثناة من المقام. هذا تقييم إرشادي وليس اعتماداً رسمياً أو ضماناً للقبول.</p>' +
+      '<h4>تفصيل المعايير والأدلة</h4><div class="ats-check-list">' + criterionRows + '</div>' +
+      '<h4>الملاحظات والنواقص</h4>' + list(parsed.issues) +
+      '<h4>التوصيات</h4>' + list(parsed.recommendations) +
+      '<div class="notice info">لا تضف أي معلومة غير صحيحة لمجرد رفع الدرجة. تقييم ATS من النص لا يغني عن اختبار استخراج ملف PDF الفعلي.</div>';
+    result.dataset.score = String(score);
+    result.dataset.template = eu ? 'europass' : 'ats';
+  } catch (e) {
+    result.innerHTML = '<div class="notice danger">تعذر إكمال التحليل: ' + esc(e.message) + '</div>';
+  } finally {
+    button.disabled = false;
+    button.textContent = originalLabel;
+  }
 }
 
 const CV_FONT_SETS = {
