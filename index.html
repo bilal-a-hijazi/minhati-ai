@@ -791,6 +791,11 @@
 
 
 <div id="cvStructuredSettings" class="cv-structured-settings" hidden>
+<div class="cv-length-row">
+  <div class="cv-length-heading"><label for="cvLength">عدد صفحات السيرة المستهدف</label><span>إعداد مشترك لقالب ATS وEuropass</span></div>
+  <select id="cvLength" aria-describedby="cvLengthHelp"><option value="1">صفحة واحدة — للمعلومات المركزة والخبرات المحدودة</option><option value="2" selected>صفحتان — عند وجود تعليم ومشاريع وخبرات متعددة</option></select>
+  <p class="cv-length-help" id="cvLengthHelp">سيُراعي الذكاء الاصطناعي كمية معلوماتك ومستواك الدراسي وخبراتك. لن يحذف معلومة مهمة لمجرد الوصول إلى عدد الصفحات؛ العدد المختار هدف تنسيقي وليس وعدًا قاطعًا.</p>
+</div>
 <div class="cv-scope-box">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>نطاق وإعدادات السيرة الذاتية</span></div>
   <input id="cvScope" type="hidden" value="general"/>
@@ -828,7 +833,7 @@
   </div>
 </div>
 
-<div class="row cv-length-row"><div><label for="cvLength">طول السيرة</label><select id="cvLength"><option value="2">حتى صفحتين</option><option value="1">صفحة واحدة إذا كانت المعلومات تكفي</option></select></div></div>
+
 </div>
 
 <div class="toolbar studio-generate-bar" id="cvGenerateBar" hidden>
