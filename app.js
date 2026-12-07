@@ -1032,12 +1032,12 @@ function clearAISettings() {
   toast('يمكنك اختبار الاتصال الآن');
 }
 function health() {
-  const configured = Boolean(aiSettings().worker);
   const el = $('connection');
   if (!el) return;
-  el.textContent = aiConnectionVerified ? 'متصل بالذكاء الاصطناعي' : configured ? 'الخدمة جاهزة' : 'غير متصل';
-  el.classList.toggle('connected', aiConnectionVerified || configured);
-  el.classList.toggle('unverified', !configured);
+  // لا نعرض الاتصال كأنه ناجح لمجرد وجود رابط Worker افتراضي؛ النجاح يتطلب اختباراً فعلياً.
+  el.textContent = aiConnectionVerified ? 'متصل بالذكاء الاصطناعي' : 'لم يتم التحقق';
+  el.classList.toggle('connected', aiConnectionVerified);
+  el.classList.toggle('unverified', !aiConnectionVerified);
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 65000) {
