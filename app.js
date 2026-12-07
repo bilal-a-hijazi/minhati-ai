@@ -1035,9 +1035,11 @@ function health() {
   const configured = Boolean(aiSettings().worker);
   const el = $('connection');
   if (!el) return;
-  el.textContent = aiConnectionVerified ? 'متصل بالذكاء الاصطناعي' : configured ? 'الخدمة جاهزة' : 'غير متصل';
-  el.classList.toggle('connected', aiConnectionVerified || configured);
-  el.classList.toggle('unverified', !configured);
+  el.textContent = aiConnectionVerified
+    ? 'تم التحقق من اتصال Gemini'
+    : configured ? 'لم يتم التحقق من الاتصال' : 'غير متصل';
+  el.classList.toggle('connected', aiConnectionVerified);
+  el.classList.toggle('unverified', !aiConnectionVerified);
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 65000) {
@@ -1115,16 +1117,24 @@ async function testAI(btn) {
   try {
     const x = aiSettings();
     if (!x.worker) throw new Error('أدخل رابط Worker أولاً.');
-    $('aiStatus').textContent = 'الخطوة 1/2: فحص Worker...';
+    $('aiStatus').textContent = 'الخطوة 1/2: فحص إعدادات Worker وقاعدة البيانات...';
     const r = await fetchWithTimeout(x.worker + '/api/health', {}, 15000);
     const d = await readJsonResponse(r);
     if (!r.ok || !d.ok) throw new Error(d.error || 'لم يستجب Worker بشكل صحيح.');
+    if (d.assistantConfigured === false || d.assistant === false) {
+      throw new Error('مفتاح Gemini غير مضبوط في Worker. راجع Secrets في Cloudflare.');
+    }
     $('aiStatus').textContent = 'الخطوة 2/2: اختبار Gemini فعلياً...';
     const answer = await aiCall([{ role: 'system', content: 'أجب بكلمة واحدة فقط: ناجح.' }, { role: 'user', content: 'اختبار اتصال قصير.' }], 0.1, []);
-    $('aiStatus').textContent = 'نجح الاختبار: Worker متصل وGemini يعمل. النموذج: ' + (d.model || 'غير محدد') + ' · الرد: ' + answer;
+    const warnings = [];
+    if (d.searchConfigured === false) warnings.push('البحث الخارجي غير مهيأ');
+    if (d.databaseConnected === false) warnings.push('قاعدة البيانات غير متصلة');
+    else if (d.knowledgeBase === false) warnings.push('قاعدة المعرفة فارغة');
+    const detail = warnings.length ? ' · تنبيه: ' + warnings.join('، ') : ' · البحث وقاعدة المعرفة مهيآن';
+    $('aiStatus').textContent = 'نجح الاختبار: Worker متصل وGemini يجيب فعلياً. النموذج: ' + (d.model || 'غير محدد') + ' · الرد: ' + answer + detail;
     aiConnectionVerified = true;
     health();
-    toast('الاتصال يعمل بنجاح');
+    toast(warnings.length ? 'Gemini يعمل، لكن توجد إعدادات تحتاج مراجعة' : 'الاتصال يعمل بنجاح');
   } catch (e) {
     aiConnectionVerified = false;
     health();
