@@ -2939,7 +2939,7 @@ function saveAnalysisResult(rawText) {
 }
 function restoreAnalysisResult() {
   const saved = get('minhati_analysis_text_v1', '');
-  if (saved) $('analysisResult').innerHTML = '<div class="notice info">تحليل محفوظ؛ ليس قرار قبول رسمي.</div><div class="opp"><h3>نتيجة التحليل</h3><div class="facts">' + renderAiMarkdown(saved) + '</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">مراجعة ونقل التحليل إلى متابعة الفرص</button></div></div>';
+  if (saved) $('analysisResult').innerHTML = '<div class="notice info">تحليل محفوظ؛ ليس قرار قبول رسمي.</div><div class="opp"><h3>نتيجة التحليل</h3><div class="facts">' + renderAiMarkdown(saved) + '</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">مراجعة ونقل التحليل إلى متابعة الفرص</button><button type="button" class="light" onclick="printEligibilityReport()">تنزيل التحليل PDF</button></div></div>';
 }
 function parseEligibilityTransferData(analysis) {
   const marker = '[[MINHATI_TRANSFER_DATA]]';
@@ -2985,6 +2985,50 @@ function sendEligibilityToTracker() {
   const missing = ['oppName','oppDeadline'].filter(id => !$(id).value.trim());
   toast(missing.length ? 'نُقلت كل البيانات التي أمكن استخراجها. أكمل فقط الحقول غير المتوفرة ثم اضغط حفظ.' : 'تم تعبئة بيانات الفرصة. راجعها ثم اضغط حفظ فقط.');
 }
+async function fetchScholarshipPage(url) {
+  const worker = aiSettings().worker;
+  if (!worker) throw new Error('رابط خدمة الذكاء الاصطناعي غير مضبوط؛ لا يمكن جلب صفحة المنحة الآن.');
+  let parsed;
+  try { parsed = new URL(url); } catch { throw new Error('رابط المنحة غير صالح.'); }
+  if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('يجب أن يبدأ الرابط بـ https:// أو http://');
+  const response = await fetchWithTimeout(worker.replace(/\\/+$/, '') + '/api/fetch-page', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ url: parsed.href })
+  }, 35000);
+  const data = await readJsonResponse(response);
+  if (!response.ok || !data.ok || !data.text) throw new Error(data.error || 'تعذر استخراج نص صفحة المنحة.');
+  return data;
+}
+function printEligibilityReport() {
+  const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
+  const p = profile();
+  const report = $('analysisResult')?.querySelector('.facts')?.innerText?.trim() || get('minhati_analysis_text_v1', '');
+  if (!report) { toast(isEn ? 'Run the analysis first.' : 'أنشئ تحليل الأهلية أولاً.'); return; }
+  const url = safeUrl($('scholarshipUrl')?.value?.trim() || '');
+  const requirements = $('scholarshipInput')?.value?.trim() || '';
+  const pairs = [
+    [isEn ? 'Name' : 'الاسم', p.name || p.fullName],
+    [isEn ? 'Nationality' : 'الجنسية', p.nationality],
+    [isEn ? 'Residence' : 'مكان الإقامة', p.residence],
+    [isEn ? 'Current qualification' : 'المؤهل الحالي', p.currentQualification],
+    [isEn ? 'Target major' : 'التخصص المستهدف', p.major1],
+    [isEn ? 'Grade' : 'المعدل', p.grade ? String(p.grade) + '%' : ''],
+    [isEn ? 'Graduation year' : 'سنة التخرج', p.gradyear],
+    [isEn ? 'English level' : 'مستوى الإنجليزية', p.english]
+  ].filter(([,v]) => String(v ?? '').trim());
+  const rtl = !isEn;
+  const w = window.open('', '_blank');
+  if (!w) { toast(isEn ? 'Allow pop-ups to save the PDF.' : 'اسمح بالنوافذ المنبثقة لإنشاء ملف PDF.'); return; }
+  const escHtml = value => esc(String(value ?? ''));
+  const profileHtml = pairs.length ? '<section><h2>'+(rtl?'بيانات المتقدم':'Applicant profile')+'</h2><div class="grid">'+pairs.map(([k,v])=>'<div class="kv"><b>'+escHtml(k)+'</b><span>'+escHtml(v)+'</span></div>').join('')+'</div></section>' : '';
+  const sourceHtml = '<section><h2>'+(rtl?'بيانات الإعلان':'Announcement details')+'</h2>'+(url?'<p class="url"><b>'+(rtl?'رابط المصدر: ':'Source URL: ')+'</b>'+escHtml(url)+'</p>':'')+(requirements?'<div class="source-text">'+escHtml(requirements)+'</div>':'')+'</section>';
+  const reportHtml = '<section class="result"><h2>'+(rtl?'نتيجة تحليل الأهلية':'Eligibility analysis result')+'</h2><div class="report">'+renderAiMarkdown(report)+'</div></section>';
+  const css = '@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;color:#182238;background:#fff;font-family:Arial,"IBM Plex Sans Arabic",sans-serif;direction:'+(rtl?'rtl':'ltr')+';line-height:1.8;font-size:10.5pt}.hero{padding:22px 26px;border-radius:16px;background:linear-gradient(120deg,#211638,#173a50);color:#fff;margin-bottom:18px}.brand{font-size:9pt;font-weight:800;letter-spacing:1px;color:#f4bd45}.hero h1{font-size:21pt;margin:7px 0}.hero p{margin:0;color:#dbe7f2;font-size:9pt}section{border:1px solid #dce5ed;border-radius:13px;padding:15px 17px;margin:0 0 14px;break-inside:avoid}h2{font-size:13pt;margin:0 0 11px;color:#452268;border-bottom:1px solid #e6ebf0;padding-bottom:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kv{padding:8px 10px;background:#f6f8fb;border-radius:8px;display:flex;flex-direction:column}.kv b{font-size:8.5pt;color:#64748b}.kv span{font-weight:700}.url{overflow-wrap:anywhere;color:#2563a6;font-size:9pt}.source-text{white-space:pre-wrap;background:#f7f9fc;padding:10px;border-radius:8px;font-size:9pt}.report{overflow-wrap:anywhere}.report p{margin:0 0 8px}.report h1,.report h2,.report h3,.report h4{color:#263653;margin:13px 0 7px}.report ul,.report ol{padding-inline-start:22px}.report li{margin:3px 0}.report blockquote{border-inline-start:3px solid #00a6a6;padding:7px 12px;background:#f3f8f8}.foot{text-align:center;color:#64748b;font-size:8pt;margin-top:18px;border-top:1px solid #e2e8f0;padding-top:9px}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}';
+  w.document.open();
+  w.document.write('<!doctype html><html lang="'+(rtl?'ar':'en')+'" dir="'+(rtl?'rtl':'ltr')+'"><head><meta charset="utf-8"><title>'+(rtl?'تقرير تحليل الأهلية':'Eligibility Analysis Report')+'</title><style>'+css+'</style></head><body><header class="hero"><div class="brand">MINHATI AI · ELIGIBILITY REPORT</div><h1>'+(rtl?'تقرير تحليل أهلية المنحة':'Scholarship Eligibility Report')+'</h1><p>'+(rtl?'مقارنة شروط الإعلان ببيانات الملف الأكاديمي':'Scholarship requirements compared with your academic profile')+'</p></header>'+profileHtml+sourceHtml+reportHtml+'<footer class="foot">منحتي AI · '+new Date().toLocaleString(rtl?'ar':'en')+' · '+(rtl?'راجع المصدر الرسمي قبل اتخاذ قرار التقديم.':'Verify all details with the official provider.')+'</footer></body></html>');
+  w.document.close(); w.focus(); setTimeout(()=>{try{w.print();}catch{}},650);
+}
 async function analyzeScholarship() {
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   if (!accountRequireWorkspaceAccess('profile')) return;
@@ -2995,14 +3039,23 @@ async function analyzeScholarship() {
       : 'أدخل بياناتك في «ملفي الشخصي» أولاً لتشغيل تحليل الأهلية.');
     return;
   }
-  if (typeof guardField === 'function') {
-    if (!guardField('scholarshipInput', { fieldAr: 'نص شروط المنحة أو الإعلان', fieldEn: 'Scholarship Requirements Text', minChars: 35, minWords: 7 })) return;
-  }
-  const text = $('scholarshipInput').value.trim(), url = $('scholarshipUrl').value.trim();
-  if (!text) { toast(isEn ? 'Paste the scholarship requirements first' : 'الصق نص شروط المنحة أولاً'); return; }
+  const url = $('scholarshipUrl').value.trim();
+  let text = $('scholarshipInput').value.trim();
+  if (!text && !url) { toast(isEn ? 'Enter the official URL or paste the requirements first.' : 'أدخل رابط الإعلان أو الصق شروط المنحة أولاً.'); return; }
+  if (text && text.length < 35 && !url) { toast(isEn ? 'Please provide more announcement details.' : 'أدخل تفاصيل أكثر عن شروط المنحة.'); return; }
 
-  $('analysisResult').innerHTML = `<div class="empty">${isEn ? 'Analyzing requirements against your Academic Profile...' : 'جارٍ تحليل الشروط مقابل ملفك بدقة...'}</div>`;
+  $('analysisResult').innerHTML = `<div class="empty">${isEn ? 'Preparing the announcement and analyzing your eligibility...' : 'جارٍ تجهيز الإعلان ومقارنة الشروط بملفك...'}</div>`;
   try {
+    let fetchedPage = null;
+    if (url) {
+      $('analysisResult').innerHTML = `<div class="empty">${isEn ? 'Reading the scholarship page...' : 'جارٍ فتح رابط المنحة واستخراج شروطها تلقائياً...'}</div>`;
+      fetchedPage = await fetchScholarshipPage(url);
+      const fetchedText = [fetchedPage.title ? 'عنوان الإعلان: ' + fetchedPage.title : '', 'محتوى الصفحة المستخرج من المصدر: ' + fetchedPage.url, fetchedPage.text].filter(Boolean).join('\\n\\n');
+      text = [text, fetchedText].filter(Boolean).join('\\n\\n---\\n\\n');
+      $('scholarshipInput').value = text;
+    }
+    if (!text || text.length < 35) throw new Error(isEn ? 'The page did not contain enough readable scholarship requirements. Paste the requirements manually.' : 'لم نجد في الصفحة نصاً كافياً لشروط المنحة. الصق الشروط يدوياً ثم أعد التحليل.');
+    $('analysisResult').innerHTML = `<div class="empty">${isEn ? 'Analyzing requirements against your Academic Profile...' : 'تم جلب الإعلان. جارٍ تحليل الشروط مقابل ملفك...'}</div>`;
     const p = profile(), now = new Date();
     const todayLocal = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
     if (isEn) {
@@ -3014,9 +3067,9 @@ Output the ENTIRE analysis in clear, structured ENGLISH in 6 sections:
 4) Deadline (exact date, time, timezone) & Backward Planning Start Date.
 5) Specific Gaps / Missing Items.
 6) Verification Questions to ask the official provider.`;
-      const userPrompt = `Applicant Profile:\n${JSON.stringify(p, null, 2)}\n\nOfficial URL: ${url || 'Not provided'}\n\nAnnouncement Text:\n${text}`;
+      const userPrompt = `Applicant Profile:\n${JSON.stringify(p, null, 2)}\n\nOfficial URL: ${url || 'Not provided'}\n\nRetrieved page title: ${fetchedPage?.title || 'Not retrieved'}\n\nAnnouncement Text:\n${text}`;
       const out = await aiCall([{ role: 'system', content: system }, { role: 'user', content: userPrompt }], 0.15);
-      $('analysisResult').innerHTML = `<div class="notice info">Initial eligibility analysis based on your profile; always verify on the official portal.</div><div class="opp"><h3>Eligibility Analysis Result</h3><div class="facts">${renderAiMarkdown(out)}</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">Review &amp; Send to Opportunity Tracker</button></div></div>`;
+      $('analysisResult').innerHTML = `<div class="notice info">Initial eligibility analysis based on your profile; always verify on the official portal.</div><div class="opp"><h3>Eligibility Analysis Result</h3><div class="facts">${renderAiMarkdown(out)}</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">Review &amp; Send to Opportunity Tracker</button><button type="button" class="light" onclick="printEligibilityReport()">تنزيل التحليل PDF</button></div></div>`;
       saveAnalysisResult(out);
       return;
     }
@@ -3030,7 +3083,7 @@ Output the ENTIRE analysis in clear, structured ENGLISH in 6 sections:
 5) الفجوات والأسئلة المحددة للجهة الرسمية + خطوة صغيرة لسد كل فجوة.
 6) التوصية النهائية مع تذكير بالتحقق المباشر من الصفحة الرسمية.
 بعد التقرير أضف في النهاية كتلة بيانات آلية حرفياً بين العلامتين [[MINHATI_TRANSFER_DATA]] و [[/MINHATI_TRANSFER_DATA]]، وتكون JSON صحيحة فقط دون markdown. استخدم المفاتيح التالية كلها: name, kind, provider, url, nationality, age, degree, language, documents, eligible, eligibilityNote, deadline, deadlineTime, timezone, waitDays, buffer, priority, others, mine, missing, notes. املأ كل قيمة بما ورد صراحة في الإعلان أو أمكن استخلاصه بثقة من نص الإعلان والتحليل؛ لا تخترع أي معلومة. الحقول النصية غير المعروفة تكون ""، وothers وmine تكونان نصين متعددَي الأسطر، وdeadline بصيغة YYYY-MM-DD فقط إذا كان التاريخ واضحاً وإلا ""، وdeadlineTime بصيغة HH:MM إذا ورد وإلا ""، وeligible إحدى yes أو no أو check. name هو الاسم الرسمي للمنحة/الفرصة من الإعلان، وprovider الجهة المقدمة. kind تكون scholarship أو job أو internship. اترك waitDays وbuffer وpriority فارغة إذا لم ترد صراحة.`;
-    const userPrompt = `الملف:\n${JSON.stringify(p, null, 2)}\nالرابط (لم يُفتح): ${url || 'غير متوفر'}\nنص الإعلان:\n${text}`;
+    const userPrompt = `الملف:\n${JSON.stringify(p, null, 2)}\nالرابط الرسمي: ${url || 'غير متوفر'}\nعنوان الصفحة المسترجعة: ${fetchedPage?.title || 'لم يتم جلب صفحة'}\nنص الإعلان المستخرج والمقدم:\n${text}`;
     const answer = await aiCall([{ role: 'system', content: system }, { role: 'user', content: userPrompt }], 0.15);
     const transferData = parseEligibilityTransferData(answer);
     if (transferData) put('minhati_analysis_transfer_v1', transferData);
