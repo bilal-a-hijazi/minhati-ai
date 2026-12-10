@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.10"/>
+<link rel="stylesheet" href="styles.css?v=6.11"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function minhatiEarlyLangBoot() {
@@ -1130,7 +1130,7 @@
 <h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-check-circle"></use></svg>تحليل أهلية منحة</h2>
 <p class="muted">الصق نص الإعلان أو الشروط الرسمية لمقارنته بدقة مع ملفك الأكاديمي المسجل.</p>
 <div id="analysisProfileGate" class="notice warning" style="display:none;margin-top:10px"></div>
-<label>رابط الإعلان (اختياري)</label><input id="scholarshipUrl" placeholder="https://..."/>
+<label for="scholarshipUrl">رابط الإعلان الرسمي (اختياري)</label><input id="scholarshipUrl" type="url" inputmode="url" placeholder="https://..." aria-describedby="scholarshipUrlHint"/><div class="hint" id="scholarshipUrlHint">عند الضغط على «حلّل مقابل ملفي»، سيحاول النظام فتح الرابط واستخراج نص الإعلان تلقائياً ثم دمجه مع الشروط التي أدخلتها.</div>
 <label>نص شروط المنحة أو الإعلان</label><textarea id="scholarshipInput" placeholder="الصق هنا شروط الجنسية، المرحلة، التخصص، المعدل، اللغة، التمويل والمواعيد..." rows="7"></textarea>
 <div class="toolbar"><button class="primary" data-click="analyzeScholarship">حلّل مقابل ملفي</button></div>
 <div id="analysisResult" style="margin-top:14px"><div class="empty">سيظهر تقييم كل شرط والنواقص والأسئلة المطلوب توجيهها للجهة.</div></div>
@@ -2863,7 +2863,7 @@ $$الصق الرسالة$$
 </div>
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 <script>
 /* Google Sign-In recovery bootstrap: runs independently if the main app initializer fails. */
 (function () {
