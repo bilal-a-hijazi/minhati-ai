@@ -2191,3 +2191,7 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   #account .auth-trust-strip { gap: 7px; }
   #account .auth-trust-pill { padding: 8px 10px; font-size: 11px; }
 }
+
+
+/* Keep connection diagnostics in the app logic, but remove the noisy topbar notice. */
+.topbar #connection.status-pill { display: none !important; }
