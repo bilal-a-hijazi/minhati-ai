@@ -3079,7 +3079,7 @@ Output the ENTIRE analysis in clear, structured ENGLISH in 6 sections:
 6) Verification Questions to ask the official provider.`;
       const userPrompt = `Applicant Profile:\n${JSON.stringify(p, null, 2)}\n\nOfficial URL: ${url || 'Not provided'}\n\nRetrieved page title: ${fetchedPage?.title || 'Not retrieved'}\n\nAnnouncement Text:\n${text}`;
       const out = await aiCall([{ role: 'system', content: system }, { role: 'user', content: userPrompt }], 0.15);
-      $('analysisResult').innerHTML = `<div class="notice info">Initial eligibility analysis based on your profile; always verify on the official portal.</div><div class="opp"><h3>Eligibility Analysis Result</h3><div class="facts">${renderAiMarkdown(out)}</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">Review &amp; Send to Opportunity Tracker</button><button type="button" class="light" onclick="printEligibilityReport()">تنزيل التحليل PDF</button></div></div>`;
+      $('analysisResult').innerHTML = `<div class="notice info">Initial eligibility analysis based on your profile and announcement text${fetchedPage ? " retrieved from the supplied URL" : ""}; always verify on the official portal.</div><div class="opp"><h3>Eligibility Analysis Result</h3><div class="facts">${renderAiMarkdown(out)}</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">Review &amp; Send to Opportunity Tracker</button><button type="button" class="light" onclick="printEligibilityReport()">تنزيل التحليل PDF</button></div></div>`;
       saveAnalysisResult(out);
       return;
     }
@@ -3099,7 +3099,7 @@ Output the ENTIRE analysis in clear, structured ENGLISH in 6 sections:
     if (transferData) put('minhati_analysis_transfer_v1', transferData);
     else put('minhati_analysis_transfer_v1', null);
     const readableAnswer = cleanEligibilityReport(answer);
-    $('analysisResult').innerHTML = `<div class="notice info">تحليل أولي للنص الذي أدخلته ومقارنته بملفك؛ راجع المصدر الرسمي دائماً.</div><div class="opp"><h3>نتيجة التحليل</h3><div class="facts">${renderAiMarkdown(readableAnswer)}</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">مراجعة ونقل التحليل إلى متابعة الفرص</button></div></div>`;
+    $('analysisResult').innerHTML = `<div class="notice info">${fetchedPage ? "تم جلب محتوى الصفحة من الرابط ومقارنته بملفك. " : "تحليل أولي للنص الذي أدخلته ومقارنته بملفك؛ "}راجع المصدر الرسمي دائماً.</div><div class="opp"><h3>نتيجة التحليل</h3><div class="facts">${renderAiMarkdown(readableAnswer)}</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">مراجعة ونقل التحليل إلى متابعة الفرص</button></div></div>`;
     saveAnalysisResult(readableAnswer);
   } catch (e) {
     $('analysisResult').innerHTML = `<div class="notice danger">${esc(e.message)}</div>`;
