@@ -2226,3 +2226,30 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
+
+
+/* Professional Email Studio — additive styles, reuses existing theme tokens */
+.professional-email-builder { margin-top: 16px; border: 1px solid var(--line); }
+.professional-email-builder > h3 { margin: 4px 0 8px; }
+.professional-email-builder .app-grid { margin-top: 14px; }
+.professional-email-builder .app-field textarea,
+.professional-email-builder .app-field input,
+.professional-email-builder .app-field select { width: 100%; }
+.professional-email-result { margin-top: 14px; }
+.professional-email-preview {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
+  color: var(--ink);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.professional-email-preview h1,
+.professional-email-preview h2,
+.professional-email-preview h3 { margin: 12px 0 7px; color: var(--ink); }
+.professional-email-preview p { margin: 7px 0; }
+@media (max-width: 640px) {
+  .professional-email-builder { padding: 14px; }
+  .professional-email-preview { padding: 12px; }
+}
