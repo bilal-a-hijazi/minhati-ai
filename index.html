@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.11"/>
+<link rel="stylesheet" href="styles.css?v=6.12"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function minhatiEarlyLangBoot() {
@@ -1609,6 +1609,35 @@
           <a href="https://europass.europa.eu/en/common-european-framework-reference-language-skills" rel="noopener" target="_blank">Europass – CEFR</a>.
           هذه المراجع تدعم إرشاداتها ضمن سياقاتها، ولا تجعلها قوانين عالمية لكل دولة أو جهة.
         </div>
+<div class="card professional-email-builder" id="professionalEmailBuilder" style="margin-top:16px">
+<div class="section-kicker">أداة تطبيقية · PROFESSIONAL EMAIL STUDIO</div>
+<h3 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg>منشئ المراسلات المهنية</h3>
+<p class="muted">أنشئ مسودة واضحة ومهذبة للاستفسار عن الأهلية، أو طلب التوصية، أو متابعة الطلب، أو الشكر بعد المقابلة. راجع البيانات قبل الإرسال.</p>
+<div class="app-grid">
+<div class="app-field"><label for="proEmailType">نوع الرسالة</label><select id="proEmailType">
+<option value="eligibility">استفسار عن شرط أو أهلية منحة</option>
+<option value="recommendation">طلب خطاب توصية</option>
+<option value="followup">متابعة طلب تقديم</option>
+<option value="clarification">طلب توضيح من مكتب القبول</option>
+<option value="thanks">رسالة شكر بعد مقابلة</option>
+<option value="other">رسالة مهنية أخرى</option>
+</select></div>
+<div class="app-field"><label for="proEmailLanguage">لغة الرسالة</label><select id="proEmailLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
+<div class="app-field"><label for="proEmailRecipient">اسم المستلم / الجهة</label><input id="proEmailRecipient" maxlength="140" placeholder="مثال: Admissions Office / Dr. Ahmad"/></div>
+<div class="app-field"><label for="proEmailSender">اسمك كما تريد ظهوره</label><input id="proEmailSender" maxlength="140" placeholder="اسمك الكامل"/></div>
+<div class="app-field"><label for="proEmailProgram">المنحة أو البرنامج أو الوظيفة</label><input id="proEmailProgram" maxlength="220" placeholder="اسم الفرصة والجهة"/></div>
+<div class="app-field"><label for="proEmailDeadline">الموعد المرتبط بالرسالة (اختياري)</label><input id="proEmailDeadline" type="date"/></div>
+<div class="app-field full"><label for="proEmailContext">التفاصيل الضرورية</label><textarea id="proEmailContext" rows="4" maxlength="2400" placeholder="اكتب خلفية مختصرة، رقم الطلب إن وجد، الشرط الذي تريد الاستفسار عنه، أو تاريخ إرسال الطلب السابق..."></textarea></div>
+<div class="app-field full"><label for="proEmailRequest">ما الذي تطلبه تحديداً؟</label><textarea id="proEmailRequest" rows="3" maxlength="1200" placeholder="اكتب طلبك المباشر والخطوة التي تريدها من المستلم..."></textarea></div>
+<div class="app-field full"><label for="proEmailAttachments">المرفقات أو الروابط (اختياري)</label><textarea id="proEmailAttachments" rows="2" maxlength="1200" placeholder="السيرة الذاتية، مسودة خطاب الدافع، رابط البرنامج، تعليمات الإرسال..."></textarea></div>
+</div>
+<div class="toolbar">
+<button class="primary" id="proEmailGenerate" data-click="generateProfessionalEmail" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-sparkles"></use></svg>إنشاء مسودة الرسالة</button>
+<button class="light" data-click="clearProfessionalEmail" type="button">مسح الحقول</button>
+</div>
+<div class="hint" id="proEmailStatus" aria-live="polite">المسودة للمراجعة فقط؛ لن تُرسل تلقائياً.</div>
+<div id="proEmailResult" class="professional-email-result" aria-live="polite"></div>
+</div>
 <div class="notice" style="margin-top:14px"><b>مراجع إرشادية موثوقة: </b><a href="https://careerhub.umt.edu/resources/common-career-questions-a-guide-for-new-and-transfer-students/" rel="noopener noreferrer" target="_blank">University of Montana – سيرة ذاتية دون خبرة</a> · <a href="https://careerservices.upenn.edu/channels/resume/" rel="noopener noreferrer" target="_blank">University of Pennsylvania – موارد السيرة الذاتية</a></div><div class="q-filter-bar" role="region" aria-label="البحث والتحكم في دليل الجودة">
   <div class="q-search-box">
     <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-search"></use></svg>
@@ -2863,7 +2892,7 @@ $$الصق الرسالة$$
 </div>
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 <script>
 /* Google Sign-In recovery bootstrap: runs independently if the main app initializer fails. */
 (function () {
