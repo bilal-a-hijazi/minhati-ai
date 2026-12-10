@@ -4613,7 +4613,6 @@ ${JSON.stringify(data)}
     result.innerHTML = '<div class="professional-email-preview">' + renderAiMarkdown(answer) + '</div><div class="toolbar"><button class="light" type="button" data-click="copyProfessionalEmail">نسخ المسودة</button></div>';
     window.minhatiProfessionalEmailDraft = String(answer);
     status.textContent = 'اكتملت المسودة. راجع الاسم والموعد والمرفقات قبل إرسالها يدوياً.';
-    if (typeof saveToolOutput === 'function') saveToolOutput('professional-email', 'proEmailDraftBuffer');
   } catch (error) {
     result.innerHTML = '<div class="notice danger">' + esc(error.message || 'تعذر إنشاء المسودة.') + '</div>';
     status.textContent = 'تعذر إنشاء المسودة. تحقق من الاتصال ثم أعد المحاولة.';
