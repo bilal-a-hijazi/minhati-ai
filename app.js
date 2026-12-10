@@ -4556,6 +4556,85 @@ function commandRenderNotes(){const el=$('cmdCommunityList');if(!el)return;const
 function commandDeleteNote(id){try{put(CMD_NOTE_KEY,cmdStore(CMD_NOTE_KEY).filter(n=>n.id!==id));commandRenderNotes()}catch(e){toast(e.message)}}
 async function commandEnableNotifications(){if(!('Notification'in window)){$('cmdNotifyStatus').textContent='هذا المتصفح لا يدعم إشعارات الويب.';return;}try{const p=await Notification.requestPermission();$('cmdNotifyStatus').textContent=p==='granted'?'تم السماح بالإشعارات أثناء عمل الصفحة.':'لم يتم منح إذن الإشعارات.';if(p==='granted')new Notification('منحتي AI',{body:'تم تفعيل إذن الإشعارات. تذكيرات الخلفية تحتاج إعداداً إضافياً.'});}catch(e){$('cmdNotifyStatus').textContent='تعذر طلب الإذن: '+e.message}}
 
+
+/* ---------- Professional Email Studio ---------- */
+async function generateProfessionalEmail() {
+  const $v = id => ($(id)?.value || '').trim();
+  const type = $v('proEmailType');
+  const language = $v('proEmailLanguage') || 'en';
+  const recipient = $v('proEmailRecipient');
+  const sender = $v('proEmailSender');
+  const program = $v('proEmailProgram');
+  const deadline = $v('proEmailDeadline');
+  const context = $v('proEmailContext');
+  const request = $v('proEmailRequest');
+  const attachments = $v('proEmailAttachments');
+  const status = $('proEmailStatus');
+  const result = $('proEmailResult');
+  const btn = $('proEmailGenerate');
+  const labels = {
+    eligibility:'استفسار عن شرط أو أهلية منحة',
+    recommendation:'طلب خطاب توصية',
+    followup:'متابعة طلب تقديم',
+    clarification:'طلب توضيح من مكتب القبول',
+    thanks:'رسالة شكر بعد مقابلة',
+    other:'رسالة مهنية أخرى'
+  };
+  if (!recipient || !sender || !program || !request) {
+    toast('أكمل اسم المستلم واسمك والبرنامج والطلب المحدد أولاً.');
+    return;
+  }
+  const data = {type:labels[type] || labels.other, recipient, sender, program, deadline, context, request, attachments};
+  btn.disabled = true;
+  status.textContent = 'جارٍ إعداد مسودة مهنية من المعلومات التي أدخلتها...';
+  result.innerHTML = '<div class="notice info">جارٍ كتابة المسودة ومراجعة اكتمال عناصرها...</div>';
+  const lang = language === 'en' ? 'English' : 'Arabic';
+  const prompt = `اكتب مسودة بريد إلكتروني مهني باللغة ${lang} اعتماداً حصراً على البيانات التالية:
+${JSON.stringify(data)}
+يجب أن تتضمن النتيجة بالترتيب:
+1. Subject / الموضوع: سطر واضح ومحدد، لا تستخدم كلمة عاجل بلا سبب.
+2. Greeting / التحية المناسبة للمستلم.
+3. Body / متن مختصر بفقرات قصيرة: عرّف بالمرسل وسبب التواصل والطلب في أول جملتين، ثم أضف فقط التفاصيل اللازمة والموعد أو رقم الطلب إن وُجد.
+4. Closing / خاتمة مهذبة وشكر.
+5. Signature / توقيع باسم المرسل فقط، ولا تخترع بريداً أو هاتفاً أو رابطاً.
+قواعد خاصة:
+- لا تخترع أسماء أو أرقام طلبات أو تواريخ أو روابط أو مرفقات أو وقائع.
+- إذا كانت معلومة ضرورية غير متاحة، لا تملأها بالتخمين؛ ضع في نهاية المسودة قائمة قصيرة بعنوان "معلومات يجب استكمالها قبل الإرسال".
+- إذا كان النوع طلب توصية، اطلبها باحترام واترك للموصي مساحة سهلة للاعتذار، واذكر فقط المواد/المرفقات المدخلة. لا تدّعِ أن الموصي وافق أو يعرف إنجازات غير مذكورة. أضف تذكيراً منفصلاً للمستخدم أن يرسل السيرة الذاتية ورابط البرنامج والموعد وطريقة الإرسال، وأن يرسل تذكيراً مهذباً قبل الموعد بأسبوع إذا لزم.
+- إذا كانت متابعة، أشر إلى التواصل السابق فقط إذا ورد في البيانات.
+- إذا كانت رسالة شكر، لا تخترع تفاصيل المقابلة.
+- أخرج مسودة جاهزة للمراجعة، لا ترسل الرسالة ولا تدّعِ إرسالها.`;
+  try {
+    const answer = await aiCall([
+      {role:'system',content:'أنت مساعد كتابة مراسلات مهنية. الدقة والاختصار واللباقة أهم من الزخرفة. لا تختلق أي معلومة.'},
+      {role:'user',content:prompt}
+    ],0.25);
+    if (!answer || !String(answer).trim()) throw new Error('لم تصل مسودة صالحة.');
+    result.innerHTML = '<div class="professional-email-preview">' + renderAiMarkdown(answer) + '</div><div class="toolbar"><button class="light" type="button" data-click="copyProfessionalEmail">نسخ المسودة</button></div>';
+    window.minhatiProfessionalEmailDraft = String(answer);
+    status.textContent = 'اكتملت المسودة. راجع الاسم والموعد والمرفقات قبل إرسالها يدوياً.';
+    if (typeof saveToolOutput === 'function') saveToolOutput('professional-email', 'proEmailDraftBuffer');
+  } catch (error) {
+    result.innerHTML = '<div class="notice danger">' + esc(error.message || 'تعذر إنشاء المسودة.') + '</div>';
+    status.textContent = 'تعذر إنشاء المسودة. تحقق من الاتصال ثم أعد المحاولة.';
+    toast(status.textContent);
+  } finally {
+    btn.disabled = false;
+  }
+}
+function copyProfessionalEmail() {
+  const draft = String(window.minhatiProfessionalEmailDraft || '');
+  if (!draft) { toast('أنشئ المسودة أولاً.'); return; }
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(draft).then(() => toast('تم نسخ المسودة')).catch(() => toast('تعذر النسخ؛ حدّد النص وانسخه يدوياً.'));
+  else toast('حدّد نص المسودة وانسخه يدوياً.');
+}
+function clearProfessionalEmail() {
+  ['proEmailRecipient','proEmailSender','proEmailProgram','proEmailDeadline','proEmailContext','proEmailRequest','proEmailAttachments'].forEach(id => { if ($(id)) $(id).value=''; });
+  if ($('proEmailResult')) $('proEmailResult').innerHTML='';
+  if ($('proEmailStatus')) $('proEmailStatus').textContent='المسودة للمراجعة فقط؛ لن تُرسل تلقائياً.';
+  window.minhatiProfessionalEmailDraft='';
+}
+
 /* ---------- App Initialization ---------- */
 function restoreNewTools() {
   for (const [kind, id] of [['interview', 'intOutput'], ['presentation', 'presOutput']]) {
