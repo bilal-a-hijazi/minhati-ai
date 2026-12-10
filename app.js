@@ -3009,13 +3009,23 @@ function printEligibilityReport() {
   const requirements = $('scholarshipInput')?.value?.trim() || '';
   const pairs = [
     [isEn ? 'Name' : 'الاسم', p.name || p.fullName],
+    [isEn ? 'Study / career track' : 'المسار', p.studyStage],
     [isEn ? 'Nationality' : 'الجنسية', p.nationality],
     [isEn ? 'Residence' : 'مكان الإقامة', p.residence],
-    [isEn ? 'Current qualification' : 'المؤهل الحالي', p.currentQualification],
+    [isEn ? 'Current qualification' : 'المؤهل الحالي', p.studyStage === 'master' ? p.currentQualificationMaster : p.currentQualification],
+    [isEn ? 'Institution' : 'الجامعة / المؤسسة', p.institution],
+    [isEn ? 'Current major' : 'التخصص الحالي', p.majorCurrent],
+    [isEn ? 'Academic branch' : 'الفرع الدراسي', p.branch],
     [isEn ? 'Target major' : 'التخصص المستهدف', p.major1],
     [isEn ? 'Grade' : 'المعدل', p.grade ? String(p.grade) + '%' : ''],
-    [isEn ? 'Graduation year' : 'سنة التخرج', p.gradyear],
-    [isEn ? 'English level' : 'مستوى الإنجليزية', p.english]
+    [isEn ? 'High-school cohort' : 'دفعة الثانوية', p.cohort],
+    [isEn ? 'Graduation year' : 'سنة التخرج', p.studyStage === 'master' ? p.gradyearMaster : p.gradyear],
+    [isEn ? 'English level' : 'مستوى الإنجليزية', p.english],
+    [isEn ? 'Language test' : 'اختبار اللغة', p.test],
+    [isEn ? 'Funding needed' : 'التمويل المطلوب', p.funding],
+    [isEn ? 'Target intake' : 'سنة بدء الدراسة', p.intake],
+    [isEn ? 'Preparatory language year' : 'السنة التحضيرية للغة', p.prep],
+    [isEn ? 'Additional notes' : 'معلومات إضافية', p.extra]
   ].filter(([,v]) => String(v ?? '').trim());
   const rtl = !isEn;
   const w = window.open('', '_blank');
