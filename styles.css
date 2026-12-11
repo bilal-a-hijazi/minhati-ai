@@ -2291,3 +2291,16 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .cmd-funding-check ul{margin:8px 0;padding-inline-start:22px}
 .cmd-funding-check li{margin:6px 0}
 @media(max-width:650px){.cmd-funding-grid{grid-template-columns:1fr}.cmd-funding-grid article:last-child{grid-column:auto}}
+
+
+/* Evidence-based CV writing guide */
+.cv-evidence-guide{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface-alt)}
+.cv-evidence-guide h3{margin:4px 0 8px}
+.cv-evidence-formula{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+.cv-evidence-formula b{padding:7px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:.86rem}
+.cv-evidence-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cv-evidence-examples>div{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.cv-evidence-examples p{margin:6px 0 0}
+.cv-evidence-guide ul{padding-inline-start:22px}
+.cv-evidence-guide li{margin:6px 0}
+@media(max-width:650px){.cv-evidence-examples{grid-template-columns:1fr}}
