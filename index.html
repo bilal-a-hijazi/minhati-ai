@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.12"/>
+<link rel="stylesheet" href="styles.css?v=6.13"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function minhatiEarlyLangBoot() {
@@ -2610,7 +2610,7 @@ $$الصق الرسالة$$
 </div>
 <div class="cmd-section-heading"><span>03</span><div><h3>التنفيذ والمتابعة</h3><p>حوّل خطة التقديم إلى مهام واضحة وتأكد من موثوقية المعلومات والوثائق.</p></div></div>
 <div class="cmd-tool-grid">
-<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-blue"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-list-checks"></use></svg></span><span class="cmd-tool-tag">مهام</span></div><h4>مسار التقديم والمهام</h4><p>أضف مهاماً مرتبطة بكل فرصة وتابع ما أنجزته وما تبقى.</p><div class="row"><div><label>الفرصة</label><select id="cmdTaskOpp"></select></div><div><label>المهمة الجديدة</label><input id="cmdTaskText" placeholder="مثال: طلب كشف علامات مصدق"/></div></div><button class="primary" data-click="commandAddTask">إضافة مهمة</button><div class="stack-list" id="cmdTasks"></div></article>
+<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-blue"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-list-checks"></use></svg></span><span class="cmd-tool-tag">مهام</span></div><h4>مسار التقديم والمهام</h4><p>أضف مهاماً مرتبطة بكل فرصة وتابع ما أنجزته وما تبقى.</p><div class="row"><div><label>الفرصة</label><select id="cmdTaskOpp"></select></div><div><label>المهمة الجديدة</label><input id="cmdTaskText" placeholder="مثال: طلب كشف علامات مصدق"/></div></div><button class="primary" data-click="commandAddTask">إضافة مهمة</button><div class="row"><div><label for="cmdTaskDate">موعد التنفيذ (اختياري)</label><input id="cmdTaskDate" type="date"/></div><div><label for="cmdTaskCategory">نوع العمل</label><select id="cmdTaskCategory"><option value="research">بحث واستكشاف</option><option value="writing">كتابة وتجهيز</option><option value="application" selected>تقديم ومتابعة</option></select></div><div><label for="cmdTaskPriority">الأولوية</label><select id="cmdTaskPriority"><option value="high">عالية</option><option value="medium" selected>متوسطة</option><option value="low">منخفضة</option></select></div></div><div class="cmd-weekly-planner"><h5>مخطط التركيز الأسبوعي</h5><p class="muted">قسّم وقتك بين البحث، وتجهيز المستندات، والتقديم. تظهر هنا المهام المسندة إلى أيام هذا الأسبوع وأهم ثلاث أولويات مفتوحة.</p><div id="cmdWeeklyFocus" aria-live="polite"></div></div><div class="stack-list" id="cmdTasks"></div></article>
 <article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-emerald"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-folder-check"></use></svg></span><span class="cmd-tool-tag">مستندات</span></div><h4>فحص جاهزية المستندات</h4><p>يعرض اكتمال قائمة المستندات فقط؛ ولا يفحص محتوى PDF أو صحة الشهادات تلقائياً.</p><div id="cmdDocsReview"></div><div class="toolbar"><button class="light" data-nav="documents">قائمة تجهيز المستندات</button><button class="light" data-nav="cv">استوديو السيرة الذاتية</button></div></article>
 <article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-amber"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-shield"></use></svg></span><span class="cmd-tool-tag">توثيق</span></div><h4>التحقق من مصداقية الفرصة</h4><p>سجل تحققك اليدوي من المصدر والموعد والأهلية والرسوم.</p><div class="row"><div><label>الفرصة</label><select id="cmdVerifyOpp"></select></div><div><label>رابط المصدر الرسمي</label><input id="cmdVerifyUrl" placeholder="https://..."/></div></div><div class="check-grid" id="cmdVerifyChecks"><label><input data-verify="official" type="checkbox"/> المصدر رسمي</label><label><input data-verify="deadline" type="checkbox"/> الموعد مؤكد</label><label><input data-verify="eligibility" type="checkbox"/> شروط الأهلية مؤكدة</label><label><input data-verify="fees" type="checkbox"/> لا توجد رسوم مشبوهة</label></div><button class="primary" data-click="commandSaveVerification">حفظ نتيجة التحقق</button><div class="hint" id="cmdVerifyStatus"></div></article>
 <article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-indigo"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-calendar"></use></svg></span><span class="cmd-tool-tag">تقدم ومواعيد</span></div><h4>لوحة الإنجاز والتذكيرات</h4><p>تابع تقدمك ومواعيدك، وصدّرها إلى تطبيق التقويم. التذكيرات أثناء إغلاق الصفحة غير مضمونة.</p><div id="cmdProgress"></div><div class="toolbar"><button class="primary" data-click="commandExportCalendar">تصدير المواعيد للتقويم</button><button class="light" data-nav="opportunities">إدارة الفرص والمواعيد</button></div></article>
@@ -2892,7 +2892,7 @@ $$الصق الرسالة$$
 </div>
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 <script>
 /* Google Sign-In recovery bootstrap: runs independently if the main app initializer fails. */
 (function () {
