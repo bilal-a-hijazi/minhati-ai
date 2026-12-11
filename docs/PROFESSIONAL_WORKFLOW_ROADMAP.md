@@ -20,11 +20,11 @@
 ### Phase 1 — Professional email composer (implemented on this branch)
 Add an optional drafting tool inside the existing professional communication playbook. It supports eligibility questions, recommendation requests, application follow-ups, admissions clarification, interview thanks, and other professional messages. The output follows the five-part email structure (subject, greeting, body, closing, signature), uses only user-entered facts, and is not sent automatically. Draft content is not automatically persisted.
 
-### Phase 2 — Weekly focus planner
-Extend the existing command-center task list rather than creating a second task database. Add a weekly view with research days, writing days, application work, and a prioritized top-three list for the next day. Link items to existing opportunities and application records. Preserve current task records and provide an explicit migration-free fallback if a task has no date.
+### Phase 2 — Weekly focus planner (implemented on this branch; runtime test pending)
+Extended the existing command-center task list rather than creating a second task database. Added optional due date, work category (research/writing/application), priority, a Monday–Sunday weekly view, and a top-three open-priority list. Reuses `minhati_cmd_tasks_v1`; older tasks without the new fields remain readable and display as undated general tasks. Opportunity association remains optional for general tasks.
 
-### Phase 3 — Six-point opportunity preflight
-Extend the current manual verification checklist to cover: nationality/residence; age; qualification/graduation year/grades; language test and score; required documents; and deadline date/time/time zone. Keep official-source verification and fee-safety checks. Each item must allow "confirmed", "not met", or "needs checking", with a source/evidence note. This is a user-recorded checklist, not automatic eligibility certification.
+### Phase 3 — Six-point opportunity preflight (implemented on this branch; runtime test pending)
+Extended the current manual verification record with six explicit states: nationality/residence; age; qualification/graduation year/grades; language test and score; required documents; and deadline/time zone. Each allows confirmed, not met, or needs checking, with an evidence note. The previous four source/deadline/eligibility/fee checkboxes are preserved. Records continue using the existing `minhati_cmd_verify_v1` cloud-synced field. This is a user-recorded checklist, not automatic eligibility certification.
 
 ### Phase 4 — Teamwork and STAR story bank
 Add a structured story builder based on the course's four teamwork roles (contributor, collaborator/coordinator, communicator, constructive challenger). Capture the real team goal, the user's own role and action, the challenge, outcome/evidence, and learning. Link stories to the existing interview lab; never invent numbers or achievements.
@@ -48,3 +48,12 @@ Audit existing CV, ATS/Europass, and interview features against the course mater
 - [ ] Confirm output does not invent names, addresses, dates, application IDs, or attachments.
 - [ ] Confirm copy works on Android and desktop; confirm the tool does not send or automatically save messages.
 - [ ] Check mobile layout, RTL/LTR, and dark mode.
+
+
+## Phase 2–3 static checks
+- [x] New task add/render functions parse independently.
+- [x] Existing task storage key retained; older tasks without due date/category/priority remain readable.
+- [x] New planner controls have unique HTML IDs.
+- [x] Existing four verification checkboxes retained.
+- [x] Six preflight fields are stored in the existing cloud-synced verification record, without creating a new storage key.
+- [ ] Real browser test for login-required save, mobile layout, and cloud round-trip remains pending.
