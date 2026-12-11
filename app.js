@@ -4527,7 +4527,7 @@ function commandRenderTasks(){
  const sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const weekTasks=a.filter(t=>t.dueDate&&t.dueDate>=iso(monday)&&t.dueDate<=iso(sunday));
- const top=a.filter(t=>!t.done).sort((x,y)=>({high:0,medium:1,low:2}[x.priority||'medium']-({high:0,medium:1,low:2}[y.priority||'medium']))||String(x.dueDate||'9999').localeCompare(String(y.dueDate||'9999'))).slice(0,3);
+ const rank={high:0,medium:1,low:2};const top=a.filter(t=>!t.done).sort((x,y)=>(rank[x.priority||'medium']??1)-(rank[y.priority||'medium']??1)||String(x.dueDate||'9999').localeCompare(String(y.dueDate||'9999'))).slice(0,3);
  const focus=$('cmdWeeklyFocus');
  if(focus){
   const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=iso(d),items=weekTasks.filter(t=>t.dueDate===key);return '<div class="cmd-week-day"><b>'+['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'][i]+' <small>'+key.slice(5)+'</small></b>'+(items.length?items.map(t=>'<div class="cmd-week-item '+(t.done?'is-done':'')+'">'+cmdEsc(t.text)+'</div>').join(''):'<span class="muted">لا توجد مهام</span>')+'</div>'}).join('');
