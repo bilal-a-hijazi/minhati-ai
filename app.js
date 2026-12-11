@@ -4507,10 +4507,34 @@ function commandScore(o,p){let score=0, checks=0, details=[];const add=(label,ok
  return {score:Math.round(score/checks*100),details};}
 function commandMatchAll(){const a=getOpportunities(),p=commandProfile();if(!a.length){$('cmdMatches').innerHTML='<div class="empty">أضف فرصاً أولاً من متابعة الفرص.</div>';return;}const scored=a.map(o=>({...o,...commandScore(o,p)})).sort((x,y)=>y.score-x.score);scored.forEach(x=>{const orig=a.find(o=>o.id===x.id);if(orig)orig.matchScore=x.score;});try{saveOpportunities(a)}catch(e){console.warn(e)}$('cmdMatches').innerHTML=scored.map(o=>`<div class="source"><div style="flex:1"><b>${cmdEsc(o.name)}</b><div class="hint">توافق مبدئي: <b>${o.score}%</b> · ${cmdEsc(o.provider||'الجهة غير محددة')}</div><div class="hint">${o.details.map(cmdEsc).join(' · ')}</div></div><button class="light" onclick="editOpportunity(${jsArg(o.id)});showPage('opportunities')">مراجعة</button></div>`).join('');commandRefresh();}
 function commandCompare(){const ids=[...document.querySelectorAll('.cmd-compare-check:checked')].map(x=>x.value),a=getOpportunities().filter(o=>ids.includes(String(o.id)));if(a.length<2){toast('اختر فرصتين على الأقل للمقارنة');return;}const rows=[['الجهة',o=>o.provider],['النوع',o=>o.kind],['الموعد النهائي',o=>o.deadline],['الوقت',o=>o.deadlineTime],['التمويل/الشروط',o=>o.degree],['اللغة',o=>o.language],['الأهلية',o=>o.eligible],['التوافق المبدئي',o=>o.matchScore==null?'لم يحسب':o.matchScore+'%'],['الرابط',o=>o.url]];$('cmdCompareResult').innerHTML='<div class="table-wrap"><table><thead><tr><th>المعيار</th>'+a.map(o=>`<th>${cmdEsc(o.name)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(([k,f])=>'<tr><th>'+k+'</th>'+a.map(o=>'<td>'+cmdEsc(f(o)||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
-function commandAddTask(){const id=$('cmdTaskOpp').value,text=$('cmdTaskText').value.trim();if(!id||!text){toast('اختر فرصة واكتب المهمة');return;}const a=cmdStore(CMD_TASK_KEY);a.unshift({id:'task_'+Date.now(),oppId:id,text,done:false,createdAt:new Date().toISOString()});try{put(CMD_TASK_KEY,a);$('cmdTaskText').value='';commandRefresh();toast('تمت إضافة المهمة');}catch(e){toast(e.message)}}
+function commandAddTask(){
+ const id=$('cmdTaskOpp')?.value||'',text=$('cmdTaskText')?.value.trim();
+ if(!text){toast('اكتب وصف المهمة أولاً');return;}
+ const date=$('cmdTaskDate')?.value||'',category=$('cmdTaskCategory')?.value||'application',priority=$('cmdTaskPriority')?.value||'medium';
+ const a=cmdStore(CMD_TASK_KEY);
+ a.unshift({id:'task_'+Date.now(),oppId:id||null,text,done:false,createdAt:new Date().toISOString(),dueDate:date,category,priority});
+ try{put(CMD_TASK_KEY,a);$('cmdTaskText').value='';if($('cmdTaskDate'))$('cmdTaskDate').value='';commandRefresh();toast('تمت إضافة المهمة إلى خطتك');}catch(e){toast(e.message)}
+}
 function commandToggleTask(id,done){const a=cmdStore(CMD_TASK_KEY);const t=a.find(x=>x.id===id);if(t)t.done=!!done;try{put(CMD_TASK_KEY,a);commandRefresh()}catch(e){toast(e.message)}}
 function commandDeleteTask(id){const a=cmdStore(CMD_TASK_KEY).filter(x=>x.id!==id);try{put(CMD_TASK_KEY,a);commandRefresh()}catch(e){toast(e.message)}}
-function commandRenderTasks(){const el=$('cmdTasks');if(!el)return;const opps=getOpportunities(),a=cmdStore(CMD_TASK_KEY);el.innerHTML=a.length?a.map(t=>{const o=opps.find(x=>String(x.id)===String(t.oppId));return `<div class="source"><label style="flex:1"><input type="checkbox" ${t.done?'checked':''} onchange="commandToggleTask(${jsArg(t.id)},this.checked)"> <span style="${t.done?'text-decoration:line-through;opacity:.65':''}">${cmdEsc(t.text)}</span><small class="muted"> · ${cmdEsc(o?.name||'فرصة محذوفة')}</small></label><button class="danger-btn" onclick="commandDeleteTask(${jsArg(t.id)})">حذف</button></div>`}).join(''):'<div class="empty">لا توجد مهام بعد.</div>';}
+function commandRenderTasks(){
+ const el=$('cmdTasks');if(!el)return;
+ const opps=getOpportunities(),a=cmdStore(CMD_TASK_KEY);
+ const categoryLabels={research:'بحث واستكشاف',writing:'كتابة وتجهيز',application:'تقديم ومتابعة'};
+ const priorityLabels={high:'أولوية عالية',medium:'متوسطة',low:'منخفضة'};
+ const today=new Date();today.setHours(0,0,0,0);
+ const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));
+ const sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const weekTasks=a.filter(t=>t.dueDate&&t.dueDate>=iso(monday)&&t.dueDate<=iso(sunday));
+ const top=a.filter(t=>!t.done).sort((x,y)=>({high:0,medium:1,low:2}[x.priority||'medium']-({high:0,medium:1,low:2}[y.priority||'medium']))||String(x.dueDate||'9999').localeCompare(String(y.dueDate||'9999'))).slice(0,3);
+ const focus=$('cmdWeeklyFocus');
+ if(focus){
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=iso(d),items=weekTasks.filter(t=>t.dueDate===key);return '<div class="cmd-week-day"><b>'+['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'][i]+' <small>'+key.slice(5)+'</small></b>'+(items.length?items.map(t=>'<div class="cmd-week-item '+(t.done?'is-done':'')+'">'+cmdEsc(t.text)+'</div>').join(''):'<span class="muted">لا توجد مهام</span>')+'</div>'}).join('');
+  focus.innerHTML='<div class="cmd-week-summary"><span>مهام هذا الأسبوع: <b>'+weekTasks.length+'</b></span><span>المكتمل: <b>'+weekTasks.filter(t=>t.done).length+'</b></span></div><div class="cmd-week-grid">'+days+'</div><h5>أهم 3 أولويات قادمة</h5>'+(top.length?'<ol class="cmd-top-three">'+top.map(t=>'<li><b>'+cmdEsc(t.text)+'</b><small>'+cmdEsc(categoryLabels[t.category]||'مهمة')+' · '+cmdEsc(priorityLabels[t.priority]||'متوسطة')+(t.dueDate?' · '+cmdEsc(t.dueDate):' · دون موعد')+'</small></li>').join('')+'</ol>':'<div class="empty">أضف مهامك لتظهر أولوياتك هنا.</div>');
+ }
+ el.innerHTML=a.length?a.map(t=>{const o=opps.find(x=>String(x.id)===String(t.oppId));return '<div class="source"><label style="flex:1"><input type="checkbox" '+(t.done?'checked':'')+' onchange="commandToggleTask('+jsArg(t.id)+',this.checked)"> <span style="'+(t.done?'text-decoration:line-through;opacity:.65':'')+'">'+cmdEsc(t.text)+'</span><small class="muted"> · '+cmdEsc(o?.name||'مهمة عامة')+(t.dueDate?' · '+cmdEsc(t.dueDate):'')+' · '+cmdEsc(categoryLabels[t.category]||'مهمة')+'</small></label><button class="danger-btn" onclick="commandDeleteTask('+jsArg(t.id)+')">حذف</button></div>'}).join(''):'<div class="empty">لا توجد مهام بعد.</div>';
+}
 function getActiveDocsTrackSummary() {
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   const track = typeof getDocsTrack === 'function' ? getDocsTrack() : 'bachelor';
