@@ -4513,6 +4513,7 @@ function commandRefresh(){
  if($('cmdTaskCount'))$('cmdTaskCount').textContent=open;
  if($('cmdMatchCount')&&$('cmdMatches')){const scores=opps.map(o=>Number(o.matchScore)).filter(Number.isFinite);$('cmdMatchCount').textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+'%':'—';}
  ['cmdTaskOpp','cmdVerifyOpp'].forEach(id=>{if($(id)){const old=$(id).value;$(id).innerHTML='<option value="">اختر فرصة</option>'+cmdOpportunityOptions();if(opps.some(o=>String(o.id)===old))$(id).value=old;}});
+ commandLoadVerification();
  if($('cmdComparePick'))$('cmdComparePick').innerHTML=opps.length?opps.map(o=>`<label><input type="checkbox" value="${cmdEsc(o.id)}" class="cmd-compare-check"> ${cmdEsc(o.name||'فرصة بلا اسم')}</label>`).join(''):'<div class="empty">لا توجد فرص محفوظة بعد.</div>';
  appRefreshOptions();
  if(!appCurrentId())appChecklistRender();
@@ -4584,6 +4585,15 @@ function commandRenderDocs(){
   const s=getActiveDocsTrackSummary();
   if($('cmdDocCount'))$('cmdDocCount').textContent=s.pct+'%';
   el.innerHTML=`<div class="cmd-docs-track-badge">${cmdEsc(s.trackLabel)}</div><div class="progress-track"><div style="width:${s.pct}%"></div></div><b>${s.doneCount} من ${s.totalCount} عناصر مكتملة (${s.pct}%)</b><ul>${s.items.map(d=>`<li class="${d.done?'is-done':''}"><span>${cmdEsc(d.title)}</span><span class="doc-status-mark">${d.done?'✓':'○'}</span></li>`).join('')}</ul>`;
+}
+function commandLoadVerification(){
+ const id=$('cmdVerifyOpp')?.value||'';
+ const record=cmdStore(CMD_VERIFY_KEY).find(x=>String(x.oppId)===String(id));
+ document.querySelectorAll('[data-verify]').forEach(x=>x.checked=!!record?.checks?.[x.dataset.verify]);
+ document.querySelectorAll('[data-preflight]').forEach(x=>x.value=record?.preflight?.[x.dataset.preflight]||'unknown');
+ if($('cmdVerifyUrl'))$('cmdVerifyUrl').value=record?.url||'';
+ if($('cmdVerifyEvidence'))$('cmdVerifyEvidence').value=record?.evidence||'';
+ if($('cmdVerifyStatus'))$('cmdVerifyStatus').textContent=record?'تم تحميل آخر تقييم محفوظ لهذه الفرصة.':'لا يوجد تقييم محفوظ لهذه الفرصة بعد.';
 }
 function commandSaveVerification(){
  const id=$('cmdVerifyOpp').value,o=getOpportunities().find(x=>String(x.id)===id);
