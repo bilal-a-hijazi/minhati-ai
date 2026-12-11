@@ -2253,3 +2253,19 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   .professional-email-builder { padding: 14px; }
   .professional-email-preview { padding: 12px; }
 }
+
+
+/* Weekly focus planner — additive, existing task storage remains authoritative */
+.cmd-weekly-planner { margin:14px 0; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-alt); }
+.cmd-weekly-planner h5 { margin:0 0 7px; }
+.cmd-week-summary { display:flex; flex-wrap:wrap; gap:14px; margin:10px 0; font-size:.88rem; }
+.cmd-week-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; }
+.cmd-week-day { min-width:0; padding:9px 7px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:.78rem; }
+.cmd-week-day > b { display:block; margin-bottom:7px; }
+.cmd-week-day > b small { display:block; color:var(--muted); font-weight:400; }
+.cmd-week-item { margin:5px 0; padding:5px; border-radius:6px; background:var(--surface-alt); overflow-wrap:anywhere; }
+.cmd-week-item.is-done { opacity:.55; text-decoration:line-through; }
+.cmd-top-three { padding-inline-start:22px; }
+.cmd-top-three li { margin:7px 0; }
+.cmd-top-three small { display:block; color:var(--muted); }
+@media(max-width:760px){.cmd-week-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.cmd-week-day:first-child{grid-column:span 2;}}
