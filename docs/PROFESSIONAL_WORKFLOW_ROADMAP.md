@@ -26,14 +26,14 @@ Extended the existing command-center task list rather than creating a second tas
 ### Phase 3 — Six-point opportunity preflight (implemented on this branch; runtime test pending)
 Extended the current manual verification record with six explicit states: nationality/residence; age; qualification/graduation year/grades; language test and score; required documents; and deadline/time zone. Each allows confirmed, not met, or needs checking, with an evidence note. The previous four source/deadline/eligibility/fee checkboxes are preserved. Records continue using the existing `minhati_cmd_verify_v1` cloud-synced field. This is a user-recorded checklist, not automatic eligibility certification.
 
-### Phase 4 — Teamwork and STAR story bank
-Add a structured story builder based on the course's four teamwork roles (contributor, collaborator/coordinator, communicator, constructive challenger). Capture the real team goal, the user's own role and action, the challenge, outcome/evidence, and learning. Link stories to the existing interview lab; never invent numbers or achievements.
+### Phase 4 — Teamwork and STAR story bank (implemented on this branch; runtime test pending)
+Added a structured builder inside the existing interview studio based on the four teamwork roles (contributor, collaborator/coordinator, communicator, constructive challenger). Captures situation, task, individual action, outcome/evidence, and learning; AI drafts a STAR response from supplied facts only. The user can append it to the existing interview-story input; no new personal-data storage key or automatic save was added.
 
-### Phase 5 — Funding-route explorer
-Extend the current sources area to classify routes across the five course categories: governments, European Union programmes, institutions/foundations, universities, and funded jobs/research roles. Each entry must show the official source, study stage, funding components, timing/eligibility caveats, and last-checked date where known. Do not treat historic course examples or old dates as current calls.
+### Phase 5 — Funding-route explorer (implemented as a guide on this branch; runtime test pending)
+Added a five-route explorer covering governments, EU programmes, institutions/foundations, universities, and funded jobs/research roles. Includes a practical verification checklist for nationality versus residence, study stage, funding components, language year, deadline, and official source. It intentionally does not claim to list current open calls or fabricate live funding records.
 
-### Phase 6 — CV and interview quality refinements
-Audit existing CV, ATS/Europass, and interview features against the course materials before adding anything. Improve only proven gaps, including readability, evidence-based achievement bullets, paste-test guidance, and realistic STAR follow-up questions. Avoid duplicate tools.
+### Phase 6 — CV and interview quality refinements (implemented on this branch; runtime test pending)
+Audited the existing CV/ATS/Europass and interview studios. The repository already had a paste-test instruction and ATS/Europass review, so these were not duplicated. Added a concise evidence-based CV bullet guide with an action + task + purpose + evidence formula, a cautious example based on a study-group activity, and reminders to distinguish individual contribution from team results and never invent metrics.
 
 ## Course source mapping
 - Week 9: six-point opportunity check, weekly planning (research vs writing days), interpreting application pipeline bottlenecks, top-three next-day tasks, professional email structure.
@@ -57,3 +57,10 @@ Audit existing CV, ATS/Europass, and interview features against the course mater
 - [x] Existing four verification checkboxes retained.
 - [x] Six preflight fields are stored in the existing cloud-synced verification record, without creating a new storage key.
 - [ ] Real browser test for login-required save, mobile layout, and cloud round-trip remains pending.
+
+
+## Phase 4–6 static checks
+- [x] STAR builder uses existing interview studio and AI call path; no automatic save or new personal-data storage key.
+- [x] Funding explorer labels itself as route guidance, not a live open-scholarship feed.
+- [x] CV evidence guide added without duplicating the existing ATS/Europass analyzer or paste-test guidance.
+- [ ] Real browser test for AI generation, mobile RTL layout, account behavior, and existing workflows remains pending.
