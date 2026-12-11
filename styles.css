@@ -2275,3 +2275,19 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .cmd-preflight { margin:14px 0; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-alt); }
 .cmd-preflight h5 { margin:0 0 6px; }
 .cmd-preflight .app-field select,.cmd-preflight .app-field textarea { width:100%; }
+
+
+/* STAR story builder and funding route explorer */
+.cmd-star-builder{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-alt)}
+.cmd-star-builder h3,.cmd-funding-explorer h4{margin:4px 0 8px}
+.cmd-star-builder .app-field textarea{width:100%;resize:vertical}
+.cmd-funding-explorer{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-alt)}
+.cmd-funding-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.cmd-funding-grid article{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.cmd-funding-grid article:last-child{grid-column:1/-1}
+.cmd-funding-grid p{margin:7px 0;font-size:.9rem}
+.cmd-funding-grid small{color:var(--muted)}
+.cmd-funding-check{padding:12px;border-radius:10px;background:var(--surface)}
+.cmd-funding-check ul{margin:8px 0;padding-inline-start:22px}
+.cmd-funding-check li{margin:6px 0}
+@media(max-width:650px){.cmd-funding-grid{grid-template-columns:1fr}.cmd-funding-grid article:last-child{grid-column:auto}}
