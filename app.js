@@ -3199,6 +3199,29 @@ function saveToolOutput(kind, id) {
   put('minhati_tool_' + kind + '_v1', { value, savedAt: new Date().toISOString() });
   toast('تم الحفظ بنجاح');
 }
+let minhatiSTARStoryDraft = '';
+async function generateSTARStory(){
+ const val=id=>($(id)?.value||'').trim();
+ const fields={situation:val('starSituation'),task:val('starTask'),action:val('starAction'),result:val('starResult'),learning:val('starLearning'),role:val('starRole')};
+ if(!fields.situation||!fields.task||!fields.action){toast('أكمل الموقف والمهمة والإجراء أولاً.');return;}
+ const btn=$('starGenerate'),status=$('starStoryStatus'),preview=$('starStoryPreview'),out=$('starStoryOutput');
+ btn.disabled=true;status.textContent='يجري تنظيم تجربتك دون إضافة وقائع جديدة...';
+ try{
+  const prompt='حوّل التجربة الحقيقية التالية إلى إجابة مقابلة بمنهجية STAR باللغة العربية. حافظ على الحقائق كما هي، ولا تخترع أرقاماً أو نتائج أو مسؤوليات. إذا كانت النتيجة غير محددة فصرّح بذلك واقترح سؤالاً يستكملها بدلاً من التخمين. أبرز فعل المستخدم الفردي مع احترام دور الفريق. أخرج: عنواناً، Situation، Task، Action، Result، Learning، ثم نسخة شفوية من 60–90 ثانية، وثلاثة أسئلة متابعة مع نقاط إجابة لا تتجاوز المعلومات المدخلة. الدور: '+fields.role+'\nالبيانات: '+JSON.stringify(fields);
+  minhatiSTARStoryDraft=await aiCall([{role:'system',content:'أنت مدرب مقابلات يلتزم بالصدق ولا يختلق إنجازات.'},{role:'user',content:prompt}],0.2);
+  out.value=minhatiSTARStoryDraft;preview.innerHTML=renderAiMarkdown(minhatiSTARStoryDraft);status.textContent='تمت صياغة القصة. راجعها وتأكد من دقتها قبل استخدامها.';
+ }catch(e){status.textContent='تعذر إنشاء القصة: '+e.message;toast(e.message)}
+ finally{btn.disabled=false}
+}
+function appendSTARStory(){
+ const story=($('starStoryOutput')?.value||'').trim();
+ if(!story){toast('أنشئ القصة أولاً.');return;}
+ const target=$('intStories');if(!target){toast('حقل قصص المقابلة غير متاح.');return;}
+ target.value=(target.value.trim()?target.value.trim()+'\n\n--- قصة STAR جديدة ---\n':'')+story;
+ target.dispatchEvent(new Event('input',{bubbles:true}));
+ target.focus();toast('أُضيفت القصة إلى مدخلات تحضير المقابلة. راجعها قبل إنشاء الخطة.');
+}
+
 async function generateInterviewPrep() {
   if (typeof guardField === 'function') {
     if (!guardField('intTarget', { fieldAr: 'اسم الجهة والبرنامج / الوظيفة', fieldEn: 'Organization & Role', minChars: 2, allowShortEntity: true })) return;
