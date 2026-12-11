@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.15"/>
+<link rel="stylesheet" href="styles.css?v=6.16"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function minhatiEarlyLangBoot() {
@@ -865,6 +865,17 @@
 <div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED ATS REVIEW</span><h3>تحليل توافق المستند مع معيار ATS</h3><p>فحص ذكي للسيرة الناتجة وفق قابلية القراءة الآلية وبنية الأقسام ووضوح البيانات.</p></div><span class="ats-panel-icon">ATS</span></div>
 <div class="compat-mode-actions"><button type="button" class="teal-btn" id="atsAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["ats"]'>ابدأ تحليل توافق المستند مع ATS</button></div>
 <div id="atsAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر «ابدأ التحليل» لفحص المستند نفسه.</div></div></section>
+<section class="cv-evidence-guide" id="cvEvidenceGuide">
+<div class="section-kicker">EVIDENCE-BASED CV · QUALITY CHECK</div>
+<h3>حوّل وصف النشاط إلى نقطة إنجاز واضحة</h3>
+<p class="muted">استخدم هذا الهيكل عند كتابة المشاريع والأنشطة والخبرة. لا تضف أرقاماً أو نتائج لم تحدث.</p>
+<div class="cv-evidence-formula"><b>فعل محدد</b><span>+</span><b>ماذا نفذت؟</b><span>+</span><b>لأي هدف؟</b><span>+</span><b>نتيجة أو دليل واقعي</b></div>
+<div class="cv-evidence-examples">
+<div><b>وصف ضعيف</b><p>شاركت في مجموعة دراسية.</p></div>
+<div><b>وصف أوضح إذا كان دقيقاً</b><p>نسّقت مجموعة دراسة رقمية لزملاء الصف، ونظّمت تبادل المواد ومتابعة الاستفسارات لدعم الاستعداد الدراسي.</p></div>
+</div>
+<ul><li>ابدأ بفعل دقيق مثل: نظّمت، أعددت، صممت، راجعت، نسّقت، طوّرت.</li><li>افصل بين ما فعلته أنت وما أنجزه الفريق.</li><li>استخدم رقماً فقط إذا كان موثقاً ويمكنك شرحه.</li><li>احذف الصفات العامة واستبدلها بمثال أو دليل.</li><li>بعد التصدير نفّذ اختبار النسخ واللصق، وراجع ترتيب الأقسام والتواريخ.</li></ul>
+</section>
 <section class="ats-analysis-panel europass-analysis-panel" id="europassAnalysisPanel" hidden>
 <div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED EUROPASS REVIEW</span><h3>تحليل توافق المستند مع معيار Europass</h3><p>فحص ذكي لبنية السيرة وأقسامها واللغات والمهارات وفق إرشادات Europass.</p></div><span class="ats-panel-icon europass-panel-icon" aria-label="Europass">EU</span></div>
 <div class="compat-mode-actions"><button type="button" class="teal-btn" id="europassAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["europass"]'>ابدأ تحليل توافق المستند مع Europass</button></div>
@@ -2929,7 +2940,7 @@ $$الصق الرسالة$$
 </div>
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 <script>
 /* Google Sign-In recovery bootstrap: runs independently if the main app initializer fails. */
 (function () {
