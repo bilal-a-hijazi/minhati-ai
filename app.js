@@ -4562,7 +4562,21 @@ function commandRenderDocs(){
   if($('cmdDocCount'))$('cmdDocCount').textContent=s.pct+'%';
   el.innerHTML=`<div class="cmd-docs-track-badge">${cmdEsc(s.trackLabel)}</div><div class="progress-track"><div style="width:${s.pct}%"></div></div><b>${s.doneCount} من ${s.totalCount} عناصر مكتملة (${s.pct}%)</b><ul>${s.items.map(d=>`<li class="${d.done?'is-done':''}"><span>${cmdEsc(d.title)}</span><span class="doc-status-mark">${d.done?'✓':'○'}</span></li>`).join('')}</ul>`;
 }
-function commandSaveVerification(){const id=$('cmdVerifyOpp').value,o=getOpportunities().find(x=>String(x.id)===id);if(!o){toast('اختر فرصة');return;}const checks={};document.querySelectorAll('[data-verify]').forEach(x=>checks[x.dataset.verify]=x.checked);const all=cmdStore(CMD_VERIFY_KEY).filter(x=>x.oppId!==id);all.push({oppId:id,url:safeUrl($('cmdVerifyUrl').value.trim()),checks,updatedAt:new Date().toISOString()});try{put(CMD_VERIFY_KEY,all);$('cmdVerifyStatus').textContent='تم حفظ قائمة التحقق. هذا توثيق يدوي وليس تحققاً آلياً.';toast('تم حفظ التحقق')}catch(e){toast(e.message)}}
+function commandSaveVerification(){
+ const id=$('cmdVerifyOpp').value,o=getOpportunities().find(x=>String(x.id)===id);
+ if(!o){toast('اختر فرصة');return;}
+ const checks={};document.querySelectorAll('[data-verify]').forEach(x=>checks[x.dataset.verify]=x.checked);
+ const preflight={};document.querySelectorAll('[data-preflight]').forEach(x=>preflight[x.dataset.preflight]=x.value||'unknown');
+ const evidence=$('cmdVerifyEvidence')?.value.trim()||'';
+ const all=cmdStore(CMD_VERIFY_KEY).filter(x=>x.oppId!==id);
+ all.push({oppId:id,url:safeUrl($('cmdVerifyUrl').value.trim()),checks,preflight,evidence,updatedAt:new Date().toISOString()});
+ try{
+  put(CMD_VERIFY_KEY,all);
+  const values=Object.values(preflight),confirmed=values.filter(x=>x==='confirmed').length,notMet=values.filter(x=>x==='not_met').length,unknown=values.length-confirmed-notMet;
+  $('cmdVerifyStatus').textContent='تم حفظ التقييم اليدوي: '+confirmed+' مؤكدة، '+notMet+' غير مستوفاة، '+unknown+' تحتاج تحققاً. هذا ليس قرار أهلية آلياً.';
+  toast('تم حفظ التحقق');
+ }catch(e){toast(e.message)}
+}
 function commandAddUni(){const name=$('cmdUniName').value.trim(),country=$('cmdUniCountry').value.trim();if(!name||!country){toast('أدخل اسم الجامعة والدولة');return;}const url=safeUrl($('cmdUniUrl').value.trim());const a=cmdStore(CMD_UNI_KEY);a.unshift({id:'uni_'+Date.now(),name,country,details:$('cmdUniDetails').value.trim(),url});try{put(CMD_UNI_KEY,a);['cmdUniName','cmdUniCountry','cmdUniDetails','cmdUniUrl'].forEach(id=>$(id).value='');commandRenderUniversities();toast('تم حفظ الجامعة')}catch(e){toast(e.message)}}
 function commandRenderUniversities(){const el=$('cmdUniList');if(!el)return;const a=cmdStore(CMD_UNI_KEY);el.innerHTML=a.length?a.map(x=>`<div class="source"><div><b>${cmdEsc(x.name)}</b> · ${cmdEsc(x.country)}<div class="hint">${cmdEsc(x.details)}</div>${x.url?`<a href="${cmdEsc(x.url)}" target="_blank" rel="noopener">الموقع الرسمي</a>`:''}</div><button class="danger-btn" onclick="commandDeleteUni(${jsArg(x.id)})">حذف</button></div>`).join(''):'<div class="empty">لم تضف جامعات بعد.</div>'}
 function commandDeleteUni(id){try{put(CMD_UNI_KEY,cmdStore(CMD_UNI_KEY).filter(x=>x.id!==id));commandRenderUniversities()}catch(e){toast(e.message)}}
