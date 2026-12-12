@@ -2863,7 +2863,55 @@ $$الصق الرسالة$$
 </div>
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
+<script>
+/* Minhati AI splash recovery: keep the entry screen from trapping visitors
+   if the main application bundle fails or its startup animation is interrupted. */
+(function () {
+  var splashTimer = window.setTimeout(recoverSplashIfStuck, 8500);
+  function recoverSplashIfStuck() {
+    var splash = document.getElementById('minhatiSplash');
+    if (!splash || splash.classList.contains('is-hidden')) return;
+    try {
+      if (typeof window.dismissMinhatiSplash === 'function') {
+        window.dismissMinhatiSplash(true);
+      }
+    } catch (error) {
+      console.warn('Splash recovery fallback:', error);
+    }
+    window.setTimeout(function () {
+      var current = document.getElementById('minhatiSplash');
+      if (current && !current.classList.contains('is-hidden')) {
+        current.classList.add('is-hidden');
+        current.classList.remove('is-leaving');
+        document.body.classList.remove('splash-is-open', 'splash-revealing-app');
+        try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (_) {}
+      }
+    }, 450);
+  }
+  document.addEventListener('click', function (event) {
+    var button = event.target && event.target.closest
+      ? event.target.closest('#splashEnterBtn') : null;
+    if (!button) return;
+    window.clearTimeout(splashTimer);
+    try {
+      if (typeof window.dismissMinhatiSplash === 'function') {
+        window.dismissMinhatiSplash(true);
+      }
+    } catch (error) {
+      console.warn('Splash button recovery:', error);
+    }
+    window.setTimeout(function () {
+      var current = document.getElementById('minhatiSplash');
+      if (current && !current.classList.contains('is-hidden')) {
+        current.classList.add('is-hidden');
+        document.body.classList.remove('splash-is-open', 'splash-revealing-app');
+        try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (_) {}
+      }
+    }, 450);
+  }, true);
+})();
+</script>
 <script>
 /* Google Sign-In recovery bootstrap: runs independently if the main app initializer fails. */
 (function () {
