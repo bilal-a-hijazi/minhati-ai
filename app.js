@@ -5346,8 +5346,8 @@ async function accountRefresh() {
       accountSetToken('');
       accountCacheUser(null);
       accountRender();
-      accountClearSignedOutWorkspace();
-      accountSetStatus('انتهت جلسة الحساب. سجّل الدخول مجدداً لاستعادة بياناتك السحابية.', true);
+      // Preserve the local workspace after an expired session; cloud data can be restored after sign-in.
+      accountSetStatus('انتهت جلسة الحساب. سجّل الدخول مجدداً لاستعادة بياناتك السحابية. احتفظنا ببيانات هذا الجهاز.', true);
       return;
     }
     if (!accountUser) accountUser = accountReadCachedUser();
@@ -5361,7 +5361,7 @@ async function accountInit() {
     accountUser = null;
     accountCacheUser(null);
     accountRender();
-    accountClearSignedOutWorkspace();
+    // Do not erase a previously saved workspace merely because the auth token is absent.
     return;
   }
   accountUser = accountReadCachedUser();
@@ -5414,8 +5414,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function initApp() {
-  // Clear any legacy guest cache before any workspace data is read or rendered.
-  if (!accountToken()) { accountUser = null; accountClearSignedOutWorkspace(); }
+  // Keep local workspace data intact if a session token is temporarily unavailable.
+  if (!accountToken()) accountUser = null;
   loadProfile();
   $('studyStage')?.addEventListener('change', () => {
     updateProfileStageFields();
