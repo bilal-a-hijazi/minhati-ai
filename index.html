@@ -2863,6 +2863,50 @@ $$الصق الرسالة$$
 </div>
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
+<script>
+/* Critical pre-app recovery: run before the main bundle so a failed or blocked
+   app.js cannot leave the splash overlay covering the entire workspace. */
+(function () {
+  var opened = false;
+  function openWorkspace() {
+    if (opened) return;
+    opened = true;
+    var splash = document.getElementById('minhatiSplash');
+    if (splash) {
+      splash.classList.add('is-hidden');
+      splash.classList.remove('is-leaving', 'is-ready');
+    }
+    document.body.classList.remove('splash-is-open', 'splash-revealing-app');
+    try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (_) {}
+  }
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var enter = target && target.closest ? target.closest('#splashEnterBtn') : null;
+    if (enter) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openWorkspace();
+      return;
+    }
+    if (typeof window.showPage !== 'function') {
+      var nav = target && target.closest ? target.closest('[data-nav], [data-page]') : null;
+      if (nav) {
+        var id = nav.getAttribute('data-nav') || nav.getAttribute('data-page');
+        var section = document.getElementById(id);
+        if (section && section.classList.contains('section')) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          document.querySelectorAll('.section').forEach(function (item) {
+            item.classList.toggle('active', item === section);
+          });
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+    }
+  }, true);
+  window.setTimeout(openWorkspace, 4500);
+})();
+</script>
 <script src="app.js?v=24"></script>
 <script>
 /* Reliable entry recovery: bind directly after the entry button exists. */
