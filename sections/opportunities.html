@@ -1,0 +1,115 @@
+<section class="section" id="opportunities">
+<div class="workspace-subtabs" role="tablist" aria-label="أقسام مساحة العمل"><button type="button" class="active" data-subtab="opportunities" data-nav="opportunities"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg><span>متابعة الفرص</span></button><button type="button" data-subtab="journey" data-nav="journey"><svg aria-hidden="true" class="icon"><use href="#ico-route"></use></svg><span>رحلتي نحو المنحة</span></button><button type="button" data-subtab="command" data-nav="command"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg><span>مركز التطوير الذكي</span></button></div>
+
+<div class="card">
+<div class="section-kicker">OPPORTUNITY PIPELINE</div>
+<h2>متابعة المنح والوظائف (التخطيط العكسي)</h2>
+<p class="muted">سجّل كل فرصة، افحص أهليتك خلال دقيقتين، وافصل المهام التي تعتمد على الآخرين عما تنجزه بنفسك.</p>
+<details class="opp-form-fold" id="oppFormFold">
+<summary class="opp-form-summary"><span class="opp-form-summary-left"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-plus"></use></svg><span>إضافة فرصة جديدة (فحص الأهلية والتخطيط العكسي)</span></span><span class="opp-form-summary-hint">اضغط للفتح / الطي</span></summary>
+<div class="opp-form-body">
+<div class="notice info"><b>قاعدة ذهبية:</b> ابدأ دائماً بالمستندات المطلوبة من الآخرين (خطابات التوصية، كشوف العلامات، الترجمات، نتائج الاختبارات والأختام) قبل الموعد النهائي بوقت كافٍ.</div>
+<div class="row">
+<div><label>اسم الفرصة *</label><input id="oppName" placeholder="اسم المنحة أو الوظيفة"/></div>
+<div><label>النوع</label><select id="oppKind"><option value="scholarship">منحة دراسية</option><option value="job">وظيفة</option><option value="internship">تدريب</option></select></div>
+</div>
+<div class="row">
+<div><label>الجامعة / الشركة / الجهة</label><input id="oppProvider" placeholder="اسم الجهة المقدمة"/></div>
+<div><label>الرابط الرسمي</label><input id="oppUrl" placeholder="https://..."/></div>
+</div>
+<h3>المرحلة 1 — فحص الأهلية السريع</h3>
+<div class="row">
+<div><label>الجنسية / الإقامة المطلوبة</label><input id="oppNationality" placeholder="مثال: جميع الجنسيات / جنسيات محددة / إقامة محددة"/></div>
+<div><label>حد العمر</label><input id="oppAge" placeholder="مثال: أقل من 22 سنة"/></div>
+</div>
+<div class="row">
+<div><label>الدرجة والمعدل المطلوب</label><input id="oppDegree" placeholder="مثال: ثانوية عامة، 80% فأعلى"/></div>
+<div><label>اختبار اللغة والدرجة</label><input id="oppLanguage" placeholder="مثال: IELTS 6.0 أو لا يُطلب"/></div>
+</div>
+<div class="row">
+<div><label>المستندات المطلوبة</label><textarea id="oppDocuments" placeholder="كل مستند في سطر مستقل" rows="3"></textarea></div>
+<div>
+<label>نتيجة فحص الأهلية</label>
+<select id="oppEligible">
+<option value="check">Check — يحتاج تحقق</option>
+<option value="yes">Yes — مستوفٍ للشروط</option>
+<option value="no">No — غير مستوفٍ لشرط أساسي</option>
+</select>
+<label>سبب التقييم / ما الذي يحتاج تأكيداً؟</label>
+<textarea id="oppEligibilityNote" placeholder="مثال: أحتاج التأكد من قبول سنة إصدار الشهادة" rows="2"></textarea>
+</div>
+</div>
+<h3>الموعد النهائي والتخطيط العكسي</h3>
+<div class="row3">
+<div><label>آخر موعد للتقديم *</label><input id="oppDeadline" type="date"/></div>
+<div><label>الساعة النهائية</label><input id="oppDeadlineTime" type="time" value="23:59"/></div>
+<div><label>المنطقة الزمنية</label><input id="oppTimezone" placeholder="مثال: Europe/Istanbul"/></div>
+</div>
+<div class="row3">
+<div><label>أيام انتظار الآخرين</label><input id="oppWaitDays" max="180" min="0" type="number" value="7"/></div>
+<div><label>أيام الاحتياط</label><select id="oppBuffer"><option value="3">3 أيام</option><option value="4">4 أيام</option><option selected="" value="5">5 أيام (المعياري)</option></select></div>
+<div><label>الأولوية (1 الأعلى)</label><select id="oppPriority"><option value="1">1 — عاجلة</option><option value="2">2 — عالية</option><option selected="" value="3">3 — متوسطة</option><option value="4">4 — منخفضة</option><option value="5">5 — لاحقاً</option></select></div>
+</div>
+<h3>المرحلة 2 — فصل المهام حسب المسؤولية</h3>
+<div class="row">
+<div><label>مطلوب من الآخرين — ابدأ بها أولاً</label><textarea id="oppOthers" placeholder="خطاب توصية
+كشف علامات رسمي
+ترجمة معتمدة
+ختم أو تصديق" rows="4"></textarea></div>
+<div><label>مطلوب مني</label><textarea id="oppMine" placeholder="تحديث CV
+كتابة Motivation Letter
+تعبئة نموذج التقديم
+مراجعة الطلب" rows="4"></textarea></div>
+</div>
+<div class="row">
+<div><label>النواقص التي اكتشفتها</label><textarea id="oppMissing" placeholder="ما الذي ينقصك تحديداً؟ وما الخطوة لسد الفجوة؟" rows="3"></textarea></div>
+<div><label>مصدر التحقق / ملاحظات إضافية</label><textarea id="oppNotes" placeholder="تاريخ مراجعة الموقع الرسمي، جهة التواصل..." rows="3"></textarea></div>
+</div>
+<div class="toolbar">
+<button class="primary" id="oppSaveBtn" data-click="addOpportunity">حفظ الفرصة وخطة العمل</button>
+<button class="light" data-click="resetOpportunityForm">مسح الحقول</button>
+</div>
+</div>
+</details>
+</div>
+<div class="card">
+<h2>لوحة الفرص والتنبيهات</h2>
+<p aria-live="polite" class="muted" id="oppCountLabel">كل الفرص المحفوظة</p>
+<div class="notice info" id="oppAlerts">ستظهر هنا المواعيد والتنبيهات.</div>
+<div class="opp-filter-bar">
+<div>
+<label for="oppSearch" style="margin-top:0">بحث في فرصك</label>
+<input id="oppSearch" oninput="renderOpportunityTracker()" placeholder="ابحث بالاسم أو الجهة..."/>
+</div>
+<div>
+<label for="oppFilter" style="margin-top:0">تصفية الحالة</label>
+<select id="oppFilter" onchange="renderOpportunityTracker()">
+<option selected="" value="all">الكل</option>
+<option value="urgent">عاجل (≤ 7 أيام)</option>
+<option value="active">قيد التنفيذ</option>
+<option value="submitted">تم التقديم</option>
+<option value="ineligible">غير مؤهل</option>
+</select>
+</div>
+<div>
+<label for="oppSort" style="margin-top:0">ترتيب الفرص</label>
+<select id="oppSort" onchange="renderOpportunityTracker()">
+<option selected="" value="deadline">الأقرب موعداً نهائياً</option>
+<option value="priority">الأولوية (1 إلى 5)</option>
+<option value="newest">الأحدث إضافة</option>
+</select>
+</div>
+</div>
+<div id="opportunityList"><div class="empty">لم تسجّل فرصاً بعد. أضف أول فرصة من النموذج أعلاه.</div></div>
+</div>
+<div class="card">
+<h2>المراجعة الأسبوعية: أرقامي</h2>
+<p class="muted">تُحسب الأرقام تلقائياً من سجل فرصك.</p>
+<div class="stats" id="oppWeekly" style="margin-top:12px"></div>
+<div class="notice info" id="oppDiagnostic">أضف فرصك وحدّث حالتها لعرض التشخيص.</div>
+<div class="toolbar">
+<button class="light" data-click="renderOpportunityTracker">تحديث الأرقام</button>
+
+</div>
+</div>
+</section>
