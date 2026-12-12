@@ -3000,6 +3000,8 @@ async function fetchScholarshipPage(url) {
   if (!response.ok || !data.ok || !data.text) throw new Error(data.error || 'تعذر استخراج نص صفحة المنحة.');
   return data;
 }
+let lastEligibilitySource = null;
+
 function printEligibilityReport() {
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   const p = profile();
@@ -3007,6 +3009,8 @@ function printEligibilityReport() {
   if (!report) { toast(isEn ? 'Run the analysis first.' : 'أنشئ تحليل الأهلية أولاً.'); return; }
   const url = safeUrl($('scholarshipUrl')?.value?.trim() || '');
   const requirements = $('scholarshipInput')?.value?.trim() || '';
+  const sourceTitle = lastEligibilitySource?.title || '';
+  const retrievedAt = lastEligibilitySource?.retrievedAt || '';
   const pairs = [
     [isEn ? 'Name' : 'الاسم', p.name || p.fullName],
     [isEn ? 'Study / career track' : 'المسار', p.studyStage],
@@ -3032,7 +3036,7 @@ function printEligibilityReport() {
   if (!w) { toast(isEn ? 'Allow pop-ups to save the PDF.' : 'اسمح بالنوافذ المنبثقة لإنشاء ملف PDF.'); return; }
   const escHtml = value => esc(String(value ?? ''));
   const profileHtml = pairs.length ? '<section><h2>'+(rtl?'بيانات المتقدم':'Applicant profile')+'</h2><div class="grid">'+pairs.map(([k,v])=>'<div class="kv"><b>'+escHtml(k)+'</b><span>'+escHtml(v)+'</span></div>').join('')+'</div></section>' : '';
-  const sourceHtml = '<section><h2>'+(rtl?'بيانات الإعلان':'Announcement details')+'</h2>'+(url?'<p class="url"><b>'+(rtl?'رابط المصدر: ':'Source URL: ')+'</b>'+escHtml(url)+'</p>':'')+(requirements?'<div class="source-text">'+escHtml(requirements)+'</div>':'')+'</section>';
+  const sourceHtml = '<section><h2>'+(rtl?'بيانات الإعلان':'Announcement details')+'</h2>'+(sourceTitle?'<p><b>'+(rtl?'عنوان الصفحة: ':'Page title: ')+'</b>'+escHtml(sourceTitle)+'</p>':'')+(url?'<p class="url"><b>'+(rtl?'رابط المصدر: ':'Source URL: ')+'</b>'+escHtml(url)+'</p>':'')+(retrievedAt?'<p><b>'+(rtl?'وقت جلب المصدر: ':'Source retrieved: ')+'</b>'+escHtml(retrievedAt)+'</p>':'')+(requirements?'<div class="source-text">'+escHtml(requirements)+'</div>':'')+'</section>';
   const reportHtml = '<section class="result"><h2>'+(rtl?'نتيجة تحليل الأهلية':'Eligibility analysis result')+'</h2><div class="report">'+renderAiMarkdown(report)+'</div></section>';
   const css = '@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;color:#182238;background:#fff;font-family:Arial,"IBM Plex Sans Arabic",sans-serif;direction:'+(rtl?'rtl':'ltr')+';line-height:1.8;font-size:10.5pt}.hero{padding:22px 26px;border-radius:16px;background:linear-gradient(120deg,#211638,#173a50);color:#fff;margin-bottom:18px}.brand{font-size:9pt;font-weight:800;letter-spacing:1px;color:#f4bd45}.hero h1{font-size:21pt;margin:7px 0}.hero p{margin:0;color:#dbe7f2;font-size:9pt}section{border:1px solid #dce5ed;border-radius:13px;padding:15px 17px;margin:0 0 14px;break-inside:avoid}h2{font-size:13pt;margin:0 0 11px;color:#452268;border-bottom:1px solid #e6ebf0;padding-bottom:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kv{padding:8px 10px;background:#f6f8fb;border-radius:8px;display:flex;flex-direction:column}.kv b{font-size:8.5pt;color:#64748b}.kv span{font-weight:700}.url{overflow-wrap:anywhere;color:#2563a6;font-size:9pt}.source-text{white-space:pre-wrap;background:#f7f9fc;padding:10px;border-radius:8px;font-size:9pt}.report{overflow-wrap:anywhere}.report p{margin:0 0 8px}.report h1,.report h2,.report h3,.report h4{color:#263653;margin:13px 0 7px}.report ul,.report ol{padding-inline-start:22px}.report li{margin:3px 0}.report blockquote{border-inline-start:3px solid #00a6a6;padding:7px 12px;background:#f3f8f8}.foot{text-align:center;color:#64748b;font-size:8pt;margin-top:18px;border-top:1px solid #e2e8f0;padding-top:9px}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}';
   w.document.open();
@@ -3060,6 +3064,7 @@ async function analyzeScholarship() {
     if (url) {
       $('analysisResult').innerHTML = `<div class="empty">${isEn ? 'Reading the scholarship page...' : 'جارٍ فتح رابط المنحة واستخراج شروطها تلقائياً...'}</div>`;
       fetchedPage = await fetchScholarshipPage(url);
+      lastEligibilitySource = { title: String(fetchedPage.title || ''), url: String(fetchedPage.url || url), retrievedAt: new Date().toISOString() };
       const fetchedText = [fetchedPage.title ? 'عنوان الإعلان: ' + fetchedPage.title : '', 'محتوى الصفحة المستخرج من المصدر: ' + fetchedPage.url, fetchedPage.text].filter(Boolean).join('\\n\\n');
       text = [text, fetchedText].filter(Boolean).join('\\n\\n---\\n\\n');
       $('scholarshipInput').value = text;
@@ -3099,7 +3104,7 @@ Output the ENTIRE analysis in clear, structured ENGLISH in 6 sections:
     if (transferData) put('minhati_analysis_transfer_v1', transferData);
     else put('minhati_analysis_transfer_v1', null);
     const readableAnswer = cleanEligibilityReport(answer);
-    $('analysisResult').innerHTML = `<div class="notice info">${fetchedPage ? "تم جلب محتوى الصفحة من الرابط ومقارنته بملفك. " : "تحليل أولي للنص الذي أدخلته ومقارنته بملفك؛ "}راجع المصدر الرسمي دائماً.</div><div class="opp"><h3>نتيجة التحليل</h3><div class="facts">${renderAiMarkdown(readableAnswer)}</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">مراجعة ونقل التحليل إلى متابعة الفرص</button></div></div>`;
+    $('analysisResult').innerHTML = `<div class="notice info">${fetchedPage ? "تم جلب محتوى الصفحة من الرابط ومقارنته بملفك. " : "تحليل أولي للنص الذي أدخلته ومقارنته بملفك؛ "}راجع المصدر الرسمي دائماً.</div><div class="opp"><h3>نتيجة التحليل</h3><div class="facts">${renderAiMarkdown(readableAnswer)}</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">مراجعة ونقل التحليل إلى متابعة الفرص</button><button type="button" class="light" onclick="printEligibilityReport()">تنزيل تحليل الأهلية PDF</button></div></div>`;
     saveAnalysisResult(readableAnswer);
   } catch (e) {
     $('analysisResult').innerHTML = `<div class="notice danger">${esc(e.message)}</div>`;
