@@ -1,17 +1,26 @@
-/* Loads extracted HTML sections before initializing Minhati modules. */
+/* Loads nested HTML fragments before initializing Minhati modules. */
 (async function () {
-  const placeholders = Array.from(document.querySelectorAll('[data-html-fragment]'));
-  await Promise.all(placeholders.map(async (placeholder) => {
-    const path = placeholder.getAttribute('data-html-fragment');
-    if (!/^sections\/[a-z-]+\.html$/.test(path || '')) throw new Error('Invalid HTML fragment path');
-    const response = await fetch(path, { credentials: 'same-origin', cache: 'no-cache' });
-    if (!response.ok) throw new Error('Could not load ' + path + ' (' + response.status + ')');
-    const template = document.createElement('template');
-    template.innerHTML = await response.text();
-    placeholder.replaceWith(template.content);
-  }));
+  async function loadFragments(root) {
+    while (true) {
+      const placeholders = Array.from(root.querySelectorAll('[data-html-fragment]'));
+      if (!placeholders.length) return;
+      await Promise.all(placeholders.map(async (placeholder) => {
+        const path = placeholder.getAttribute('data-html-fragment');
+        if (!/^sections\/[a-z-]+\.html$/.test(path || '')) {
+          throw new Error('Invalid HTML fragment path');
+        }
+        const response = await fetch(path, { credentials: 'same-origin', cache: 'no-cache' });
+        if (!response.ok) throw new Error('Could not load ' + path + ' (' + response.status + ')');
+        const template = document.createElement('template');
+        template.innerHTML = await response.text();
+        placeholder.replaceWith(template.content);
+      }));
+    }
+  }
+
+  await loadFragments(document);
   const scripts = [
-    'app.js?v=32',
+    'app.js?v=33',
     'app-experience.js?v=1',
     'app-extended.js?v=2',
     'europass-studio.js?v=1',
