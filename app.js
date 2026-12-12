@@ -2991,7 +2991,7 @@ async function fetchScholarshipPage(url) {
   let parsed;
   try { parsed = new URL(url); } catch { throw new Error('رابط المنحة غير صالح.'); }
   if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('يجب أن يبدأ الرابط بـ https:// أو http://');
-  const response = await fetchWithTimeout(worker.replace(/\/+$/, '')) + '/api/fetch-page', {
+  const response = await fetchWithTimeout(worker.replace(/\/+$/, '') + '/api/fetch-page', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ url: parsed.href })
