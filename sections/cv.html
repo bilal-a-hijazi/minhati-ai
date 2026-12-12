@@ -1,0 +1,191 @@
+<section class="section" id="cv">
+<div class="card">
+<div class="section-kicker">DOCUMENT STUDIO · ATS CV</div>
+<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg>إنشاء سيرة ذاتية مخصصة</h2>
+<p class="muted">ارفع سيرتك الحالية أو املأ الخانات المنظمة، ليصوغها النظام بمهنية متوافقة مع ATS مع تدقيق حقائق ثنائي.</p>
+<div class="notice info">تعتمد السيرة حصراً على البيانات التي تدخلها في هذا الطلب الحالي لضمان العزل التام، ويمكنك اختيارياً استيراد بياناتك الأساسية من زر الاستيراد داخل الخانات.</div>
+<div aria-label="اختر نوع السيرة الذاتية" class="cv-type-picker" role="group">
+<button aria-pressed="true" class="cv-type-btn active" data-cv-type="bachelor" data-click="setCVType" data-args="[&quot;bachelor&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-grad-cap"></use></svg></span><div><b>CV البكالوريوس</b><small>للمنح والقبول الجامعي</small></div></button>
+<button aria-pressed="false" class="cv-type-btn" data-cv-type="master" data-click="setCVType" data-args="[&quot;master&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-book"></use></svg></span><div><b>CV الماجستير</b><small>أكاديمي وبحثي</small></div></button>
+<button aria-pressed="false" class="cv-type-btn" data-cv-type="job" data-click="setCVType" data-args="[&quot;job&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-briefcase"></use></svg></span><div><b>CV الوظائف والعمل</b><small>للتوظيف والمسار المهني</small></div></button>
+</div>
+<div class="document-builder-grid">
+<div class="document-input-pane">
+<input id="cvType" type="hidden" value="bachelor"/>
+
+<div class="cv-mode-note" id="cvModeNote">يركّز على التعليم والمشاريع والأنشطة والاستعداد للدراسة الجامعية.</div>
+<div class="cv-template-choice" id="cvTemplateChoice">
+  <div class="cv-subblock-title">اختر نظام السيرة الذاتية أولاً</div>
+  <p class="muted">اختر القالب المناسب، وبعدها ستظهر لك حقول البيانات المرتبة وفق النظام الذي اخترته.</p>
+  <div class="cv-template-choice-grid" role="group" aria-label="اختيار نظام السيرة الذاتية">
+    <button type="button" class="cv-template-choice-btn" id="cvChooseATS" data-click="setCVTemplateMode" data-args='["standard"]' aria-pressed="false">
+      <span class="cv-template-choice-mark">ATS</span><strong>مسار ATS الدولي</strong><small>سيرة بعمود واحد، أقسام قياسية، وتنسيق واضح لبرامج الفرز الآلي.</small><span class="cv-template-card-meta">المعاينة · تحليل ATS · التصدير</span>
+    </button>
+    <button type="button" class="cv-template-choice-btn" id="cvChooseEuropass" data-click="setCVTemplateMode" data-args='["europass"]' aria-pressed="false">
+      <span class="cv-template-choice-mark">EU</span><strong>مسار Europass الأوروبي</strong><small>أقسام أوروبية منظمة، التعليم والتدريب، اللغات وفق CEFR، والمهارات الرقمية.</small><span class="cv-template-card-meta">محرر Europass · تحليل EU · التصدير</span>
+    </button>
+  </div>
+  <select id="cvTemplate" hidden aria-hidden="true"><option value="standard">ATS</option><option value="europass">Europass</option></select>
+  <div class="notice info" id="cvTemplateGuide">اختر ATS أو Europass للمتابعة.</div>
+</div>
+
+<div hidden class="cv-input-mode-tabs" role="tablist" aria-label="طريقة إدخال السيرة الذاتية">
+  <button type="button" class="cv-input-mode-btn active" id="cvModeBtnStructured" data-click="setCVInputMode" data-args="[&quot;structured&quot;]" aria-selected="true">
+    <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg>
+    <span>إنشاء سيرة ببيانات منظمة</span>
+  </button>
+  <button type="button" class="cv-input-mode-btn" id="cvModeBtnUpload" data-click="setCVInputMode" data-args="[&quot;upload&quot;]" aria-selected="false">
+    <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg>
+    <span>تطوير / تصحيح سيرة حالية</span>
+  </button>
+</div>
+
+<div class="cv-mode-panel active" id="cvPanelStructured" hidden>
+
+  <div id="cvStructuredForm" class="cv-structured-form" hidden>
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span id="cvStructuredFieldsTitle">بيانات السيرة الذاتية المنظمة</span></div>
+  <div class="toolbar" style="margin-top:0;margin-bottom:10px">
+<button class="teal-btn" data-click="importProfileToCV" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-download"></use></svg>استيراد بيانات أساسية من ملفي الشخصي (اختياري)</button>
+</div>
+<p class="muted">اترك أي خانة لا تنطبق عليك فارغة.</p>
+<div class="row">
+<div><label>الاسم الكامل</label><input id="cvFullName" placeholder="الاسم كما يظهر في الوثائق"/></div>
+<div><label>المسمى أو المجال المستهدف</label><input id="cvTarget" placeholder="مثال: طالب متقدم لمنحة بكالوريوس"/></div>
+</div>
+<div class="row">
+<div><label>المدينة والدولة</label><input id="cvLocation" placeholder="المدينة، الدولة"/></div>
+<div><label>البريد الإلكتروني</label><input id="cvEmail" placeholder="name@example.com" type="email"/></div>
+</div>
+<div class="row">
+<div><label>رقم الهاتف (اختياري)</label><input id="cvPhone" placeholder="مع رمز الدولة"/></div>
+<div><label>روابط LinkedIn / Portfolio / GitHub</label><input id="cvLinks" placeholder="روابطك إن وجدت"/></div>
+</div>
+<div id="cvDynamicFields" class="cv-dynamic-fields">
+  <div class="cv-field-block" data-cv-field="summary"><label>الملخص الشخصي أو الأكاديمي</label><textarea id="cvSummary" placeholder="من أنت؟ وما أبرز دليل واقعي على اهتمامك؟" rows="3"></textarea></div>
+  <div class="cv-field-block" data-cv-field="education"><label>التعليم</label><textarea id="cvEducation" placeholder="المؤهل | المدرسة/الجامعة | المدينة | السنة | المعدل" rows="3"></textarea></div>
+  <div class="cv-field-block" data-cv-field="experience"><label>الخبرات العملية أو التدريب</label><textarea id="cvExperience" placeholder="المسمى | الجهة | الفترة | ماذا أنجزت؟" rows="3"></textarea></div>
+  <div class="cv-field-block is-hidden" data-cv-field="research"><label>الاهتمامات البحثية والأبحاث / المنشورات</label><textarea id="cvResearchInterests" placeholder="مجالات البحث، مشروع التخرج، أو أي ورقة/بحث منشور (للماجستير والأكاديميين)" rows="3"></textarea></div>
+  <div class="cv-field-block" data-cv-field="projects"><label>المشاريع</label><textarea id="cvProjects" placeholder="اسم المشروع | دورك | التاريخ | الأدوات والنتيجة" rows="3"></textarea></div>
+  <div class="cv-field-block" data-cv-field="volunteering"><label>التطوع والأنشطة والقيادة</label><textarea id="cvVolunteering" placeholder="الدور | الجهة | الفترة | المسؤوليات" rows="3"></textarea></div>
+  <div class="cv-field-block" data-cv-field="skills"><label>المهارات</label><textarea id="cvSkills" placeholder="تقنية، رقمية، بحثية، شخصية" rows="2"></textarea></div>
+  <div class="cv-field-block" data-cv-field="certificates"><label>الشهادات والدورات والتدريب</label><textarea id="cvCertificates" placeholder="اسم الدورة | الجهة | السنة" rows="2"></textarea></div>
+  <div class="cv-field-block" data-cv-field="languages"><label>اللغات ومستوياتها</label><textarea id="cvLanguages" placeholder="العربية: اللغة الأم | الإنجليزية: مبتدئ (A1)" rows="2"></textarea></div>
+  <div class="cv-field-block" data-cv-field="awards"><label>الجوائز والإنجازات (اختياري)</label><textarea id="cvAwards" placeholder="الإنجاز | الجهة | التاريخ" rows="2"></textarea></div>
+  <div class="cv-field-block" data-cv-field="references"><label>المراجع الأكاديمية أو المهنية (اختياري)</label><textarea id="cvReferences" placeholder="الاسم | المسمى | المؤسسة | البريد الرسمي (فقط بعد موافقة الشخص)" rows="2"></textarea></div>
+</div>
+
+</div>
+</div>
+
+<div class="cv-mode-panel" id="cvPanelUpload" hidden>
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg><span>رفع أو لصق سيرتك الحالية للتطوير والتصحيح</span></div>
+  <label>ارفع سيرتك الذاتية الحالية (PDF / DOCX / TXT)</label>
+<input accept=".pdf,.docx,.txt" id="cvFile" type="file"/>
+<div class="hint" id="cvFileStatus">يمكنك أيضاً لصق النص أو تعديله في المربع أدناه.</div>
+<label>نص سيرتك الذاتية الحالية (اختياري إذا أكملت الخانات أدناه)</label>
+<textarea id="cvSource" placeholder="الصق هنا نص سيرتك الحالية، أو ارفع ملفك أعلاه..." rows="6"></textarea>
+  <p class="muted cv-upload-template-note">سيتم تطوير سيرتك وفق القالب الذي اخترته في الخطوة السابقة.</p>
+</div>
+
+
+<div id="cvStructuredSettings" class="cv-structured-settings" hidden>
+<div class="cv-length-row">
+  <div class="cv-length-heading"><label for="cvLength">عدد صفحات السيرة المستهدف</label><span>إعداد مشترك لقالب ATS وEuropass</span></div>
+  <select id="cvLength" aria-describedby="cvLengthHelp"><option value="1">صفحة واحدة — للمعلومات المركزة والخبرات المحدودة</option><option value="2" selected>صفحتان — عند وجود تعليم ومشاريع وخبرات متعددة</option></select>
+  <p class="cv-length-help" id="cvLengthHelp">سيُراعي الذكاء الاصطناعي كمية معلوماتك ومستواك الدراسي وخبراتك. لن يحذف معلومة مهمة لمجرد الوصول إلى عدد الصفحات؛ العدد المختار هدف تنسيقي وليس وعدًا قاطعًا.</p>
+</div>
+<div class="cv-font-row">
+  <div class="cv-length-heading"><label for="cvFont">نوع الخط</label><span id="cvFontHint">خطوط مناسبة لقالب ATS</span></div>
+  <select id="cvFont" aria-describedby="cvFontHelp" onchange="setCVFont(this.value)">
+    <option value="Arial">Arial</option><option value="Calibri">Calibri</option><option value="Aptos">Aptos</option><option value="Verdana">Verdana</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="Helvetica">Helvetica</option>
+  </select>
+  <p class="cv-length-help" id="cvFontHelp">سيُستخدم الخط المختار في المعاينة والطباعة وتصدير Word وPDF. قد يعتمد توفر الخط في Word على الجهاز الذي يفتح الملف.</p>
+</div>
+<div class="cv-scope-box">
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>نطاق وإعدادات السيرة الذاتية</span></div>
+  <input id="cvScope" type="hidden" value="general"/>
+  <div class="cv-scope-tabs" role="tablist" aria-label="نطاق السيرة الذاتية">
+    <button type="button" class="cv-scope-btn active" id="cvScopeBtnGeneral" data-click="setCVScope" data-args="[&quot;general&quot;]" aria-selected="true">
+      <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-sparkles"></use></svg>
+      <span>سيرة ذاتية عامة وشاملة</span>
+    </button>
+    <button type="button" class="cv-scope-btn" id="cvScopeBtnOpportunity" data-click="setCVScope" data-args="[&quot;opportunity&quot;]" aria-selected="false">
+      <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg>
+      <span>مخصصة لفرصة / منحة محددة</span>
+    </button>
+  </div>
+  <div class="row">
+    <div><label>لغة السيرة الذاتية</label><select id="cvLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
+    <div><label>ملاحظات خاصة بالطلب (اختياري)</label><input id="cvNotes" placeholder="أقسام تريد إبرازها"/></div>
+  </div>
+  <label for="cvExtraInfo">شروط خاصة أو بيانات اختيارية إضافية (اختياري)</label>
+  <textarea id="cvExtraInfo" placeholder="أضف أي شروط خاصة، تعليمات تنسيق، أو بيانات اختيارية أخرى تريد تضمينها في السيرة الذاتية..." rows="2"></textarea>
+  <div class="cv-opp-details-box" id="cvOpportunityBox">
+    <div class="opp-import-strip">
+      <label for="cvOppImport"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-download"></use></svg><span>استيراد من فرصك المسجلة</span></label>
+      <select id="cvOppImport" onchange="importTrackedOppToStudio('cv', this.value)"><option value="">— اختر فرصة لتعبئة الحقول تلقائياً —</option></select>
+    </div>
+    <div class="row">
+      <div><label id="cvScholarshipLabel">اسم منحة أو برنامج البكالوريوس *</label><input id="cvScholarship" placeholder="مثال: Türkiye Scholarships 2027"/></div>
+      <div><label>الجامعة / التخصص (إن عُرف)</label><input id="cvUniversity" placeholder="اسم الجامعة والتخصص"/></div>
+    </div>
+    <div class="row">
+      <div><label>الدولة</label><input id="cvCountry" placeholder="مثال: تركيا"/></div>
+      <div><label>رابط الإعلان الرسمي (إن وجد)</label><input id="cvOfficialUrl" placeholder="https://..."/></div>
+    </div>
+    <label>شروط المنحة ومتطلبات السيرة من المصدر الرسمي</label>
+    <textarea id="cvRequirements" placeholder="الصق هنا متطلبات المنحة أو الوظيفة..." rows="4"></textarea>
+  </div>
+</div>
+
+
+</div>
+
+<div class="toolbar studio-generate-bar" id="cvGenerateBar" hidden>
+<button class="primary" id="cvGenerate" data-click="generateSingle" data-args="[&quot;cv&quot;]">أنشئ CV البكالوريوس</button>
+</div>
+</div>
+<div class="document-output-pane" hidden>
+<div class="output-pane-heading"><span class="output-kicker">CV WORKSPACE</span><h3>مساحة معاينة السيرة الذاتية</h3><p>اختر ATS أو Europass أولاً لعرض مساحة العمل الخاصة بالقالب الذي اخترته.</p></div>
+<div class="audit-panel">
+<h3>التدقيق الذكي قبل التصدير</h3>
+<div class="audit-status" id="cvResearch"><div class="hint">سيظهر هنا وضع التدقيق بعد إنشاء السيرة.</div></div>
+<div class="audit-notes" id="cvReview"></div>
+</div>
+<div class="result-head">
+<label for="cvOutput" style="margin:0">السيرة الذاتية الناتجة</label>
+<span class="tag" id="cvStats">عدد الكلمات: 0</span>
+</div>
+<textarea id="cvOutput" placeholder="ستظهر السيرة الذاتية هنا..." rows="16"></textarea>
+<section class="ats-analysis-panel" id="atsAnalysisPanel">
+<div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED ATS REVIEW</span><h3>تحليل توافق المستند مع معيار ATS</h3><p>فحص ذكي للسيرة الناتجة وفق قابلية القراءة الآلية وبنية الأقسام ووضوح البيانات.</p></div><span class="ats-panel-icon">ATS</span></div>
+<div class="compat-mode-actions"><button type="button" class="teal-btn" id="atsAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["ats"]'>ابدأ تحليل توافق المستند مع ATS</button></div>
+<div id="atsAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر «ابدأ التحليل» لفحص المستند نفسه.</div></div></section>
+<section class="cv-evidence-guide" id="cvEvidenceGuide">
+<div class="section-kicker">EVIDENCE-BASED CV · QUALITY CHECK</div>
+<h3>حوّل وصف النشاط إلى نقطة إنجاز واضحة</h3>
+<p class="muted">استخدم هذا الهيكل عند كتابة المشاريع والأنشطة والخبرة. لا تضف أرقاماً أو نتائج لم تحدث.</p>
+<div class="cv-evidence-formula"><b>فعل محدد</b><span>+</span><b>ماذا نفذت؟</b><span>+</span><b>لأي هدف؟</b><span>+</span><b>نتيجة أو دليل واقعي</b></div>
+<div class="cv-evidence-examples">
+<div><b>وصف ضعيف</b><p>شاركت في مجموعة دراسية.</p></div>
+<div><b>وصف أوضح إذا كان دقيقاً</b><p>نسّقت مجموعة دراسة رقمية لزملاء الصف، ونظّمت تبادل المواد ومتابعة الاستفسارات لدعم الاستعداد الدراسي.</p></div>
+</div>
+<ul><li>ابدأ بفعل دقيق مثل: نظّمت، أعددت، صممت، راجعت، نسّقت، طوّرت.</li><li>افصل بين ما فعلته أنت وما أنجزه الفريق.</li><li>استخدم رقماً فقط إذا كان موثقاً ويمكنك شرحه.</li><li>احذف الصفات العامة واستبدلها بمثال أو دليل.</li><li>بعد التصدير نفّذ اختبار النسخ واللصق، وراجع ترتيب الأقسام والتواريخ.</li></ul>
+</section>
+<section class="ats-analysis-panel europass-analysis-panel" id="europassAnalysisPanel" hidden>
+<div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED EUROPASS REVIEW</span><h3>تحليل توافق المستند مع معيار Europass</h3><p>فحص ذكي لبنية السيرة وأقسامها واللغات والمهارات وفق إرشادات Europass.</p></div><span class="ats-panel-icon europass-panel-icon" aria-label="Europass">EU</span></div>
+<div class="compat-mode-actions"><button type="button" class="teal-btn" id="europassAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["europass"]'>ابدأ تحليل توافق المستند مع Europass</button></div>
+<div id="europassAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر التحليل للحصول على درجة واقعية ونقاط التحسين.</div></div></section>
+<div class="toolbar">
+<button class="teal-btn" id="cvPreviewBtn" data-click="toggleCVPreview"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-eye"></use></svg>معاينة القالب (ATS)</button>
+<button class="light" data-click="copyOutput" data-args="[&quot;cvOutput&quot;]">نسخ السيرة</button>
+
+<button class="primary" data-click="downloadCVDocx">تنزيل Word (DOCX)</button>
+<button class="light" data-click="printCV">تجهيز / حفظ PDF</button>
+</div>
+<div class="ats-preview-box" id="cvLivePreview"></div>
+<div aria-hidden="true" id="cvPrintArea"></div>
+</div>
+</div>
+</div>
+</section>
