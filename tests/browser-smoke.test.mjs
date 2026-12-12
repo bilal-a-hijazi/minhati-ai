@@ -11,7 +11,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
     const name = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-    if (!['index.html', 'app.js', 'app-experience.js', 'app-extended.js', 'europass-studio.js', 'startup-recovery.js', 'styles.css', 'styles-workspaces.css', 'html-sections-loader.js', 'sections/dashboard.html', 'sections/opportunities.html', 'sections/search.html', 'sections/cv.html', 'sections/motivation.html', 'sections/recommendation.html', 'sections/interview.html', 'sections/profile.html', 'sections/quality.html', 'sections/command.html', 'sections/journey.html', 'sections/account.html'].includes(name)) { res.writeHead(404).end(); return; }
+    if (!['index.html', 'app.js', 'app-experience.js', 'app-extended.js', 'europass-studio.js', 'startup-recovery.js', 'styles.css', 'styles-workspaces.css', 'html-sections-loader.js', 'sections/dashboard.html', 'sections/opportunities.html', 'sections/search.html', 'sections/cv.html', 'sections/motivation.html', 'sections/recommendation.html', 'sections/interview.html', 'sections/profile.html', 'sections/quality.html', 'sections/command.html', 'sections/journey.html', 'sections/account.html', 'sections/quality-cv.html', 'sections/quality-letters.html', 'sections/quality-interview.html', 'sections/quality-pres.html', 'sections/quality-opps.html', 'sections/quality-collab.html', 'sections/quality-ai.html'].includes(name)) { res.writeHead(404).end(); return; }
     const body = await readFile(path.join(root, name));
     res.writeHead(200, { 'content-type': mime[path.extname(name)] || 'application/octet-stream' });
     res.end(body);
