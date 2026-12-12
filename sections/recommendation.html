@@ -1,0 +1,134 @@
+<section class="section" id="recommendation">
+<div class="card">
+<div class="section-kicker">DOCUMENT STUDIO · RECOMMENDATIONS</div>
+<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg>إنشاء رسالة توصية</h2>
+<p class="muted">أداة لمساعدة الأستاذ أو المشرف أو المدير على صياغة رسالة توصية مبنية على معرفته الفعلية بالطالب. يجب أن يراجعها الموصي ويوافق عليها قبل توقيعها.</p>
+<div class="notice info">لا تنشئ توصية باسم شخص آخر دون علمه وموافقته، ولا تخترع علاقة أو إنجازات.</div>
+
+<div aria-label="اختر نوع رسالة التوصية" class="cv-type-picker" role="group">
+  <button aria-pressed="true" class="cv-type-btn active" data-rec-type="scholarship" data-click="setRecType" data-args="[&quot;scholarship&quot;]" type="button">
+    <span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-grad-cap"></use></svg></span>
+    <div><b>توصية البكالوريوس والمنح</b><small>للمنح والقبول الجامعي</small></div>
+  </button>
+  <button aria-pressed="false" class="cv-type-btn" data-rec-type="academic" data-click="setRecType" data-args="[&quot;academic&quot;]" type="button">
+    <span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-book"></use></svg></span>
+    <div><b>توصية أكاديمية (ماجستير)</b><small>للدراسات العليا والأبحاث</small></div>
+  </button>
+  <button aria-pressed="false" class="cv-type-btn" data-rec-type="professional" data-click="setRecType" data-args="[&quot;professional&quot;]" type="button">
+    <span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-briefcase"></use></svg></span>
+    <div><b>توصية مهنية</b><small>للوظائف والتدريب</small></div>
+  </button>
+</div>
+
+<div class="document-builder-grid">
+<div class="document-input-pane">
+<input id="recType" type="hidden" value="scholarship"/>
+<div class="cv-mode-note" id="recModeNote">بكالوريوس / منح: 350–450 كلمة · صفحة واحدة. ركّز على الاستعداد الأكاديمي والشخصية والمبادرة مع مثال محدد.</div>
+
+<div class="cv-input-mode-tabs" role="tablist" aria-label="طريقة إدخال رسالة التوصية">
+  <button type="button" class="cv-input-mode-btn active" id="recModeBtnStructured" data-click="setRecInputMode" data-args="[&quot;structured&quot;]" aria-selected="true">
+    <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg>
+    <span>إنشاء توصية ببيانات منظمة</span>
+  </button>
+  <button type="button" class="cv-input-mode-btn" id="recModeBtnUpload" data-click="setRecInputMode" data-args="[&quot;upload&quot;]" aria-selected="false">
+    <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg>
+    <span>تطوير / تصحيح توصية حالية</span>
+  </button>
+</div>
+
+<div class="cv-mode-panel active" id="recPanelStructured">
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span>بيانات رسالة التوصية المنظمة</span></div>
+  <div class="row">
+    <div><label>اسم الطالب / المتقدم *</label><input id="recApplicant" placeholder="الاسم الكامل"/></div>
+    <div><label>اسم كاتب التوصية *</label><input id="recWriter" placeholder="اسم الأستاذ أو المدير"/></div>
+  </div>
+  <div class="row">
+    <div><label>المسمى الوظيفي والتخصص</label><input id="recWriterTitle" placeholder="مثال: مدرس رياضيات / مدير قسم"/></div>
+    <div><label>المؤسسة</label><input id="recInstitution" placeholder="اسم المدرسة أو الجامعة أو جهة العمل"/></div>
+  </div>
+  <div class="row">
+    <div><label>طبيعة العلاقة</label><input id="recRelationship" placeholder="مثال: درست لديه مادة الرياضيات"/></div>
+    <div><label>مدة المعرفة</label><input id="recDuration" placeholder="مثال: عام دراسي واحد"/></div>
+  </div>
+  <label>البريد الرسمي ورقم الهاتف / LinkedIn للموصي</label>
+  <input id="recWriterContact" placeholder="البريد الرسمي | الهاتف | LinkedIn"/>
+  <div id="recApplicantRoleWrap" class="cv-field-block is-hidden">
+    <label>المسمى السابق للمتقدم / فترة العمل (للتوصية المهنية)</label>
+    <input id="recApplicantRole" placeholder="المسمى الوظيفي وتواريخ العمل"/>
+  </div>
+  <label id="recEvidenceLabel">السجل الأكاديمي / المهني والتفاصيل الخاصة بالنوع</label>
+  <textarea id="recEvidenceDetails" placeholder="أدخل الدرجات أو المقررات أو بيانات الخبرة ذات الصلة..." rows="3"></textarea>
+  <label id="recStrengthsLabel">نقاط القوة التي شاهدها الموصي بنفسه</label>
+  <textarea id="recStrengths" placeholder="الالتزام، التحليل، المبادرة، التعاون... مع مواقف حقيقية" rows="3"></textarea>
+  <label id="recExamplesLabel">أمثلة أو إنجازات يستطيع الموصي تأكيدها</label>
+  <textarea id="recExamples" placeholder="اذكر موقفاً أو مشروعاً شاهده الموصي مباشرة..." rows="4"></textarea>
+</div>
+
+<div class="cv-mode-panel" id="recPanelUpload">
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg><span>رفع أو لصق رسالة التوصية الحالية للتطوير والتصحيح</span></div>
+  <label for="recFile">ارفع مسودة رسالة التوصية الحالية (PDF / DOCX / TXT)</label>
+  <input accept=".pdf,.docx,.txt" id="recFile" type="file"/>
+  <div class="hint" id="recFileStatus">يمكنك أيضاً لصق نص الرسالة الحالية مباشرة في المربع أدناه.</div>
+  <label for="recSource">نص رسالة التوصية الحالية أو المسودة الأولية</label>
+  <textarea id="recSource" placeholder="الصق هنا نص رسالة التوصية الحالية لتطويرها أو تصحيحها، أو ارفع الملف أعلاه..." rows="8"></textarea>
+</div>
+
+<div class="cv-scope-box">
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>نطاق وإعدادات رسالة التوصية</span></div>
+  <input id="recScope" type="hidden" value="general"/>
+  <div class="cv-scope-tabs" role="tablist" aria-label="نطاق رسالة التوصية">
+    <button type="button" class="cv-scope-btn active" id="recScopeBtnGeneral" data-click="setRecScope" data-args="[&quot;general&quot;]" aria-selected="true">
+      <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-sparkles"></use></svg>
+      <span>توصية عامة وشاملة</span>
+    </button>
+    <button type="button" class="cv-scope-btn" id="recScopeBtnOpportunity" data-click="setRecScope" data-args="[&quot;opportunity&quot;]" aria-selected="false">
+      <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg>
+      <span>مخصصة لفرصة / منحة محددة</span>
+    </button>
+  </div>
+  <div class="row">
+    <div><label>لغة الرسالة</label><select id="recLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
+    <div><label>ملاحظات خاصة بالتوصية (اختياري)</label><input id="recNotes" placeholder="نبرة محددة أو نقاط تريد التأكيد عليها"/></div>
+  </div>
+  <label for="recExtraInfo">شروط خاصة أو بيانات اختيارية إضافية (اختياري)</label>
+  <textarea id="recExtraInfo" placeholder="أضف أي شروط خاصة، معلومات إضافية، أو تفاصيل اختيارية تريد تضمينها في رسالة التوصية..." rows="2"></textarea>
+  <div class="cv-opp-details-box" id="recOpportunityBox">
+    <div class="opp-import-strip">
+      <label for="recOppImport"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-download"></use></svg><span>استيراد من فرصك المسجلة</span></label>
+      <select id="recOppImport" onchange="importTrackedOppToStudio('rec', this.value)"><option value="">— اختر فرصة لتعبئة الحقول تلقائياً —</option></select>
+    </div>
+    <div class="row">
+      <div><label>البرنامج أو المنحة أو الوظيفة المستهدفة</label><input id="recTarget" placeholder="اسم البرنامج والتخصص أو الوظيفة إن عُرف"/></div>
+      <div><label>رابط الإعلان الرسمي (اختياري)</label><input id="recOfficialUrl" placeholder="https://..."/></div>
+    </div>
+    <label>شروط التوصية أو متطلبات الجهة من المصدر الرسمي (اختياري)</label>
+    <textarea id="recRequirements" placeholder="الصق هنا أي أسئلة أو معايير تطلبها الجهة في خطاب التوصية..." rows="3"></textarea>
+  </div>
+  <div class="notice info" id="recTypeGuide" style="margin-top:10px;margin-bottom:0">بكالوريوس / منح: 350–450 كلمة · صفحة واحدة. ركّز على الاستعداد الأكاديمي والشخصية والمبادرة مع مثال محدد.</div>
+</div>
+
+<div class="toolbar studio-generate-bar"><button class="primary" id="recGenerate" data-click="generateRecommendation">أنشئ توصية البكالوريوس والمنح</button></div>
+</div>
+<div class="document-output-pane">
+<div class="output-pane-heading"><span class="output-kicker">RECOMMENDATION WORKSPACE</span><h3>معاينة ومراجعة رسالة التوصية</h3><p>راجع النص مع الموصي للتدقيق والموافقة قبل التوقيع والتصدير.</p></div>
+<div class="audit-panel">
+<h3>التدقيق الذكي قبل التصدير</h3>
+<div class="audit-status" id="recResearch"><div class="hint">سيظهر هنا وضع التدقيق بعد إنشاء التوصية.</div></div>
+<div class="audit-notes" id="recReview"></div>
+</div>
+<div class="result-head">
+<label for="recOutput" style="margin:0">رسالة التوصية الناتجة</label>
+<span aria-live="polite" class="tag" id="recStats">عدد الكلمات: 0</span>
+</div>
+<textarea id="recOutput" placeholder="ستظهر رسالة التوصية هنا..." rows="14"></textarea>
+<div class="toolbar">
+<button class="teal-btn" id="recPreviewBtn" data-click="toggleLetterPreview" data-args="[&quot;rec&quot;]" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-eye"></use></svg>معاينة رسالة التوصية</button>
+<button class="light" data-click="copyOutput" data-args="[&quot;recOutput&quot;]">نسخ الرسالة</button>
+<button class="primary" data-click="downloadLetterDocx" data-args="[&quot;recOutput&quot;, &quot;recommendation-letter.docx&quot;, &quot;recLanguage&quot;]">Word</button>
+<button class="light" data-click="printLetter" data-args="[&quot;recOutput&quot;, &quot;recommendation-letter&quot;, &quot;recLanguage&quot;]">PDF</button>
+</div>
+<div class="ats-preview-box" id="recLivePreview"></div>
+</div>
+</div>
+</div>
+</section>
