@@ -49,3 +49,20 @@ test('CV evidence guide and ATS/Europass tools remain present', () => {
   assert.match(app, /Europass/i);
   assert.match(app, /ATS/i);
 });
+
+test('temporary auth verification failures preserve the signed-in session and workspace', () => {
+  const start = app.indexOf('async function accountRefresh()');
+  const end = app.indexOf('async function accountInit()', start);
+  assert.ok(start >= 0 && end > start, 'account refresh handler should exist');
+  const refresh = app.slice(start, end);
+  assert.match(refresh, /if \(Number\(e\?\.status\) === 401\)/,
+    'only an explicit unauthorized response should invalidate the session');
+  assert.match(refresh, /accountSetToken\(''\)/,
+    'an invalid session should clear its token');
+  assert.match(refresh, /accountReadCachedUser\(\)/,
+    'temporary failures should retain the cached account identity');
+  assert.match(refresh, /لم يتم تسجيل خروجك ولم تُحذف بياناتك/,
+    'temporary failures should preserve the local workspace');
+  assert.match(app, /const MINHATI_CACHED_USER_KEY = 'minhati_account_user_v1'/,
+    'account identity should survive a page reload while the session is rechecked');
+});
