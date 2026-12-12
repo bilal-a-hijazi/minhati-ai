@@ -8154,7 +8154,7 @@ function guardField(elOrId, opts) {
 (function initDelegatedEventsAndBootstrap() {
   // Zero-eval delegated click dispatcher for all static UI controls
   document.addEventListener('click', (event) => {
-    const el = event.target.closest('[data-nav], [data-mnav], [data-click], [data-action]');
+    const el = event.target.closest('[data-nav], [data-page], [data-mnav], [data-click], [data-action]');
     if (!el) return;
     // Avoid double-firing if a JS module dynamically attached an element-level .onclick handler
     if (typeof el.onclick === 'function') return;
@@ -8181,6 +8181,12 @@ function guardField(elOrId, opts) {
 
     if (el.dataset.nav) {
       if (typeof showPage === 'function') showPage(el.dataset.nav);
+      return;
+    }
+
+    // Legacy sidebar buttons use data-page; route them through the same page controller.
+    if (el.dataset.page) {
+      if (typeof showPage === 'function') showPage(el.dataset.page);
       return;
     }
 
