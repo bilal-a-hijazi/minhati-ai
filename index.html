@@ -1286,6 +1286,14 @@
 <label for="intTarget">اسم الجهة والبرنامج / الوظيفة</label><input id="intTarget" placeholder="اسم الجامعة أو الشركة والفرصة"/>
 <label for="intDescription">وصف الفرصة ومتطلباتها (الكلمات المكررة هي جوهر اهتمام اللجنة)</label><textarea id="intDescription" placeholder="الصق وصف البرنامج أو الإعلان أو أهم متطلباته..." rows="4"></textarea>
 <label for="intStories">قصصك وتجاربك الحقيقية (مشاريع، دراسة، تطوع، تحديات، ظروف)</label><textarea id="intStories" placeholder="اكتب ما فعلته أنت تحديداً، حجم الفريق، الصعوبات، النتائج، وما تعلمته..." rows="6"></textarea>
+
+<div class="toolbar interview-section-actions">
+<button type="button" class="light" onclick="document.getElementById('starStoryBuilder').scrollIntoView({behavior:'smooth',block:'center'})">انتقل إلى أداة بناء قصص STAR ←</button>
+</div>
+<div class="notice info" style="margin-top:10px">قاعدة الدليل التنفيذي: لا تذكر إنجازاً أو رقماً أو مستوى لغة لا تستطيع شرحه بثقة لمدة دقيقتين. الفجوة الناتجة عن الحرب ليست فجوة تحتاج تبريرًا — تُذكر في جملة واقعية ثم تنتقل لجاهزيتك الحالية.</div>
+<button class="primary" id="intGenerate" data-click="generateInterviewPrep">إنشاء خطة المقابلة بالذكاء الاصطناعي</button>
+<div aria-live="polite" class="hint" id="intStatus"></div>
+</div>
 <div class="card cmd-star-builder" id="starStoryBuilder" style="margin-top:14px">
  <div class="section-kicker">أداة تطبيقية · STAR STORY BANK</div>
  <h3>ابنِ قصة مقابلة من تجربتك الحقيقية</h3>
@@ -1303,10 +1311,7 @@
  <div id="starStoryPreview" class="ai-output-preview"><div class="empty">ستظهر قصتك هنا بعد الصياغة.</div></div>
  <textarea id="starStoryOutput" rows="9" hidden></textarea>
 </div>
-<div class="notice info" style="margin-top:10px">قاعدة الدليل التنفيذي: لا تذكر إنجازاً أو رقماً أو مستوى لغة لا تستطيع شرحه بثقة لمدة دقيقتين. الفجوة الناتجة عن الحرب ليست فجوة تحتاج تبريرًا — تُذكر في جملة واقعية ثم تنتقل لجاهزيتك الحالية.</div>
-<button class="primary" id="intGenerate" data-click="generateInterviewPrep">إنشاء خطة المقابلة بالذكاء الاصطناعي</button>
-<div aria-live="polite" class="hint" id="intStatus"></div>
-</div>
+
 <div class="card">
 <div class="section-kicker">03 / المخرجات</div>
 <div class="result-head"><h2>خطة الاستعداد وإجاباتك</h2><button class="light" data-click="copyOutput" data-args="[&quot;intOutput&quot;]">نسخ الخطة</button></div>
