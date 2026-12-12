@@ -2364,31 +2364,28 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 }
 
 
-/* Sidebar category color system: one coordinated accent per navigation group. */
+/* Unified sidebar palette: each navigation group owns one accent across labels, icons, hover and active states. */
 .sidebar-scroll > .nav-group:nth-child(1) { --nav-group-accent: #0F766E; }
-.sidebar-scroll > .nav-group:nth-child(2) { --nav-group-accent: #0E7490; }
-.sidebar-scroll > .nav-group:nth-child(3) { --nav-group-accent: #6D5BD0; }
-.sidebar-scroll > .nav-group:nth-child(4) { --nav-group-accent: #356AC3; }
+.sidebar-scroll > .nav-group:nth-child(2) { --nav-group-accent: #2563EB; }
+.sidebar-scroll > .nav-group:nth-child(3) { --nav-group-accent: #7C3AED; }
+.sidebar-scroll > .nav-group:nth-child(4) { --nav-group-accent: #0E7490; }
 .sidebar-scroll > .nav-group:nth-child(5) { --nav-group-accent: #B7791F; }
-.sidebar-scroll > .nav-group:nth-child(6) { --nav-group-accent: #B4536A; }
+.sidebar-scroll > .nav-group:nth-child(6) { --nav-group-accent: #BE5678; }
 
 .sidebar-scroll > .nav-group .nav-group-label {
   color: var(--nav-group-accent);
   border-inline-start: 2px solid color-mix(in srgb, var(--nav-group-accent) 48%, transparent);
   padding-inline-start: 8px;
 }
-
 .sidebar-scroll > .nav-group .nav button .ico {
-  color: var(--nav-group-accent);
-  background: color-mix(in srgb, var(--nav-group-accent) 11%, var(--surface));
+  color: var(--nav-group-accent) !important;
+  background: color-mix(in srgb, var(--nav-group-accent) 11%, var(--surface)) !important;
 }
-
 .sidebar-scroll > .nav-group .nav button:hover {
   background: color-mix(in srgb, var(--nav-group-accent) 6%, var(--surface));
 }
-
 .sidebar-scroll > .nav-group .nav button.active .ico,
 body[data-theme="dark"] .sidebar-scroll > .nav-group .nav button.active .ico {
-  background: rgba(255, 255, 255, 0.14);
-  color: #FBBF24;
+  background: var(--nav-group-accent) !important;
+  color: #FFFFFF !important;
 }
