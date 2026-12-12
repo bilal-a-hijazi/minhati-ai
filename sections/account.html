@@ -1,0 +1,74 @@
+<section class="section" id="account">
+  <div class="auth-single-wrap">
+    <div class="card auth-single-card">
+      <div class="auth-center-head">
+        <div class="auth-icon-badge"><svg aria-hidden="true" class="icon icon-xl"><use href="#ico-log-in"></use></svg></div>
+        <div class="section-kicker" style="justify-content:center;margin-bottom:4px">MINHATI ACCOUNT</div>
+        <h2>حسابك في منحتي AI</h2>
+        <p>سجّل ببريدك الإلكتروني لحفظ فرصك ومستنداتك ومزامنتها بين أجهزتك.</p>
+      </div>
+
+      <div id="accountSignedOut">
+        <div class="google-auth-btn google-auth-mount" id="googleSignInBtn" role="group" aria-label="تسجيل الدخول باستخدام Google"><span class="google-auth-loading">جارٍ تجهيز تسجيل الدخول الآمن من Google...</span></div>
+
+        <div class="auth-divider"><span>أو عبر البريد الإلكتروني</span></div>
+
+        <div class="account-tabs" role="tablist" aria-label="خيارات الحساب" style="margin-top:8px">
+          <button type="button" class="account-tab active" id="accountLoginTab" data-click="accountSetMode" data-args="[&quot;login&quot;]">تسجيل الدخول</button>
+          <button type="button" class="account-tab" id="accountRegisterTab" data-click="accountSetMode" data-args="[&quot;register&quot;]">إنشاء حساب جديد</button>
+        </div>
+
+        <label for="accountEmail">البريد الإلكتروني</label>
+        <input id="accountEmail" type="email" autocomplete="username webauthn" inputmode="email" maxlength="254" placeholder="name@example.com" onkeydown="if(event.key==='Enter'){event.preventDefault();accountSubmit()}"/>
+
+        <label for="accountPassword">كلمة المرور</label>
+        <div class="pw-wrap">
+          <input id="accountPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="12 حرفًا على الأقل" oninput="updatePasswordStrength()" onkeydown="if(event.key==='Enter'){event.preventDefault();accountSubmit()}"/>
+          <button type="button" class="pw-toggle" id="accountPwToggle" data-click="toggleAccountPasswordVisibility" aria-label="إظهار أو إخفاء كلمة المرور" title="إظهار / إخفاء">
+            <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-eye"></use></svg>
+          </button>
+        </div>
+        <div class="pw-strength-wrap" id="pwStrengthWrap">
+          <div class="pw-strength-track"><div class="pw-strength-fill" id="pwStrengthFill"></div></div>
+          <div class="pw-strength-meta"><span id="pwStrengthLabel">قوة كلمة المرور</span><span id="pwStrengthScore">—</span></div>
+        </div>
+
+        <div id="accountPasswordConfirmWrap" style="display:none">
+          <label for="accountPasswordConfirm">تأكيد كلمة المرور</label>
+          <input id="accountPasswordConfirm" type="password" autocomplete="new-password" maxlength="128" placeholder="أعد كتابة كلمة المرور" onkeydown="if(event.key==='Enter'){event.preventDefault();accountSubmit()}"/>
+        </div>
+
+        <p class="hint" id="accountPasswordHint">أدخل كلمة المرور المرتبطة بحسابك.</p>
+
+        <label class="auth-remember-row">
+          <input type="checkbox" id="accountRememberEmail" checked/>
+          <span>تذكّر بريدي الإلكتروني على هذا الجهاز</span>
+        </label>
+
+        <button class="primary" id="accountSubmit" type="button" data-click="accountSubmit">تسجيل الدخول</button>
+      </div>
+
+      <div id="accountSignedIn" style="display:none">
+        <div class="account-user-line">
+          <span class="account-avatar"><svg aria-hidden="true" class="icon"><use href="#ico-check"></use></svg></span>
+          <div><b id="accountUserEmail"></b><small>متصل · المزامنة السحابية مفعّلة تلقائياً</small></div>
+        </div>
+        <div class="hint" id="accountSyncStatus" aria-live="polite" style="margin-bottom:14px">تُحفَظ تغييراتك تلقائياً بين أجهزتك.</div>
+        <button class="danger-btn" style="width:100%" type="button" data-click="accountLogout">تسجيل الخروج</button>
+      </div>
+
+      <div class="account-guest-note" id="accountStatus" role="status" aria-live="polite">يمكنك أيضاً استخدام المنصة كزائر دون تسجيل، وتبقى بياناتك على جهازك.</div>
+
+      <div class="auth-trust-strip">
+        <span class="auth-trust-pill"><svg aria-hidden="true" class="icon"><use href="#ico-cloud"></use></svg><span>مزامنة فورية</span></span>
+        <span class="auth-trust-pill"><svg aria-hidden="true" class="icon"><use href="#ico-shield"></use></svg><span>خصوصية عالية</span></span>
+        <span class="auth-trust-pill"><svg aria-hidden="true" class="icon"><use href="#ico-check-circle"></use></svg><span>مجاني بالكامل</span></span>
+      </div>
+
+      <details class="auth-privacy-fold">
+        <summary>كيف تُحفظ بياناتك؟</summary>
+        <p>عند تسجيل الدخول، تُزامَن بيانات ملفك الشخصي، سجل الفرص، المستندات، وخطط التدريب تلقائياً بين أجهزتك. لا تشمل المزامنة الملفات المرفقة أو كلمات المرور. تجنّب استخدام حساب مشترك على جهاز عام أو حفظ أرقام الهوية داخل المنصة.</p>
+      </details>
+    </div>
+  </div>
+</section>
