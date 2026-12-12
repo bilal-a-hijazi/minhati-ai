@@ -2863,7 +2863,37 @@ $$الصق الرسالة$$
 </div>
 </div>
 <div aria-live="polite" id="toast" role="status"></div>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
+<script>
+/* Reliable entry recovery: bind directly after the entry button exists. */
+(function () {
+  function openWorkspace() {
+    var splash = document.getElementById('minhatiSplash');
+    if (!splash) return;
+    splash.classList.add('is-hidden');
+    splash.classList.remove('is-leaving', 'is-ready');
+    document.body.classList.remove('splash-is-open', 'splash-revealing-app');
+    try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (_) {}
+    try {
+      if (typeof window.dismissMinhatiSplash === 'function') {
+        window.dismissMinhatiSplash(true);
+      }
+    } catch (_) {}
+  }
+  var enter = document.getElementById('splashEnterBtn');
+  if (enter) {
+    enter.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openWorkspace();
+    }, true);
+  }
+  window.setTimeout(function () {
+    var splash = document.getElementById('minhatiSplash');
+    if (splash && !splash.classList.contains('is-hidden')) openWorkspace();
+  }, 6500);
+})();
+</script>
 <script>
 /* Minhati AI splash recovery: keep the entry screen from trapping visitors
    if the main application bundle fails or its startup animation is interrupted. */
