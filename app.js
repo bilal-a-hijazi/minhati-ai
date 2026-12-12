@@ -342,6 +342,24 @@ function showPage(id, opts = {}) {
   }
 }
 
+function openDevelopmentFeature(pageId, targetId, qualityTabId) {
+  // Bring the existing course tools into clear view without duplicating their IDs or storage.
+  if (targetId === 'cvEvidenceGuide') {
+    const guide = $('cvEvidenceGuide');
+    const qualityPanel = $('q-cv');
+    const emailBuilder = $('professionalEmailBuilder');
+    if (guide && qualityPanel && emailBuilder && guide.parentElement !== qualityPanel) {
+      emailBuilder.insertAdjacentElement('afterend', guide);
+    }
+  }
+  showPage(pageId);
+  if (qualityTabId && typeof showQualityTab === 'function') showQualityTab(qualityTabId);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const target = $(targetId);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+}
+
 function getPersistedPageId() {
   try {
     const h = String(window.location.hash || '');
