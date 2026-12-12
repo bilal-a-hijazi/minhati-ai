@@ -4581,6 +4581,7 @@ function renderJourney() {
 
 /* ---------- Minhati Account & Automatic Cloud Sync ---------- */
 const MINHATI_AUTH_TOKEN_KEY = 'minhati_auth_token_v1';
+const MINHATI_CACHED_USER_KEY = 'minhati_account_user_v1';
 const MINHATI_CLOUD_KEYS = {
   profile: 'minhati_profile_v3',
   formState: 'minhati_form_state_v1',
@@ -4627,6 +4628,21 @@ function accountSetToken(token) {
     if (token) localStorage.setItem(MINHATI_AUTH_TOKEN_KEY, token);
     else localStorage.removeItem(MINHATI_AUTH_TOKEN_KEY);
   } catch { throw new Error('تعذر حفظ جلسة الدخول في هذا المتصفح.'); }
+}
+function accountCacheUser(user) {
+  try {
+    if (user?.email && user?.id) {
+      localStorage.setItem(MINHATI_CACHED_USER_KEY, JSON.stringify({ id: String(user.id), email: String(user.email) }));
+    } else {
+      localStorage.removeItem(MINHATI_CACHED_USER_KEY);
+    }
+  } catch {}
+}
+function accountReadCachedUser() {
+  try {
+    const user = JSON.parse(localStorage.getItem(MINHATI_CACHED_USER_KEY) || 'null');
+    return user && typeof user.id === 'string' && typeof user.email === 'string' ? user : null;
+  } catch { return null; }
 }
 function accountSetMode(mode) {
   accountMode = mode === 'register' ? 'register' : 'login';
@@ -5044,6 +5060,7 @@ async function accountSubmit() {
     if (!result.token || !result.user?.email) throw new Error('استجابة الحساب غير مكتملة.');
     accountSetToken(result.token);
     accountUser = result.user;
+    accountCacheUser(accountUser);
     try {
       if ($('accountRememberEmail')?.checked) localStorage.setItem('minhati_remembered_email_v1', email);
       else localStorage.removeItem('minhati_remembered_email_v1');
@@ -5059,18 +5076,42 @@ async function accountSubmit() {
 async function accountRefresh() {
   try {
     const result = await accountApi('/api/auth/me', { method: 'GET' });
-    accountUser = result.user || null; accountRender();
-    accountSetStatus(accountUser ? 'جلسة الحساب صالحة.' : 'انتهت جلسة الحساب.');
+    accountUser = result.user || null;
+    accountCacheUser(accountUser);
+    accountRender();
+    accountSetStatus(accountUser ? 'جلسة الحساب صالحة.' : 'تعذر تأكيد جلسة الحساب.');
     if (accountUser) {
       await accountSyncAfterLogin();
       accountRestorePendingWorkspace();
     }
   } catch (e) {
-    accountUser = null; accountSetToken(''); accountRender(); accountClearSignedOutWorkspace(); accountSetStatus(e.message, true);
+    // Only an explicit 401 from /api/auth/me proves that this session is invalid.
+    // Network errors, CORS failures, rate limits and server errors must never erase a valid local token or workspace.
+    if (Number(e?.status) === 401) {
+      accountUser = null;
+      accountSetToken('');
+      accountCacheUser(null);
+      accountRender();
+      accountClearSignedOutWorkspace();
+      accountSetStatus('انتهت جلسة الحساب. سجّل الدخول مجدداً لاستعادة بياناتك السحابية.', true);
+      return;
+    }
+    if (!accountUser) accountUser = accountReadCachedUser();
+    accountRender();
+    accountSetStatus('تعذر التحقق من الجلسة مؤقتاً. لم يتم تسجيل خروجك ولم تُحذف بياناتك. سنحاول مجدداً عند عودة الاتصال.', true);
+    accountSetSyncStatus('بياناتك وجلسة الدخول محفوظة على هذا الجهاز؛ المزامنة السحابية ستستأنف عند عودة الاتصال.', true);
   }
 }
 async function accountInit() {
-  if (!accountToken()) { accountUser = null; accountRender(); accountClearSignedOutWorkspace(); return; }
+  if (!accountToken()) {
+    accountUser = null;
+    accountCacheUser(null);
+    accountRender();
+    accountClearSignedOutWorkspace();
+    return;
+  }
+  accountUser = accountReadCachedUser();
+  accountRender();
   await accountRefresh();
 }
 async function accountLogout() {
@@ -5089,7 +5130,7 @@ async function accountLogout() {
     return;
   }
   clearTimeout(accountSyncTimer); accountSyncTimer = null;
-  accountSetToken(''); accountUser = null; accountCloudRevision = null; accountRender(); accountClearSignedOutWorkspace();
+  accountSetToken(''); accountCacheUser(null); accountUser = null; accountCloudRevision = null; accountRender(); accountClearSignedOutWorkspace();
   accountSetSyncStatus('تم تسجيل الخروج. بيانات الحساب محفوظة في السحابة ويمكن استرجاعها عند الدخول مجدداً.');
   accountSetStatus('تم تسجيل الخروج. لم تُحذف بيانات الحساب السحابية.');
 }
@@ -6453,6 +6494,7 @@ async function handleGoogleCredentialResponse(response) {
     if (!result.token || !result.user?.email) throw new Error('استجابة خادم Google غير مكتملة.');
     accountSetToken(result.token);
     accountUser = result.user;
+    accountCacheUser(accountUser);
     accountRender();
     accountSetStatus('تم تسجيل الدخول عبر Google بنجاح.');
     toast('مرحباً بك! تم تسجيل الدخول عبر Google');
