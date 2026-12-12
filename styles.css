@@ -2365,6 +2365,42 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 
 
 
+/* Mobile browser focus/tap cleanup for sidebar navigation. */
+.sidebar .nav button,
+#mobileSheet button[data-page] {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.sidebar .nav button:focus,
+.sidebar .nav button:focus-visible,
+#mobileSheet button[data-page]:focus,
+#mobileSheet button[data-page]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.sidebar .nav button.active,
+.sidebar .nav button.active:focus,
+.sidebar .nav button.active:focus-visible {
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .16) !important;
+  outline: none !important;
+}
+.sidebar .nav button .ico .icon,
+.sidebar .nav button.active .ico .icon {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  stroke: currentColor;
+}
+.sidebar .nav button.active .ico {
+  color: #FFFFFF !important;
+}
+body[data-theme="dark"] .sidebar .nav button.active .ico {
+  color: var(--ink) !important;
+}
+
 /* Reliable selected state for sidebar navigation, including Profile and Documents. */
 .sidebar .nav button.active,
 #mobileSheet button[data-page].active {
