@@ -1,4 +1,4 @@
-name: Validate application, Worker and feature contracts
+name: Validate application, Worker and browser workflows
 
 on:
   push:
@@ -20,3 +20,9 @@ jobs:
         run: node --test tests/feature-contracts.test.mjs
       - name: Smoke-test production Worker health and URL safety
         run: node --test tests/worker-smoke.test.mjs
+      - name: Install browser test runtime
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Test mobile startup and profile navigation
+        run: node --test tests/browser-smoke.test.mjs
