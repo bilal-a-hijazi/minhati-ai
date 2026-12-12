@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const app = readFileSync('app.js', 'utf8') + '\n' + readFileSync('app-experience.js', 'utf8') + '\n' + readFileSync('app-extended.js', 'utf8');
 const html = readFileSync('index.html', 'utf8');
-const css = readFileSync('styles.css', 'utf8');
+const css = readFileSync('styles.css', 'utf8') + '\n' + readFileSync('styles-workspaces.css', 'utf8');
 
 test('eligibility URL is fetched through the Worker, not treated as decorative input', () => {
   assert.match(app, /async function fetchScholarshipPage\(url\)/);
