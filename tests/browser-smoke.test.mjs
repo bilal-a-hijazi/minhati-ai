@@ -11,7 +11,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
     const name = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-    if (!['index.html', 'app.js', 'app-experience.js', 'app-extended.js', 'europass-studio.js', 'startup-recovery.js', 'styles.css'].includes(name)) { res.writeHead(404).end(); return; }
+    if (!['index.html', 'app.js', 'app-experience.js', 'app-extended.js', 'europass-studio.js', 'startup-recovery.js', 'styles.css', 'styles-workspaces.css'].includes(name)) { res.writeHead(404).end(); return; }
     const body = await readFile(path.join(root, name));
     res.writeHead(200, { 'content-type': mime[path.extname(name)] || 'application/octet-stream' });
     res.end(body);
