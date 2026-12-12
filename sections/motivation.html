@@ -1,0 +1,105 @@
+<section class="section" id="motivation">
+<div class="card">
+<div class="section-kicker">DOCUMENT STUDIO · LETTERS</div>
+<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg>إنشاء الرسائل الأكاديمية والمهنية</h2>
+<p class="muted">اختر نوع الرسالة المناسب لهدفك، ثم أدخل معلوماتك ومتطلبات الجهة.</p>
+<div aria-label="اختر نوع الرسالة" class="cv-type-picker" role="group">
+<button aria-pressed="true" class="cv-type-btn active" data-letter-type="bachelor" data-click="setLetterType" data-args="[&quot;bachelor&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-grad-cap"></use></svg></span><div><b>رسالة الدافع</b><small>Motivation Letter · بكالوريوس</small></div></button>
+<button aria-pressed="false" class="cv-type-btn" data-letter-type="master" data-click="setLetterType" data-args="[&quot;master&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-book"></use></svg></span><div><b>بيان الغرض من الدراسة</b><small>Statement of Purpose · ماجستير</small></div></button>
+<button aria-pressed="false" class="cv-type-btn" data-letter-type="job" data-click="setLetterType" data-args="[&quot;job&quot;]" type="button"><span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-briefcase"></use></svg></span><div><b>خطاب التغطية</b><small>Cover Letter · وظائف</small></div></button>
+</div>
+<div class="document-builder-grid">
+<div class="document-input-pane">
+<input id="motType" type="hidden" value="bachelor"/>
+<div class="cv-mode-note" id="motModeNote">يركّز على دوافع دراسة البكالوريوس، والاستعداد الأكاديمي، والأنشطة، وسبب اختيار المنحة والتخصص.</div>
+<div class="cv-input-mode-tabs" role="tablist" aria-label="طريقة إدخال الرسالة">
+  <button type="button" class="cv-input-mode-btn active" id="motModeBtnStructured" data-click="setMotInputMode" data-args="[&quot;structured&quot;]" aria-selected="true">
+    <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg>
+    <span>إنشاء رسالة ببيانات منظمة</span>
+  </button>
+  <button type="button" class="cv-input-mode-btn" id="motModeBtnUpload" data-click="setMotInputMode" data-args="[&quot;upload&quot;]" aria-selected="false">
+    <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg>
+    <span>تطوير / تصحيح رسالة حالية</span>
+  </button>
+</div>
+
+<div class="cv-mode-panel active" id="motPanelStructured">
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span>بيانات الرسالة المنظمة</span></div>
+  <p class="muted">أجب باختصار وبحقائق واقعية فقط، وسيصوغ النظام الرسالة بأسلوب أكاديمي ومهني متماسك.</p>
+  <label for="motBackground">خلفيتك الأكاديمية أو المهنية وأبرز إنجازاتك</label>
+  <textarea id="motBackground" placeholder="اذكر دراستك، مشاريعك الحقيقية، أنشطتك، وما يثبت جاهزيتك للتخصص..." rows="3"></textarea>
+  <label for="motWhyProgram">لماذا هذا البرنامج / المنحة / الوظيفة تحديداً؟</label>
+  <textarea id="motWhyProgram" placeholder="مقررات محددة، بيئة الجامعة، مسار التخصص، أو سبب اختيار هذه الجهة..." rows="3"></textarea>
+  <label for="motGoals">أهدافك المستقبلية والأثر الذي تسعى لتحقيقه</label>
+  <textarea id="motGoals" placeholder="ماذا تريد أن تفعل بعد التخرج أو خلال العمل؟ وكيف ستربط دراستك بخطتك؟" rows="3"></textarea>
+</div>
+
+<div class="cv-mode-panel" id="motPanelUpload">
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg><span>رفع أو لصق رسالتك الحالية للتطوير والتصحيح</span></div>
+  <label>ارفع مسودتك أو رسالتك السابقة (PDF / DOCX / TXT)</label><input accept=".pdf,.docx,.txt" id="motFile" type="file"/>
+<div class="hint" id="motFileStatus">يمكنك أيضاً كتابة معلوماتك مباشرة في المربع أدناه.</div>
+<label>معلوماتك ومسودتك الأساسية</label><textarea id="motSource" placeholder="اكتب دوافعك وخلفيتك وأهدافك، أو الصق مسودتك السابقة..." rows="8"></textarea>
+</div>
+
+<div class="cv-scope-box">
+  <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>نطاق وإعدادات الرسالة</span></div>
+  <input id="motScope" type="hidden" value="opportunity"/>
+  <div class="cv-scope-tabs" role="tablist" aria-label="نطاق الرسالة">
+    <button type="button" class="cv-scope-btn" id="motScopeBtnGeneral" data-click="setMotScope" data-args="[&quot;general&quot;]" aria-selected="false">
+      <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-sparkles"></use></svg>
+      <span>رسالة عامة وشاملة</span>
+    </button>
+    <button type="button" class="cv-scope-btn active" id="motScopeBtnOpportunity" data-click="setMotScope" data-args="[&quot;opportunity&quot;]" aria-selected="true">
+      <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg>
+      <span>مخصصة لفرصة / منحة محددة</span>
+    </button>
+  </div>
+  <div class="row">
+    <div><label>لغة الرسالة</label><select id="motLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
+    <div><label>ملاحظات خاصة بالطلب (اختياري)</label><input id="motNotes" placeholder="نقاط تريد إبرازها"/></div>
+  </div>
+  <label for="motExtraInfo">شروط خاصة أو بيانات اختيارية إضافية (اختياري)</label>
+  <textarea id="motExtraInfo" placeholder="أضف أي شروط خاصة، تعليمات كتابة، أو بيانات اختيارية أخرى تريد تضمينها في الرسالة..." rows="2"></textarea>
+  <div class="cv-opp-details-box open" id="motOpportunityBox">
+    <div class="opp-import-strip">
+      <label for="motOppImport"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-download"></use></svg><span>استيراد من فرصك المسجلة</span></label>
+      <select id="motOppImport" onchange="importTrackedOppToStudio('mot', this.value)"><option value="">— اختر فرصة لتعبئة الحقول تلقائياً —</option></select>
+    </div>
+    <div class="row">
+      <div><label id="motTargetLabel">اسم المنحة أو البرنامج *</label><input id="motScholarship" placeholder="اسم المنحة أو برنامج البكالوريوس"/></div>
+      <div><label>الجامعة / التخصص (إن عُرف)</label><input id="motUniversity" placeholder="اسم الجامعة والتخصص"/></div>
+    </div>
+    <div class="row">
+      <div><label>الدولة</label><input id="motCountry" placeholder="مثال: تركيا"/></div>
+      <div><label>رابط الإعلان الرسمي (إن وجد)</label><input id="motOfficialUrl" placeholder="https://..."/></div>
+    </div>
+    <label>شروط المنحة / البرنامج / الوظيفة من المصدر الرسمي</label>
+    <textarea id="motRequirements" placeholder="الصق شروط القبول أو وصف البرنامج أو الوظيفة..." rows="4"></textarea>
+  </div>
+</div>
+
+<div class="toolbar studio-generate-bar"><button class="primary" id="motGenerate" data-click="generateSingle" data-args="[&quot;motivation&quot;]">أنشئ رسالة الدافع للبكالوريوس</button></div>
+</div>
+<div class="document-output-pane">
+<div class="output-pane-heading"><span class="output-kicker">LIVE LETTER WORKSPACE</span><h3>معاينة ومراجعة الرسالة</h3><p>راجع التدقيق الذكي وعدد الكلمات قبل التصدير إلى Word أو PDF.</p></div>
+<div class="audit-panel">
+<h3>التدقيق الذكي قبل التصدير</h3>
+<div class="audit-status" id="motResearch"><div class="hint">سيظهر هنا وضع التدقيق بعد إنشاء الرسالة.</div></div>
+<div class="audit-notes" id="motReview"></div>
+</div>
+<div class="result-head">
+<label for="motOutput" style="margin:0">الرسالة الناتجة</label>
+<span aria-live="polite" class="tag" id="motStats">عدد الكلمات: 0</span>
+</div>
+<textarea id="motOutput" placeholder="ستظهر الرسالة هنا..." rows="14"></textarea>
+<div class="toolbar">
+<button class="teal-btn" id="motPreviewBtn" data-click="toggleLetterPreview" data-args="[&quot;mot&quot;]" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-eye"></use></svg>معاينة رسالة الدافع</button>
+<button class="light" data-click="copyOutput" data-args="[&quot;motOutput&quot;]">نسخ الرسالة</button>
+<button class="primary" data-action="downloadMotDocx">Word</button>
+<button class="light" data-action="printMotLetter">PDF</button>
+</div>
+<div class="ats-preview-box" id="motLivePreview"></div>
+</div>
+</div>
+</div>
+</section>
