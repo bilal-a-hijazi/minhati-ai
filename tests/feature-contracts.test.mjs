@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const app = readFileSync('app.js', 'utf8') + '\n' + readFileSync('app-experience.js', 'utf8') + '\n' + readFileSync('app-extended.js', 'utf8');
-const html = readFileSync('index.html', 'utf8');
+const html = readFileSync('index.html', 'utf8') + '\n' + readFileSync('sections/dashboard.html', 'utf8') + '\n' + readFileSync('sections/opportunities.html', 'utf8') + '\n' + readFileSync('sections/search.html', 'utf8') + '\n' + readFileSync('sections/cv.html', 'utf8') + '\n' + readFileSync('sections/motivation.html', 'utf8') + '\n' + readFileSync('sections/recommendation.html', 'utf8') + '\n' + readFileSync('sections/interview.html', 'utf8') + '\n' + readFileSync('sections/profile.html', 'utf8') + '\n' + readFileSync('sections/quality.html', 'utf8') + '\n' + readFileSync('sections/command.html', 'utf8') + '\n' + readFileSync('sections/journey.html', 'utf8') + '\n' + readFileSync('sections/account.html', 'utf8');
 const css = readFileSync('styles.css', 'utf8') + '\n' + readFileSync('styles-workspaces.css', 'utf8');
 
 test('eligibility URL is fetched through the Worker, not treated as decorative input', () => {
