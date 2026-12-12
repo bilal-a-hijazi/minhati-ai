@@ -2935,9 +2935,10 @@ async function downloadLetterDocx(outputId, filename, languageId) {
 
 /* ---------- Eligibility Analysis ---------- */
 function saveAnalysisResult(rawText) {
-  try { const el = $('analysisResult').querySelector('.facts'); put('minhati_analysis_text_v1', typeof rawText === 'string' ? rawText : (el ? el.innerText : '')); } catch {}
+  try { const el = $('analysisResult').querySelector('.facts'); put('minhati_analysis_text_v1', typeof rawText === 'string' ? rawText : (el ? el.innerText : '')); if (lastEligibilitySource) put('minhati_analysis_source_v1', lastEligibilitySource); } catch {}
 }
 function restoreAnalysisResult() {
+  lastEligibilitySource = get('minhati_analysis_source_v1', null);
   const saved = get('minhati_analysis_text_v1', '');
   if (saved) $('analysisResult').innerHTML = '<div class="notice info">تحليل محفوظ؛ ليس قرار قبول رسمي.</div><div class="opp"><h3>نتيجة التحليل</h3><div class="facts">' + renderAiMarkdown(saved) + '</div><div class="toolbar"><button type="button" class="teal-btn" onclick="sendEligibilityToTracker()">مراجعة ونقل التحليل إلى متابعة الفرص</button><button type="button" class="light" onclick="printEligibilityReport()">تنزيل التحليل PDF</button></div></div>';
 }
@@ -3007,10 +3008,11 @@ function printEligibilityReport() {
   const p = profile();
   const report = $('analysisResult')?.querySelector('.facts')?.innerText?.trim() || get('minhati_analysis_text_v1', '');
   if (!report) { toast(isEn ? 'Run the analysis first.' : 'أنشئ تحليل الأهلية أولاً.'); return; }
-  const url = safeUrl($('scholarshipUrl')?.value?.trim() || '');
+  const savedSource = lastEligibilitySource || get('minhati_analysis_source_v1', null) || {};
+  const url = safeUrl($('scholarshipUrl')?.value?.trim() || savedSource.url || '');
   const requirements = $('scholarshipInput')?.value?.trim() || '';
-  const sourceTitle = lastEligibilitySource?.title || '';
-  const retrievedAt = lastEligibilitySource?.retrievedAt || '';
+  const sourceTitle = savedSource.title || '';
+  const retrievedAt = savedSource.retrievedAt || '';
   const pairs = [
     [isEn ? 'Name' : 'الاسم', p.name || p.fullName],
     [isEn ? 'Study / career track' : 'المسار', p.studyStage],
@@ -3065,6 +3067,7 @@ async function analyzeScholarship() {
       $('analysisResult').innerHTML = `<div class="empty">${isEn ? 'Reading the scholarship page...' : 'جارٍ فتح رابط المنحة واستخراج شروطها تلقائياً...'}</div>`;
       fetchedPage = await fetchScholarshipPage(url);
       lastEligibilitySource = { title: String(fetchedPage.title || ''), url: String(fetchedPage.url || url), retrievedAt: new Date().toISOString() };
+      put('minhati_analysis_source_v1', lastEligibilitySource);
       const fetchedText = [fetchedPage.title ? 'عنوان الإعلان: ' + fetchedPage.title : '', 'محتوى الصفحة المستخرج من المصدر: ' + fetchedPage.url, fetchedPage.text].filter(Boolean).join('\\n\\n');
       text = [text, fetchedText].filter(Boolean).join('\\n\\n---\\n\\n');
       $('scholarshipInput').value = text;
