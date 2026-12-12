@@ -1,0 +1,150 @@
+<section class="section" id="interview">
+<div class="tool-hero">
+<div class="eyebrow">INTERVIEW LAB · مختبر المقابلات (الدليل التنفيذي)</div>
+<h1>ادخل المقابلة وأنت تعرف قصتك ودليلك</h1>
+<p>المقابلة محادثة مهنية متكافئة وليست امتحاناً. درّب نفسك بصوت عالٍ على أول 90 ثانية، وجهّز قصص STAR وCARE والأسئلة الحساسة بدقة وصدق.</p>
+<div class="hero-chips"><span>الحاضر ← الماضي ← المستقبل (60–90 ثانية)</span><span>STAR + 5 متابعات</span><span>CARE</span><span>تنفس 4–6</span></div>
+</div>
+<!-- INTERVIEW LAB v2: real + mock modes -->
+<div class="card" id="ilabCard">
+<div class="section-kicker">مختبر الأسئلة · تدريب حقيقي وتجريبي</div>
+<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-mic"></use></svg>مختبر المقابلات: الأسئلة المتوقعة وتدريب بالأيام</h2>
+<p class="muted">اختر نوع التدريب، وأعطِ النظام شروط المنحة أو أهليتها، وسيبني لك أسئلة متوقعة مرتبة على أيام التحضير، ثم يقيّم إجاباتك سؤالاً بسؤال.</p>
+<div aria-label="نوع التدريب" class="ilab-modes" role="group">
+<button aria-pressed="true" class="ilab-mode active" id="ilabModeReal" data-click="ilabSetMode" data-args="[&quot;real&quot;]" type="button"><span class="mini-tint tint-blue"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-grad-cap"></use></svg></span><span class="ilab-mode-copy"><b class="inline-ico-title">مقابلة حقيقية (جاءني قبول/استدعاء)</b><small>اختر فرصة من متابعة الفرص وسيجهّز أسئلة مبنية على شروطها.</small></span></button>
+<button aria-pressed="false" class="ilab-mode" id="ilabModeMock" data-click="ilabSetMode" data-args="[&quot;mock&quot;]" type="button"><span class="mini-tint tint-amber"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-flask"></use></svg></span><span class="ilab-mode-copy"><b class="inline-ico-title">مقابلة تجريبية (تدريب مبكر)</b><small>أدخل شروط أي منحة يدوياً وتدرّب قبل المقابلة بأيام.</small></span></button>
+</div>
+<div id="ilabRealBox" style="margin-top:10px">
+<label for="ilabOpp">الفرصة من متابعة الفرص</label>
+<select id="ilabOpp" onchange="ilabPickOpp(this.value)"></select>
+</div>
+<div class="row">
+<div><label for="ilabType">نوع المقابلة</label><select id="ilabType"><option value="scholarship">منحة / قبول جامعي</option><option value="job">وظيفة</option><option value="internship">تدريب</option></select></div>
+<div><label for="ilabLang">لغة الأسئلة</label><select id="ilabLang"><option value="ar">العربية</option><option value="en">English</option></select></div>
+<div><label for="ilabDays">كم يوم باقي على المقابلة؟</label><select id="ilabDays"><option value="1">اليوم / غداً (1)</option><option value="3">3 أيام</option><option selected="" value="5">5 أيام</option><option value="10">10 أيام</option><option value="14">14 يوماً</option></select></div>
+</div>
+<label for="ilabTarget">اسم المنحة / الجهة</label>
+<input id="ilabTarget" placeholder="مثال: منحة DAAD، جامعة X، برنامج Y"/>
+<label for="ilabReq">شروط المنحة أو الأهلية (الصقها كما هي)</label>
+<textarea id="ilabReq" placeholder="الصق شروط التقديم، معايير الاختيار، التخصصات، وصف البرنامج... كلما كانت أدق كانت الأسئلة أقرب للواقع." rows="5"></textarea>
+<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input checked="" id="ilabUseSearch" style="width:auto" type="checkbox"/> ابحث في الويب عن أسئلة مقابلات هذه الجهة (قد يزيد المدة قليلاً)</label>
+<div class="toolbar">
+<button class="primary" id="ilabGen" data-click="ilabGenerate">ولّد الأسئلة وخطة التدريب</button>
+</div>
+<div aria-live="polite" class="hint" id="ilabStatus"></div>
+<div id="ilabPlan"></div>
+<div id="ilabHistory"></div>
+</div>
+<!-- NEW: 90-Second Voice Recording & Executive Guide Analyzer -->
+<div class="card">
+<div class="section-kicker">01 / اختبار أول 90 ثانية الصوتي</div>
+<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-mic"></use></svg>محلل الـ 90 ثانية الصوتي — سؤال «حدثنا عن نفسك»</h2>
+<p class="muted">سجّل إجابتك بصوتك مباشرة (بالعربية أو الإنجليزية) ليقيس النظام المدة المثالية (60–90 ثانية) ويحلّل التزامك بمعادلة الدليل التنفيذي: <b>الحاضر ← الماضي ← المستقبل</b> وخلوّها من الكليشيهات والأخطاء الثلاثة الشائعة.</p>
+<div class="voice-studio">
+<div class="voice-header">
+<div class="voice-timer-wrap" style="justify-content:space-between">
+<div style="display:flex;align-items:center;gap:8px">
+<span class="rec-dot" id="voiceRecDot"></span>
+<span class="voice-timer" id="voiceTimer">00:00</span>
+<span class="muted">/ 01:30</span>
+</div>
+<span class="tag voice-diag" id="voiceDiagBadge">جاهز للتفريغ</span>
+</div>
+<div class="voice-controls-row">
+<select aria-label="لغة التفريغ الصوتي" id="voiceLang">
+<option selected="" value="ar-PS">العربية (فلسطين / الشام)</option>
+<option value="ar-SA">العربية (الفصحى / السعودية)</option>
+<option value="en-US">English (US)</option>
+<option value="en-GB">English (UK)</option>
+</select>
+<button class="primary" id="voiceStartBtn" data-click="startVoicePitch" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-mic"></use></svg>ابدأ التفريغ المباشر</button>
+<button class="danger-btn" disabled="" id="voiceStopBtn" data-click="stopVoicePitch" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-stop"></use></svg>إيقاف وتثبيت النص</button>
+<button class="teal-btn" id="voiceAudioRecBtn" data-click="toggleAudioOnlyRec" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-volume"></use></svg>تسجيل صوتي للاستماع</button>
+<button class="light" data-click="resetVoicePitch" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-refresh"></use></svg>تصفير</button>
+</div>
+</div>
+<div aria-label="مؤشر الزمن نحو 90 ثانية" class="voice-progress">
+<div class="voice-progress-zone" title="النطاق المثالي: 60–90 ثانية"></div>
+<div class="voice-progress-fill" id="voiceProgressFill"></div>
+</div>
+<div class="voice-metrics" id="voiceMetrics">
+<span class="tag" id="voiceDurationTag">المدة: 0 ثانية (الهدف 60–90)</span>
+<span class="tag" id="voiceWordsTag">الكلمات: 0</span>
+<span class="tag" id="voicePaceTag">الإيقاع: —</span>
+</div>
+<div aria-live="polite" class="notice info" id="voiceSupportNotice" style="margin-bottom:10px">اضغط «ابدأ التفريغ المباشر» وتكلم فوراً — سيتحول كلامك إلى نص حيّ لحظة بلحظة. يُنصح بالانتهاء بين الثانية 60 و90 وفق معادلة: الحاضر ← الماضي ← المستقبل.</div>
+<div aria-live="polite" class="voice-interim-box" id="voiceInterimBox"></div>
+<div class="voice-audio-wrap" id="voiceAudioWrap">
+<label style="margin-top:6px">استمع لتسجيلك الصوتي لتقييم نبرتك وسرعتك:</label>
+<audio controls="" id="voiceAudioPlayer"></audio>
+</div>
+<label for="voiceTranscript">نص إجابتك المُفرّغ مباشرة (قابل للتعديل أو الإملاء عبر ميكروفون لوحة المفاتيح)</label>
+<textarea id="voiceTranscript" oninput="updateVoiceLiveMetrics()" placeholder="سيُكتب كلامك هنا مباشرة أثناء التحدث... واضغط هنا واستخدم زر الميكروفون في لوحة مفاتيح هاتفك (Gboard) للتفريغ الفوري، ثم اضغط تحليل." rows="6"></textarea>
+<div class="toolbar">
+<button class="teal-btn" data-click="runLocalPitchCheck" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-zap"></use></svg>فحص فوري (بدون إنترنت)</button>
+<button class="primary" id="voiceAnalyzeBtn" data-click="analyzeVoicePitchAI" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-sparkles"></use></svg>تحليل شامل بالذكاء الاصطناعي (وفق الدليل)</button>
+<button class="light" data-click="copyOutput" data-args="[&quot;voiceTranscript&quot;]" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-copy"></use></svg>نسخ النص</button>
+</div>
+<div id="voiceLocalFeedback" style="margin-top:12px"></div>
+<div class="voice-result-box" id="voiceAiFeedback" style="display:none"></div>
+</div>
+</div>
+<div class="card">
+<div class="section-kicker">02 / إعداد خطة المقابلة الكاملة</div>
+<h2>حدّد المقابلة وقصصك الحقيقية</h2>
+<div class="row">
+<div><label for="intType">نوع المقابلة</label><select id="intType"><option value="scholarship">منحة / قبول جامعي</option><option value="job">وظيفة</option><option value="internship">تدريب</option></select></div>
+<div><label for="intLanguage">لغة الإجابة</label><select id="intLanguage"><option value="ar">العربية</option><option value="en">English</option></select></div>
+</div>
+<label for="intTarget">اسم الجهة والبرنامج / الوظيفة</label><input id="intTarget" placeholder="اسم الجامعة أو الشركة والفرصة"/>
+<label for="intDescription">وصف الفرصة ومتطلباتها (الكلمات المكررة هي جوهر اهتمام اللجنة)</label><textarea id="intDescription" placeholder="الصق وصف البرنامج أو الإعلان أو أهم متطلباته..." rows="4"></textarea>
+<label for="intStories">قصصك وتجاربك الحقيقية (مشاريع، دراسة، تطوع، تحديات، ظروف)</label><textarea id="intStories" placeholder="اكتب ما فعلته أنت تحديداً، حجم الفريق، الصعوبات، النتائج، وما تعلمته..." rows="6"></textarea>
+
+<div class="toolbar interview-section-actions">
+<button type="button" class="light" onclick="document.getElementById('starStoryBuilder').scrollIntoView({behavior:'smooth',block:'center'})">انتقل إلى أداة بناء قصص STAR ←</button>
+</div>
+<div class="notice info" style="margin-top:10px">قاعدة الدليل التنفيذي: لا تذكر إنجازاً أو رقماً أو مستوى لغة لا تستطيع شرحه بثقة لمدة دقيقتين. الفجوة الناتجة عن الحرب ليست فجوة تحتاج تبريرًا — تُذكر في جملة واقعية ثم تنتقل لجاهزيتك الحالية.</div>
+<button class="primary" id="intGenerate" data-click="generateInterviewPrep">إنشاء خطة المقابلة بالذكاء الاصطناعي</button>
+<div aria-live="polite" class="hint" id="intStatus"></div>
+</div>
+<div class="card cmd-star-builder" id="starStoryBuilder" style="margin-top:14px">
+ <div class="section-kicker">أداة تطبيقية · STAR STORY BANK</div>
+ <h3>ابنِ قصة مقابلة من تجربتك الحقيقية</h3>
+ <p class="muted">أدخل ما حدث فعلاً. سيعيد المساعد تنظيمه إلى موقف ومهمة وإجراء ونتيجة، دون اختراع إنجازات أو أرقام.</p>
+ <div class="app-grid">
+  <div class="app-field"><label for="starSituation">الموقف والسياق</label><textarea id="starSituation" rows="2" maxlength="1200" placeholder="متى وأين حدث ذلك؟"></textarea></div>
+  <div class="app-field"><label for="starTask">المهمة أو الهدف</label><textarea id="starTask" rows="2" maxlength="1200" placeholder="ما الهدف أو المسؤولية التي كانت عليك؟"></textarea></div>
+  <div class="app-field full"><label for="starAction">الإجراء الذي قمت به أنت</label><textarea id="starAction" rows="3" maxlength="1800" placeholder="ما الخطوات التي قمت بها بنفسك؟ وكيف تعاملت مع الفريق أو التحدي؟"></textarea></div>
+  <div class="app-field"><label for="starResult">النتيجة والدليل</label><textarea id="starResult" rows="2" maxlength="1200" placeholder="ما الذي تغير؟ اذكر دليلاً أو نتيجة واقعية، أو قل إن النتيجة غير قابلة للقياس."></textarea></div>
+  <div class="app-field"><label for="starLearning">ما تعلمته</label><textarea id="starLearning" rows="2" maxlength="1000" placeholder="ما الذي ستفعله بشكل أفضل في المرة القادمة؟"></textarea></div>
+  <div class="app-field"><label for="starRole">الدور الأقرب لتجربتك</label><select id="starRole"><option value="مساهم">مساهم في تنفيذ العمل</option><option value="متعاون / منسق">متعاون أو منسق</option><option value="متواصل">متواصل بين أعضاء الفريق</option><option value="صاحب رأي بنّاء">صاحب رأي بنّاء أو معارض باحترام</option></select></div>
+ </div>
+ <div class="toolbar"><button class="primary" id="starGenerate" data-click="generateSTARStory">صياغة القصة بطريقة STAR</button><button class="light" data-click="appendSTARStory">إضافة القصة إلى تحضير المقابلة</button></div>
+ <div id="starStoryStatus" class="hint" aria-live="polite"></div>
+ <div id="starStoryPreview" class="ai-output-preview"><div class="empty">ستظهر قصتك هنا بعد الصياغة.</div></div>
+ <textarea id="starStoryOutput" rows="9" hidden></textarea>
+</div>
+
+<div class="card">
+<div class="section-kicker">03 / المخرجات</div>
+<div class="result-head"><h2>خطة الاستعداد وإجاباتك</h2><button class="light" data-click="copyOutput" data-args="[&quot;intOutput&quot;]">نسخ الخطة</button></div>
+<div aria-live="polite" class="ai-output-preview" id="intOutputPreview"><div class="empty">ستظهر الخطة هنا بتنسيق واضح بعد إنشائها.</div></div><details class="ai-raw-source"><summary>عرض النص الخام للتحرير والنسخ</summary><textarea id="intOutput" placeholder="ستظهر هنا خطة المقابلة، وإجابة أول 90 ثانية، وقصص STAR مع أسئلة المتابعة الخمسة، وإجابات CARE، والأسئلة المفصلية، وأسئلة ذكية تطرحها على اللجنة..." rows="16"></textarea></details>
+<div class="toolbar">
+<button class="light" data-click="saveToolOutput" data-args="[&quot;interview&quot;, &quot;intOutput&quot;]">حفظ الخطة</button>
+<button class="primary" data-click="exportTextPDF" data-args="[&quot;intOutput&quot;, &quot;خطة الاستعداد للمقابلة&quot;, &quot;منحتي AI · دليل الاستعداد الشخصي&quot;]">تصدير خطة PDF</button>
+</div>
+</div>
+<div class="card">
+<div class="section-kicker">04 / قائمة التحقق التنفيذية (محفوظة تلقائياً)</div>
+<h2>قبل المقابلة، أثناءها، وبعدها</h2>
+<div class="checklist" id="interviewChecks">
+<label><input data-chk="int_1" type="checkbox"/> راجعت المصادر الـ 5 عن الجهة (الإعلان، من نحن والأخبار، LinkedIn، التقرير السنوي، صفحة البرنامج).</label>
+<label><input data-chk="int_2" type="checkbox"/> جهزت إجابة «حدثنا عن نفسك» (60–90 ثانية: الحاضر ← الماضي ← المستقبل) واختبرتها صوتياً.</label>
+<label><input data-chk="int_3" type="checkbox"/> جهزت قصتي STAR للأسئلة السلوكية وتدربت على أسئلة المتابعة الخمسة لكل قصة.</label>
+<label><input data-chk="int_4" type="checkbox"/> جهزت إجابة CARE للأسئلة الظرفية، وإجابات «لماذا نحن؟» و«نقطة القوة والضعف» بصدق.</label>
+<label><input data-chk="int_5" type="checkbox"/> ضبطت بروتوكول الأونلاين: كاميرا بمستوى العين، إضاءة أمامية، باقة احتياطية، وكلمات مفتاحية بجانب الكاميرا (دون قراءة نص كامل).</label>
+<label><input data-chk="int_6" type="checkbox"/> طبّقت تنفس (شهيق 4 / زفير 6)، توقف 1–2 ثانية بعد كل سؤال، وجهزت 5 أسئلة نوعية للجنة (دون سؤال الراتب بالمقابلة الأولى).</label>
+<label><input data-chk="int_7" type="checkbox"/> أرسلت بريد شكر قصيراً خلال 24 ساعة بعد المقابلة يؤكد الاهتمام ونقطة قوة ناقشتموها.</label>
+</div>
+</div>
+</section>
