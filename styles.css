@@ -2364,6 +2364,30 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 }
 
 
+
+/* Reliable selected state for sidebar navigation, including Profile and Documents. */
+.sidebar .nav button.active,
+#mobileSheet button[data-page].active {
+  background: var(--navy) !important;
+  color: #FFFFFF !important;
+  font-weight: 750 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .16) !important;
+  border-color: transparent !important;
+}
+.sidebar .nav button.active .nav-label { color: #FFFFFF !important; }
+.sidebar .nav button.active .ico {
+  background: var(--nav-group-accent, var(--navy)) !important;
+  color: #FFFFFF !important;
+}
+body[data-theme="dark"] .sidebar .nav button.active,
+body[data-theme="dark"] #mobileSheet button[data-page].active {
+  background: var(--surface-alt) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .28) !important;
+}
+body[data-theme="dark"] .sidebar .nav button.active .nav-label { color: var(--ink) !important; }
+
 /* Unified sidebar palette: each navigation group owns one accent across labels, icons, hover and active states. */
 .sidebar-scroll > .nav-group:nth-child(1) { --nav-group-accent: #0F766E; }
 .sidebar-scroll > .nav-group:nth-child(2) { --nav-group-accent: #2563EB; }
