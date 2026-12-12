@@ -1,0 +1,90 @@
+<section class="section" id="search">
+<div class="card">
+<div class="section-kicker">GLOBAL MULTILINGUAL SEARCH</div>
+<h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg>محرك البحث العالمي</h2>
+<p class="muted">اختر نمط البحث من الأعلى لتتحدث الحقول والأزرار تلقائياً حسب ما تريد: بحث عالمي مفتوح، أو من ملفك الشخصي، أو بفلاتر مخصصة، أو ضمن مصادرك فقط.</p>
+
+<input id="searchModeInput" type="hidden" value="global"/>
+<input id="searchScope" type="hidden" value="all"/>
+
+<div aria-label="اختر نمط البحث" class="search-mode-picker" role="tablist">
+  <button aria-selected="true" class="search-mode-btn active" data-search-mode="global" data-click="setSearchMode" data-args="[&quot;global&quot;]" role="tab" type="button">
+    <span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-globe"></use></svg></span>
+    <div><b>بحث عالمي مفتوح</b><small>بعبارة البحث فقط</small></div>
+  </button>
+  <button aria-selected="false" class="search-mode-btn" data-search-mode="profile" data-click="setSearchMode" data-args="[&quot;profile&quot;]" role="tab" type="button">
+    <span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-user"></use></svg></span>
+    <div><b>حسب ملفي الشخصي</b><small>من بياناتك الأكاديمية</small></div>
+  </button>
+  <button aria-selected="false" class="search-mode-btn" data-search-mode="filters" data-click="setSearchMode" data-args="[&quot;filters&quot;]" role="tab" type="button">
+    <span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-search"></use></svg></span>
+    <div><b>حسب الاختيارات</b><small>الدولة والجنسية والمرحلة</small></div>
+  </button>
+  <button aria-selected="false" class="search-mode-btn" data-search-mode="sources" data-click="setSearchMode" data-args="[&quot;sources&quot;]" role="tab" type="button">
+    <span class="picker-ico"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-bookmark"></use></svg></span>
+    <div><b>ضمن مصادري</b><small>المواقع المضافة فقط</small></div>
+  </button>
+</div>
+
+<div class="search-mode-note" id="searchModeNote">يبحث في الويب العالمي المفتوح باستخدام عبارة البحث فقط، دون خلطها ببيانات ملفك الشخصي أو فلاتر أخرى.</div>
+
+<!-- Dynamic Context Preview: Profile Mode -->
+<div class="search-context-box" id="searchProfilePreview" style="display:none"></div>
+
+<!-- Dynamic Context Preview: Sources Mode -->
+<div class="search-context-box" id="searchSourcesPreview" style="display:none"></div>
+
+<!-- Smart Combine Option: Match My Academic Profile inside My Trusted Sources -->
+<label class="search-combine-card" id="searchCombineWrap" style="display:none">
+  <input id="searchCombineToggle" onchange="toggleSearchCombine()" type="checkbox"/>
+  <span class="search-combine-copy">
+    <b id="searchCombineTitle">مطابقة البحث داخل مصادري مع ملفي الأكاديمي</b>
+    <small id="searchCombineSub">يفحص الفرص داخل مصادرك المضافة بما يناسب مرحلتك وتخصصك وجنسيتك والتمويل المطلوب.</small>
+  </span>
+  <span class="tag good" id="searchCombineBadge" style="display:none">مفعّل</span>
+</label>
+
+<div id="searchQueryWrap">
+  <label for="query" id="searchQueryLabel">عبارة البحث العالمي</label>
+  <input id="query" placeholder="مثال: منح بكالوريوس ممولة بالكامل في هندسة البرمجيات" onkeydown="if(event.key==='Enter'){event.preventDefault();runSearch();}"/>
+</div>
+
+<div class="search-quick-chips" id="searchQuickChipsWrap" role="group" aria-label="اقتراحات بحث سريعة">
+  <button type="button" class="search-chip" data-click="applySearchChip" data-args="[&quot;منح بكالوريوس ممولة بالكامل&quot;]"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg><span>بكالوريوس ممول بالكامل</span></button>
+  <button type="button" class="search-chip" data-click="applySearchChip" data-args="[&quot;منح دراسية تشمل سنة تحضيرية للغة&quot;]"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg><span>تشمل سنة تحضيرية</span></button>
+  <button type="button" class="search-chip" data-click="applySearchChip" data-args="[&quot;منح ماجستير ممولة بالكامل في أوروبا&quot;]"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg><span>ماجستير أوروبا</span></button>
+  <button type="button" class="search-chip" data-click="applySearchChip" data-args="[&quot;فرص تدريب أو وظائف عن بُعد للخريجين&quot;]"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg><span>تدريب ووظائف</span></button>
+</div>
+
+<div class="row" id="searchFiltersGrid">
+  <div id="searchFilterNatWrap" style="display:none"><label>جنسية الطالب / المتقدم</label><div class="country-picker"><input aria-label="جنسية الطالب" autocomplete="off" id="applicantNationality" placeholder="اكتب أو اختر الجنسية — اختياري"/><button aria-expanded="false" aria-label="عرض قائمة الجنسيات" class="country-toggle" data-click="toggleCountryMenu" data-args="[&quot;applicantNationality&quot;]" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div aria-label="قائمة الجنسيات" class="country-options" id="applicantNationalityOptions" role="listbox"></div></div><small class="hint">ابدأ بكتابة اسم الجنسية، وستظهر لك الاقتراحات لتختار منها.</small></div>
+  <div id="searchFilterCountryWrap" style="display:none"><label>دولة الدراسة المستهدفة</label><div class="country-picker"><input aria-label="دولة الدراسة" autocomplete="off" id="country" placeholder="اختر دولة أو اتركه للبحث في العالم كله"/><button aria-expanded="false" aria-label="عرض قائمة الدول" class="country-toggle" data-click="toggleCountryMenu" data-args="[&quot;country&quot;]" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div aria-label="قائمة دول الدراسة" class="country-options" id="countryOptions" role="listbox"></div></div></div>
+  <div id="searchFilterStageWrap" style="display:none"><label for="searchStage">المرحلة / نوع الفرصة</label><select id="searchStage"><option value="">الكل</option><option value="bachelor">بكالوريوس (Bachelor)</option><option value="master">ماجستير (Master)</option><option value="phd">دكتوراه (PhD)</option><option value="job">وظيفة (Job)</option><option value="internship">تدريب (Internship)</option></select></div>
+  <div id="searchGlobalStageWrap" style="display:none"><label for="searchGlobalStage">المرحلة المستهدفة</label><select id="searchGlobalStage"><option value="">جميع المراحل</option><option value="bachelor">بكالوريوس (Bachelor)</option><option value="master">ماجستير (Master)</option><option value="job">الوظائف (Jobs)</option></select><small class="hint">ستُعرض الفرص المطابقة للمرحلة المختارة فقط.</small></div>
+  <div id="searchAvailabilityWrap"><label for="searchAvailability">حالة فتح التقديم</label><select id="searchAvailability"><option value="open" selected>منح مفتوحة حالياً</option><option value="upcoming">منح ستُفتح لاحقاً</option></select><small class="hint">يعرض هذا التصنيف الفرص بحسب تاريخ بدء التقديم وآخر موعد، ويستبعد الفرص المنتهية.</small></div>
+  <div id="searchFilterLangWrap"><label for="searchLang">لغة عبارة البحث</label><select id="searchLang"><option selected="" value="ar">العربية</option><option value="en">English</option></select></div>
+  <div id="searchFilterFreshWrap"><label for="freshness">حداثة النتائج</label><select id="freshness"><option value="">كل النتائج</option><option value="pw">آخر 7 أيام</option><option value="pm">آخر 31 يوماً</option><option value="py">آخر سنة</option></select></div>
+</div>
+
+<div class="notice info" style="margin-top:12px"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-globe"></use></svg> البحث يشمل جميع اللغات المتاحة على الويب ولا يستبعد الإعلانات غير العربية.</div>
+
+<div class="search-action-bar">
+  <button class="primary" id="searchBtn" data-click="runSearch" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-globe"></use></svg><span>ابحث عالمياً</span></button>
+  <button type="button" class="light" id="searchClearBtn" data-click="clearSearchFilters"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-refresh"></use></svg><span>مسح الحقول</span></button>
+</div>
+<div class="hint" id="searchStatus">ستظهر الفرص الفعلية هنا مع ملخصاتها وروابط مصادرها الرسمية.</div>
+</div>
+
+<div class="card">
+<div class="result-head">
+  <h2>نتائج البحث</h2>
+  <div class="search-res-badges">
+    <span class="tag" id="searchModeBadge" style="display:none"></span>
+    <span class="tag good" id="searchResultCountBadge" style="display:none">0 نتيجة</span>
+  </div>
+</div>
+<div class="grid2" id="searchResults"><div class="empty">ستظهر هنا الفرص التي يعثر عليها البحث مع خيارات الحفظ والمتابعة والتحليل.</div></div>
+<div class="hint" id="searchSources" style="margin-top:12px"></div>
+<div id="searchAttribution" style="margin-top:12px"></div>
+</div>
+</section>
