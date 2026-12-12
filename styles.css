@@ -2226,3 +2226,81 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
+
+
+/* Professional Email Studio — additive styles, reuses existing theme tokens */
+.professional-email-builder { margin-top: 16px; border: 1px solid var(--line); }
+.professional-email-builder > h3 { margin: 4px 0 8px; }
+.professional-email-builder .app-grid { margin-top: 14px; }
+.professional-email-builder .app-field textarea,
+.professional-email-builder .app-field input,
+.professional-email-builder .app-field select { width: 100%; }
+.professional-email-result { margin-top: 14px; }
+.professional-email-preview {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
+  color: var(--ink);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.professional-email-preview h1,
+.professional-email-preview h2,
+.professional-email-preview h3 { margin: 12px 0 7px; color: var(--ink); }
+.professional-email-preview p { margin: 7px 0; }
+@media (max-width: 640px) {
+  .professional-email-builder { padding: 14px; }
+  .professional-email-preview { padding: 12px; }
+}
+
+
+/* Weekly focus planner — additive, existing task storage remains authoritative */
+.cmd-weekly-planner { margin:14px 0; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-alt); }
+.cmd-weekly-planner h5 { margin:0 0 7px; }
+.cmd-week-summary { display:flex; flex-wrap:wrap; gap:14px; margin:10px 0; font-size:.88rem; }
+.cmd-week-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; }
+.cmd-week-day { min-width:0; padding:9px 7px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:.78rem; }
+.cmd-week-day > b { display:block; margin-bottom:7px; }
+.cmd-week-day > b small { display:block; color:var(--muted); font-weight:400; }
+.cmd-week-item { margin:5px 0; padding:5px; border-radius:6px; background:var(--surface-alt); overflow-wrap:anywhere; }
+.cmd-week-item.is-done { opacity:.55; text-decoration:line-through; }
+.cmd-top-three { padding-inline-start:22px; }
+.cmd-top-three li { margin:7px 0; }
+.cmd-top-three small { display:block; color:var(--muted); }
+@media(max-width:760px){.cmd-week-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.cmd-week-day:first-child{grid-column:span 2;}}
+
+
+/* Six-point opportunity preflight */
+.cmd-preflight { margin:14px 0; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-alt); }
+.cmd-preflight h5 { margin:0 0 6px; }
+.cmd-preflight .app-field select,.cmd-preflight .app-field textarea { width:100%; }
+
+
+/* STAR story builder and funding route explorer */
+.cmd-star-builder{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-alt)}
+.cmd-star-builder h3,.cmd-funding-explorer h4{margin:4px 0 8px}
+.cmd-star-builder .app-field textarea{width:100%;resize:vertical}
+.cmd-funding-explorer{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-alt)}
+.cmd-funding-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.cmd-funding-grid article{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.cmd-funding-grid article:last-child{grid-column:1/-1}
+.cmd-funding-grid p{margin:7px 0;font-size:.9rem}
+.cmd-funding-grid small{color:var(--muted)}
+.cmd-funding-check{padding:12px;border-radius:10px;background:var(--surface)}
+.cmd-funding-check ul{margin:8px 0;padding-inline-start:22px}
+.cmd-funding-check li{margin:6px 0}
+@media(max-width:650px){.cmd-funding-grid{grid-template-columns:1fr}.cmd-funding-grid article:last-child{grid-column:auto}}
+
+
+/* Evidence-based CV writing guide */
+.cv-evidence-guide{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface-alt)}
+.cv-evidence-guide h3{margin:4px 0 8px}
+.cv-evidence-formula{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+.cv-evidence-formula b{padding:7px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:.86rem}
+.cv-evidence-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cv-evidence-examples>div{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.cv-evidence-examples p{margin:6px 0 0}
+.cv-evidence-guide ul{padding-inline-start:22px}
+.cv-evidence-guide li{margin:6px 0}
+@media(max-width:650px){.cv-evidence-examples{grid-template-columns:1fr}}
