@@ -2304,3 +2304,61 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 .cv-evidence-guide ul{padding-inline-start:22px}
 .cv-evidence-guide li{margin:6px 0}
 @media(max-width:650px){.cv-evidence-examples{grid-template-columns:1fr}}
+
+
+/* Minhati journey workspace visual refinement */
+#command .cmd-stage-nav{
+  position:sticky;top:8px;z-index:8;display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  margin:16px 0 24px;padding:9px;
+  border:1px solid var(--line);border-radius:16px;
+  background:var(--surface-glass,rgba(255,255,255,.92));
+  box-shadow:var(--shadow-sm,0 6px 20px rgba(15,23,42,.06));
+  backdrop-filter:blur(14px)
+}
+#command .cmd-stage-nav a{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;padding:8px 10px;border:1px solid transparent;
+  border-radius:11px;color:var(--ink-soft);text-decoration:none;
+  font-size:12px;transition:background .2s,border-color .2s,transform .2s
+}
+#command .cmd-stage-nav a span{
+  display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;
+  border-radius:8px;background:var(--surface-alt);color:var(--brand,#0f766e);
+  font-size:10px;font-weight:800
+}
+#command .cmd-stage-nav a:hover,#command .cmd-stage-nav a:focus-visible{
+  background:var(--surface-alt);border-color:var(--line-strong);transform:translateY(-1px)
+}
+#command .cmd-section-heading{
+  scroll-margin-top:90px;align-items:center;gap:12px;
+  margin:30px 0 15px;padding:13px 15px;
+  border:1px solid var(--line);border-radius:15px;
+  background:linear-gradient(110deg,var(--surface),var(--surface-alt));
+}
+#command .cmd-section-heading>span{width:38px;height:38px;flex-basis:38px;border-radius:12px}
+#command .cmd-section-heading h3{font-size:17px;letter-spacing:-.2px}
+#command .cmd-section-heading p{font-size:12px;line-height:1.7}
+#command .cmd-workspace,#command .cmd-tool-card,#command .cmd-support-card{
+  border-radius:16px;box-shadow:var(--shadow-xs,0 2px 8px rgba(15,23,42,.035));
+  transition:border-color .2s,box-shadow .2s,transform .2s
+}
+#command .cmd-tool-card:hover,#command .cmd-support-card:hover{
+  border-color:var(--line-strong);box-shadow:var(--shadow-sm,0 7px 22px rgba(15,23,42,.07))
+}
+#command .cmd-overview{gap:10px;margin-bottom:8px}
+#command .cmd-stat{border-radius:14px;padding:12px 13px}
+#command .cmd-funding-explorer{padding:17px;border-radius:16px}
+#command .cmd-funding-grid{gap:10px}
+#command .cmd-funding-grid article{border-radius:13px;padding:14px}
+@media(max-width:700px){
+  #command .cmd-stage-nav{top:4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0 19px;padding:7px}
+  #command .cmd-stage-nav a{justify-content:flex-start;min-height:40px;padding:7px 9px;font-size:11px}
+  #command .cmd-section-heading{margin:22px 0 11px;padding:11px 12px;scroll-margin-top:105px}
+  #command .cmd-section-heading h3{font-size:15px}
+  #command .cmd-section-heading p{font-size:11px}
+  #command .cmd-workspace,#command .cmd-tool-card,#command .cmd-support-card{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #command .cmd-stage-nav a,#command .cmd-tool-card,#command .cmd-support-card{transition:none}
+}
