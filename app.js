@@ -3199,6 +3199,29 @@ function saveToolOutput(kind, id) {
   put('minhati_tool_' + kind + '_v1', { value, savedAt: new Date().toISOString() });
   toast('تم الحفظ بنجاح');
 }
+let minhatiSTARStoryDraft = '';
+async function generateSTARStory(){
+ const val=id=>($(id)?.value||'').trim();
+ const fields={situation:val('starSituation'),task:val('starTask'),action:val('starAction'),result:val('starResult'),learning:val('starLearning'),role:val('starRole')};
+ if(!fields.situation||!fields.task||!fields.action){toast('أكمل الموقف والمهمة والإجراء أولاً.');return;}
+ const btn=$('starGenerate'),status=$('starStoryStatus'),preview=$('starStoryPreview'),out=$('starStoryOutput');
+ btn.disabled=true;status.textContent='يجري تنظيم تجربتك دون إضافة وقائع جديدة...';
+ try{
+  const prompt='حوّل التجربة الحقيقية التالية إلى إجابة مقابلة بمنهجية STAR باللغة العربية. حافظ على الحقائق كما هي، ولا تخترع أرقاماً أو نتائج أو مسؤوليات. إذا كانت النتيجة غير محددة فصرّح بذلك واقترح سؤالاً يستكملها بدلاً من التخمين. أبرز فعل المستخدم الفردي مع احترام دور الفريق. أخرج: عنواناً، Situation، Task، Action، Result، Learning، ثم نسخة شفوية من 60–90 ثانية، وثلاثة أسئلة متابعة مع نقاط إجابة لا تتجاوز المعلومات المدخلة. الدور: '+fields.role+'\nالبيانات: '+JSON.stringify(fields);
+  minhatiSTARStoryDraft=await aiCall([{role:'system',content:'أنت مدرب مقابلات يلتزم بالصدق ولا يختلق إنجازات.'},{role:'user',content:prompt}],0.2);
+  out.value=minhatiSTARStoryDraft;preview.innerHTML=renderAiMarkdown(minhatiSTARStoryDraft);status.textContent='تمت صياغة القصة. راجعها وتأكد من دقتها قبل استخدامها.';
+ }catch(e){status.textContent='تعذر إنشاء القصة: '+e.message;toast(e.message)}
+ finally{btn.disabled=false}
+}
+function appendSTARStory(){
+ const story=($('starStoryOutput')?.value||'').trim();
+ if(!story){toast('أنشئ القصة أولاً.');return;}
+ const target=$('intStories');if(!target){toast('حقل قصص المقابلة غير متاح.');return;}
+ target.value=(target.value.trim()?target.value.trim()+'\n\n--- قصة STAR جديدة ---\n':'')+story;
+ target.dispatchEvent(new Event('input',{bubbles:true}));
+ target.focus();toast('أُضيفت القصة إلى مدخلات تحضير المقابلة. راجعها قبل إنشاء الخطة.');
+}
+
 async function generateInterviewPrep() {
   if (typeof guardField === 'function') {
     if (!guardField('intTarget', { fieldAr: 'اسم الجهة والبرنامج / الوظيفة', fieldEn: 'Organization & Role', minChars: 2, allowShortEntity: true })) return;
@@ -4490,6 +4513,7 @@ function commandRefresh(){
  if($('cmdTaskCount'))$('cmdTaskCount').textContent=open;
  if($('cmdMatchCount')&&$('cmdMatches')){const scores=opps.map(o=>Number(o.matchScore)).filter(Number.isFinite);$('cmdMatchCount').textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+'%':'—';}
  ['cmdTaskOpp','cmdVerifyOpp'].forEach(id=>{if($(id)){const old=$(id).value;$(id).innerHTML='<option value="">اختر فرصة</option>'+cmdOpportunityOptions();if(opps.some(o=>String(o.id)===old))$(id).value=old;}});
+ commandLoadVerification();
  if($('cmdComparePick'))$('cmdComparePick').innerHTML=opps.length?opps.map(o=>`<label><input type="checkbox" value="${cmdEsc(o.id)}" class="cmd-compare-check"> ${cmdEsc(o.name||'فرصة بلا اسم')}</label>`).join(''):'<div class="empty">لا توجد فرص محفوظة بعد.</div>';
  appRefreshOptions();
  if(!appCurrentId())appChecklistRender();
@@ -4507,10 +4531,34 @@ function commandScore(o,p){let score=0, checks=0, details=[];const add=(label,ok
  return {score:Math.round(score/checks*100),details};}
 function commandMatchAll(){const a=getOpportunities(),p=commandProfile();if(!a.length){$('cmdMatches').innerHTML='<div class="empty">أضف فرصاً أولاً من متابعة الفرص.</div>';return;}const scored=a.map(o=>({...o,...commandScore(o,p)})).sort((x,y)=>y.score-x.score);scored.forEach(x=>{const orig=a.find(o=>o.id===x.id);if(orig)orig.matchScore=x.score;});try{saveOpportunities(a)}catch(e){console.warn(e)}$('cmdMatches').innerHTML=scored.map(o=>`<div class="source"><div style="flex:1"><b>${cmdEsc(o.name)}</b><div class="hint">توافق مبدئي: <b>${o.score}%</b> · ${cmdEsc(o.provider||'الجهة غير محددة')}</div><div class="hint">${o.details.map(cmdEsc).join(' · ')}</div></div><button class="light" onclick="editOpportunity(${jsArg(o.id)});showPage('opportunities')">مراجعة</button></div>`).join('');commandRefresh();}
 function commandCompare(){const ids=[...document.querySelectorAll('.cmd-compare-check:checked')].map(x=>x.value),a=getOpportunities().filter(o=>ids.includes(String(o.id)));if(a.length<2){toast('اختر فرصتين على الأقل للمقارنة');return;}const rows=[['الجهة',o=>o.provider],['النوع',o=>o.kind],['الموعد النهائي',o=>o.deadline],['الوقت',o=>o.deadlineTime],['التمويل/الشروط',o=>o.degree],['اللغة',o=>o.language],['الأهلية',o=>o.eligible],['التوافق المبدئي',o=>o.matchScore==null?'لم يحسب':o.matchScore+'%'],['الرابط',o=>o.url]];$('cmdCompareResult').innerHTML='<div class="table-wrap"><table><thead><tr><th>المعيار</th>'+a.map(o=>`<th>${cmdEsc(o.name)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(([k,f])=>'<tr><th>'+k+'</th>'+a.map(o=>'<td>'+cmdEsc(f(o)||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
-function commandAddTask(){const id=$('cmdTaskOpp').value,text=$('cmdTaskText').value.trim();if(!id||!text){toast('اختر فرصة واكتب المهمة');return;}const a=cmdStore(CMD_TASK_KEY);a.unshift({id:'task_'+Date.now(),oppId:id,text,done:false,createdAt:new Date().toISOString()});try{put(CMD_TASK_KEY,a);$('cmdTaskText').value='';commandRefresh();toast('تمت إضافة المهمة');}catch(e){toast(e.message)}}
+function commandAddTask(){
+ const id=$('cmdTaskOpp')?.value||'',text=$('cmdTaskText')?.value.trim();
+ if(!text){toast('اكتب وصف المهمة أولاً');return;}
+ const date=$('cmdTaskDate')?.value||'',category=$('cmdTaskCategory')?.value||'application',priority=$('cmdTaskPriority')?.value||'medium';
+ const a=cmdStore(CMD_TASK_KEY);
+ a.unshift({id:'task_'+Date.now(),oppId:id||null,text,done:false,createdAt:new Date().toISOString(),dueDate:date,category,priority});
+ try{put(CMD_TASK_KEY,a);$('cmdTaskText').value='';if($('cmdTaskDate'))$('cmdTaskDate').value='';commandRefresh();toast('تمت إضافة المهمة إلى خطتك');}catch(e){toast(e.message)}
+}
 function commandToggleTask(id,done){const a=cmdStore(CMD_TASK_KEY);const t=a.find(x=>x.id===id);if(t)t.done=!!done;try{put(CMD_TASK_KEY,a);commandRefresh()}catch(e){toast(e.message)}}
 function commandDeleteTask(id){const a=cmdStore(CMD_TASK_KEY).filter(x=>x.id!==id);try{put(CMD_TASK_KEY,a);commandRefresh()}catch(e){toast(e.message)}}
-function commandRenderTasks(){const el=$('cmdTasks');if(!el)return;const opps=getOpportunities(),a=cmdStore(CMD_TASK_KEY);el.innerHTML=a.length?a.map(t=>{const o=opps.find(x=>String(x.id)===String(t.oppId));return `<div class="source"><label style="flex:1"><input type="checkbox" ${t.done?'checked':''} onchange="commandToggleTask(${jsArg(t.id)},this.checked)"> <span style="${t.done?'text-decoration:line-through;opacity:.65':''}">${cmdEsc(t.text)}</span><small class="muted"> · ${cmdEsc(o?.name||'فرصة محذوفة')}</small></label><button class="danger-btn" onclick="commandDeleteTask(${jsArg(t.id)})">حذف</button></div>`}).join(''):'<div class="empty">لا توجد مهام بعد.</div>';}
+function commandRenderTasks(){
+ const el=$('cmdTasks');if(!el)return;
+ const opps=getOpportunities(),a=cmdStore(CMD_TASK_KEY);
+ const categoryLabels={research:'بحث واستكشاف',writing:'كتابة وتجهيز',application:'تقديم ومتابعة'};
+ const priorityLabels={high:'أولوية عالية',medium:'متوسطة',low:'منخفضة'};
+ const today=new Date();today.setHours(0,0,0,0);
+ const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));
+ const sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const weekTasks=a.filter(t=>t.dueDate&&t.dueDate>=iso(monday)&&t.dueDate<=iso(sunday));
+ const rank={high:0,medium:1,low:2};const top=a.filter(t=>!t.done).sort((x,y)=>(rank[x.priority||'medium']??1)-(rank[y.priority||'medium']??1)||String(x.dueDate||'9999').localeCompare(String(y.dueDate||'9999'))).slice(0,3);
+ const focus=$('cmdWeeklyFocus');
+ if(focus){
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=iso(d),items=weekTasks.filter(t=>t.dueDate===key);return '<div class="cmd-week-day"><b>'+['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'][i]+' <small>'+key.slice(5)+'</small></b>'+(items.length?items.map(t=>'<div class="cmd-week-item '+(t.done?'is-done':'')+'">'+cmdEsc(t.text)+'</div>').join(''):'<span class="muted">لا توجد مهام</span>')+'</div>'}).join('');
+  focus.innerHTML='<div class="cmd-week-summary"><span>مهام هذا الأسبوع: <b>'+weekTasks.length+'</b></span><span>المكتمل: <b>'+weekTasks.filter(t=>t.done).length+'</b></span></div><div class="cmd-week-grid">'+days+'</div><h5>أهم 3 أولويات قادمة</h5>'+(top.length?'<ol class="cmd-top-three">'+top.map(t=>'<li><b>'+cmdEsc(t.text)+'</b><small>'+cmdEsc(categoryLabels[t.category]||'مهمة')+' · '+cmdEsc(priorityLabels[t.priority]||'متوسطة')+(t.dueDate?' · '+cmdEsc(t.dueDate):' · دون موعد')+'</small></li>').join('')+'</ol>':'<div class="empty">أضف مهامك لتظهر أولوياتك هنا.</div>');
+ }
+ el.innerHTML=a.length?a.map(t=>{const o=opps.find(x=>String(x.id)===String(t.oppId));return '<div class="source"><label style="flex:1"><input type="checkbox" '+(t.done?'checked':'')+' onchange="commandToggleTask('+jsArg(t.id)+',this.checked)"> <span style="'+(t.done?'text-decoration:line-through;opacity:.65':'')+'">'+cmdEsc(t.text)+'</span><small class="muted"> · '+cmdEsc(o?.name||'مهمة عامة')+(t.dueDate?' · '+cmdEsc(t.dueDate):'')+' · '+cmdEsc(categoryLabels[t.category]||'مهمة')+'</small></label><button class="danger-btn" onclick="commandDeleteTask('+jsArg(t.id)+')">حذف</button></div>'}).join(''):'<div class="empty">لا توجد مهام بعد.</div>';
+}
 function getActiveDocsTrackSummary() {
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
   const track = typeof getDocsTrack === 'function' ? getDocsTrack() : 'bachelor';
@@ -4538,7 +4586,30 @@ function commandRenderDocs(){
   if($('cmdDocCount'))$('cmdDocCount').textContent=s.pct+'%';
   el.innerHTML=`<div class="cmd-docs-track-badge">${cmdEsc(s.trackLabel)}</div><div class="progress-track"><div style="width:${s.pct}%"></div></div><b>${s.doneCount} من ${s.totalCount} عناصر مكتملة (${s.pct}%)</b><ul>${s.items.map(d=>`<li class="${d.done?'is-done':''}"><span>${cmdEsc(d.title)}</span><span class="doc-status-mark">${d.done?'✓':'○'}</span></li>`).join('')}</ul>`;
 }
-function commandSaveVerification(){const id=$('cmdVerifyOpp').value,o=getOpportunities().find(x=>String(x.id)===id);if(!o){toast('اختر فرصة');return;}const checks={};document.querySelectorAll('[data-verify]').forEach(x=>checks[x.dataset.verify]=x.checked);const all=cmdStore(CMD_VERIFY_KEY).filter(x=>x.oppId!==id);all.push({oppId:id,url:safeUrl($('cmdVerifyUrl').value.trim()),checks,updatedAt:new Date().toISOString()});try{put(CMD_VERIFY_KEY,all);$('cmdVerifyStatus').textContent='تم حفظ قائمة التحقق. هذا توثيق يدوي وليس تحققاً آلياً.';toast('تم حفظ التحقق')}catch(e){toast(e.message)}}
+function commandLoadVerification(){
+ const id=$('cmdVerifyOpp')?.value||'';
+ const record=cmdStore(CMD_VERIFY_KEY).find(x=>String(x.oppId)===String(id));
+ document.querySelectorAll('[data-verify]').forEach(x=>x.checked=!!record?.checks?.[x.dataset.verify]);
+ document.querySelectorAll('[data-preflight]').forEach(x=>x.value=record?.preflight?.[x.dataset.preflight]||'unknown');
+ if($('cmdVerifyUrl'))$('cmdVerifyUrl').value=record?.url||'';
+ if($('cmdVerifyEvidence'))$('cmdVerifyEvidence').value=record?.evidence||'';
+ if($('cmdVerifyStatus'))$('cmdVerifyStatus').textContent=record?'تم تحميل آخر تقييم محفوظ لهذه الفرصة.':'لا يوجد تقييم محفوظ لهذه الفرصة بعد.';
+}
+function commandSaveVerification(){
+ const id=$('cmdVerifyOpp').value,o=getOpportunities().find(x=>String(x.id)===id);
+ if(!o){toast('اختر فرصة');return;}
+ const checks={};document.querySelectorAll('[data-verify]').forEach(x=>checks[x.dataset.verify]=x.checked);
+ const preflight={};document.querySelectorAll('[data-preflight]').forEach(x=>preflight[x.dataset.preflight]=x.value||'unknown');
+ const evidence=$('cmdVerifyEvidence')?.value.trim()||'';
+ const all=cmdStore(CMD_VERIFY_KEY).filter(x=>x.oppId!==id);
+ all.push({oppId:id,url:safeUrl($('cmdVerifyUrl').value.trim()),checks,preflight,evidence,updatedAt:new Date().toISOString()});
+ try{
+  put(CMD_VERIFY_KEY,all);
+  const values=Object.values(preflight),confirmed=values.filter(x=>x==='confirmed').length,notMet=values.filter(x=>x==='not_met').length,unknown=values.length-confirmed-notMet;
+  $('cmdVerifyStatus').textContent='تم حفظ التقييم اليدوي: '+confirmed+' مؤكدة، '+notMet+' غير مستوفاة، '+unknown+' تحتاج تحققاً. هذا ليس قرار أهلية آلياً.';
+  toast('تم حفظ التحقق');
+ }catch(e){toast(e.message)}
+}
 function commandAddUni(){const name=$('cmdUniName').value.trim(),country=$('cmdUniCountry').value.trim();if(!name||!country){toast('أدخل اسم الجامعة والدولة');return;}const url=safeUrl($('cmdUniUrl').value.trim());const a=cmdStore(CMD_UNI_KEY);a.unshift({id:'uni_'+Date.now(),name,country,details:$('cmdUniDetails').value.trim(),url});try{put(CMD_UNI_KEY,a);['cmdUniName','cmdUniCountry','cmdUniDetails','cmdUniUrl'].forEach(id=>$(id).value='');commandRenderUniversities();toast('تم حفظ الجامعة')}catch(e){toast(e.message)}}
 function commandRenderUniversities(){const el=$('cmdUniList');if(!el)return;const a=cmdStore(CMD_UNI_KEY);el.innerHTML=a.length?a.map(x=>`<div class="source"><div><b>${cmdEsc(x.name)}</b> · ${cmdEsc(x.country)}<div class="hint">${cmdEsc(x.details)}</div>${x.url?`<a href="${cmdEsc(x.url)}" target="_blank" rel="noopener">الموقع الرسمي</a>`:''}</div><button class="danger-btn" onclick="commandDeleteUni(${jsArg(x.id)})">حذف</button></div>`).join(''):'<div class="empty">لم تضف جامعات بعد.</div>'}
 function commandDeleteUni(id){try{put(CMD_UNI_KEY,cmdStore(CMD_UNI_KEY).filter(x=>x.id!==id));commandRenderUniversities()}catch(e){toast(e.message)}}
@@ -4555,6 +4626,84 @@ function commandSaveNote(){const value=$('cmdCommunityNote').value.trim();if(!va
 function commandRenderNotes(){const el=$('cmdCommunityList');if(!el)return;const a=cmdStore(CMD_NOTE_KEY);el.innerHTML=a.length?a.slice(0,20).map(n=>`<div class="source"><span>${cmdEsc(n.value)}</span><button class="danger-btn" onclick="commandDeleteNote(${jsArg(n.id)})">حذف</button></div>`).join(''):'<div class="empty">لا توجد ملاحظات محفوظة.</div>'}
 function commandDeleteNote(id){try{put(CMD_NOTE_KEY,cmdStore(CMD_NOTE_KEY).filter(n=>n.id!==id));commandRenderNotes()}catch(e){toast(e.message)}}
 async function commandEnableNotifications(){if(!('Notification'in window)){$('cmdNotifyStatus').textContent='هذا المتصفح لا يدعم إشعارات الويب.';return;}try{const p=await Notification.requestPermission();$('cmdNotifyStatus').textContent=p==='granted'?'تم السماح بالإشعارات أثناء عمل الصفحة.':'لم يتم منح إذن الإشعارات.';if(p==='granted')new Notification('منحتي AI',{body:'تم تفعيل إذن الإشعارات. تذكيرات الخلفية تحتاج إعداداً إضافياً.'});}catch(e){$('cmdNotifyStatus').textContent='تعذر طلب الإذن: '+e.message}}
+
+
+/* ---------- Professional Email Studio ---------- */
+async function generateProfessionalEmail() {
+  const $v = id => ($(id)?.value || '').trim();
+  const type = $v('proEmailType');
+  const language = $v('proEmailLanguage') || 'en';
+  const recipient = $v('proEmailRecipient');
+  const sender = $v('proEmailSender');
+  const program = $v('proEmailProgram');
+  const deadline = $v('proEmailDeadline');
+  const context = $v('proEmailContext');
+  const request = $v('proEmailRequest');
+  const attachments = $v('proEmailAttachments');
+  const status = $('proEmailStatus');
+  const result = $('proEmailResult');
+  const btn = $('proEmailGenerate');
+  const labels = {
+    eligibility:'استفسار عن شرط أو أهلية منحة',
+    recommendation:'طلب خطاب توصية',
+    followup:'متابعة طلب تقديم',
+    clarification:'طلب توضيح من مكتب القبول',
+    thanks:'رسالة شكر بعد مقابلة',
+    other:'رسالة مهنية أخرى'
+  };
+  if (!recipient || !sender || !program || !request) {
+    toast('أكمل اسم المستلم واسمك والبرنامج والطلب المحدد أولاً.');
+    return;
+  }
+  const data = {type:labels[type] || labels.other, recipient, sender, program, deadline, context, request, attachments};
+  btn.disabled = true;
+  status.textContent = 'جارٍ إعداد مسودة مهنية من المعلومات التي أدخلتها...';
+  result.innerHTML = '<div class="notice info">جارٍ كتابة المسودة ومراجعة اكتمال عناصرها...</div>';
+  const lang = language === 'en' ? 'English' : 'Arabic';
+  const prompt = `اكتب مسودة بريد إلكتروني مهني باللغة ${lang} اعتماداً حصراً على البيانات التالية:
+${JSON.stringify(data)}
+يجب أن تتضمن النتيجة بالترتيب:
+1. Subject / الموضوع: سطر واضح ومحدد، لا تستخدم كلمة عاجل بلا سبب.
+2. Greeting / التحية المناسبة للمستلم.
+3. Body / متن مختصر بفقرات قصيرة: عرّف بالمرسل وسبب التواصل والطلب في أول جملتين، ثم أضف فقط التفاصيل اللازمة والموعد أو رقم الطلب إن وُجد.
+4. Closing / خاتمة مهذبة وشكر.
+5. Signature / توقيع باسم المرسل فقط، ولا تخترع بريداً أو هاتفاً أو رابطاً.
+قواعد خاصة:
+- لا تخترع أسماء أو أرقام طلبات أو تواريخ أو روابط أو مرفقات أو وقائع.
+- إذا كانت معلومة ضرورية غير متاحة، لا تملأها بالتخمين؛ ضع في نهاية المسودة قائمة قصيرة بعنوان "معلومات يجب استكمالها قبل الإرسال".
+- إذا كان النوع طلب توصية، اطلبها باحترام واترك للموصي مساحة سهلة للاعتذار، واذكر فقط المواد/المرفقات المدخلة. لا تدّعِ أن الموصي وافق أو يعرف إنجازات غير مذكورة. أضف تذكيراً منفصلاً للمستخدم أن يرسل السيرة الذاتية ورابط البرنامج والموعد وطريقة الإرسال، وأن يرسل تذكيراً مهذباً قبل الموعد بأسبوع إذا لزم.
+- إذا كانت متابعة، أشر إلى التواصل السابق فقط إذا ورد في البيانات.
+- إذا كانت رسالة شكر، لا تخترع تفاصيل المقابلة.
+- أخرج مسودة جاهزة للمراجعة، لا ترسل الرسالة ولا تدّعِ إرسالها.`;
+  try {
+    const answer = await aiCall([
+      {role:'system',content:'أنت مساعد كتابة مراسلات مهنية. الدقة والاختصار واللباقة أهم من الزخرفة. لا تختلق أي معلومة.'},
+      {role:'user',content:prompt}
+    ],0.25);
+    if (!answer || !String(answer).trim()) throw new Error('لم تصل مسودة صالحة.');
+    result.innerHTML = '<div class="professional-email-preview">' + renderAiMarkdown(answer) + '</div><div class="toolbar"><button class="light" type="button" data-click="copyProfessionalEmail">نسخ المسودة</button></div>';
+    window.minhatiProfessionalEmailDraft = String(answer);
+    status.textContent = 'اكتملت المسودة. راجع الاسم والموعد والمرفقات قبل إرسالها يدوياً.';
+  } catch (error) {
+    result.innerHTML = '<div class="notice danger">' + esc(error.message || 'تعذر إنشاء المسودة.') + '</div>';
+    status.textContent = 'تعذر إنشاء المسودة. تحقق من الاتصال ثم أعد المحاولة.';
+    toast(status.textContent);
+  } finally {
+    btn.disabled = false;
+  }
+}
+function copyProfessionalEmail() {
+  const draft = String(window.minhatiProfessionalEmailDraft || '');
+  if (!draft) { toast('أنشئ المسودة أولاً.'); return; }
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(draft).then(() => toast('تم نسخ المسودة')).catch(() => toast('تعذر النسخ؛ حدّد النص وانسخه يدوياً.'));
+  else toast('حدّد نص المسودة وانسخه يدوياً.');
+}
+function clearProfessionalEmail() {
+  ['proEmailRecipient','proEmailSender','proEmailProgram','proEmailDeadline','proEmailContext','proEmailRequest','proEmailAttachments'].forEach(id => { if ($(id)) $(id).value=''; });
+  if ($('proEmailResult')) $('proEmailResult').innerHTML='';
+  if ($('proEmailStatus')) $('proEmailStatus').textContent='المسودة للمراجعة فقط؛ لن تُرسل تلقائياً.';
+  window.minhatiProfessionalEmailDraft='';
+}
 
 /* ---------- App Initialization ---------- */
 function restoreNewTools() {

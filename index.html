@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.11"/>
+<link rel="stylesheet" href="styles.css?v=6.16"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function minhatiEarlyLangBoot() {
@@ -865,6 +865,17 @@
 <div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED ATS REVIEW</span><h3>تحليل توافق المستند مع معيار ATS</h3><p>فحص ذكي للسيرة الناتجة وفق قابلية القراءة الآلية وبنية الأقسام ووضوح البيانات.</p></div><span class="ats-panel-icon">ATS</span></div>
 <div class="compat-mode-actions"><button type="button" class="teal-btn" id="atsAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["ats"]'>ابدأ تحليل توافق المستند مع ATS</button></div>
 <div id="atsAnalysisResult" aria-live="polite"><div class="hint">أنشئ السيرة أولاً، ثم اضغط زر «ابدأ التحليل» لفحص المستند نفسه.</div></div></section>
+<section class="cv-evidence-guide" id="cvEvidenceGuide">
+<div class="section-kicker">EVIDENCE-BASED CV · QUALITY CHECK</div>
+<h3>حوّل وصف النشاط إلى نقطة إنجاز واضحة</h3>
+<p class="muted">استخدم هذا الهيكل عند كتابة المشاريع والأنشطة والخبرة. لا تضف أرقاماً أو نتائج لم تحدث.</p>
+<div class="cv-evidence-formula"><b>فعل محدد</b><span>+</span><b>ماذا نفذت؟</b><span>+</span><b>لأي هدف؟</b><span>+</span><b>نتيجة أو دليل واقعي</b></div>
+<div class="cv-evidence-examples">
+<div><b>وصف ضعيف</b><p>شاركت في مجموعة دراسية.</p></div>
+<div><b>وصف أوضح إذا كان دقيقاً</b><p>نسّقت مجموعة دراسة رقمية لزملاء الصف، ونظّمت تبادل المواد ومتابعة الاستفسارات لدعم الاستعداد الدراسي.</p></div>
+</div>
+<ul><li>ابدأ بفعل دقيق مثل: نظّمت، أعددت، صممت، راجعت، نسّقت، طوّرت.</li><li>افصل بين ما فعلته أنت وما أنجزه الفريق.</li><li>استخدم رقماً فقط إذا كان موثقاً ويمكنك شرحه.</li><li>احذف الصفات العامة واستبدلها بمثال أو دليل.</li><li>بعد التصدير نفّذ اختبار النسخ واللصق، وراجع ترتيب الأقسام والتواريخ.</li></ul>
+</section>
 <section class="ats-analysis-panel europass-analysis-panel" id="europassAnalysisPanel" hidden>
 <div class="ats-panel-heading"><div><span class="ats-eyebrow">AI-POWERED EUROPASS REVIEW</span><h3>تحليل توافق المستند مع معيار Europass</h3><p>فحص ذكي لبنية السيرة وأقسامها واللغات والمهارات وفق إرشادات Europass.</p></div><span class="ats-panel-icon europass-panel-icon" aria-label="Europass">EU</span></div>
 <div class="compat-mode-actions"><button type="button" class="teal-btn" id="europassAiAnalyzeBtn" data-click="analyzeCVFormatWithAI" data-args='["europass"]'>ابدأ تحليل توافق المستند مع Europass</button></div>
@@ -1254,6 +1265,23 @@
 <label for="intTarget">اسم الجهة والبرنامج / الوظيفة</label><input id="intTarget" placeholder="اسم الجامعة أو الشركة والفرصة"/>
 <label for="intDescription">وصف الفرصة ومتطلباتها (الكلمات المكررة هي جوهر اهتمام اللجنة)</label><textarea id="intDescription" placeholder="الصق وصف البرنامج أو الإعلان أو أهم متطلباته..." rows="4"></textarea>
 <label for="intStories">قصصك وتجاربك الحقيقية (مشاريع، دراسة، تطوع، تحديات، ظروف)</label><textarea id="intStories" placeholder="اكتب ما فعلته أنت تحديداً، حجم الفريق، الصعوبات، النتائج، وما تعلمته..." rows="6"></textarea>
+<div class="card cmd-star-builder" id="starStoryBuilder" style="margin-top:14px">
+ <div class="section-kicker">أداة تطبيقية · STAR STORY BANK</div>
+ <h3>ابنِ قصة مقابلة من تجربتك الحقيقية</h3>
+ <p class="muted">أدخل ما حدث فعلاً. سيعيد المساعد تنظيمه إلى موقف ومهمة وإجراء ونتيجة، دون اختراع إنجازات أو أرقام.</p>
+ <div class="app-grid">
+  <div class="app-field"><label for="starSituation">الموقف والسياق</label><textarea id="starSituation" rows="2" maxlength="1200" placeholder="متى وأين حدث ذلك؟"></textarea></div>
+  <div class="app-field"><label for="starTask">المهمة أو الهدف</label><textarea id="starTask" rows="2" maxlength="1200" placeholder="ما الهدف أو المسؤولية التي كانت عليك؟"></textarea></div>
+  <div class="app-field full"><label for="starAction">الإجراء الذي قمت به أنت</label><textarea id="starAction" rows="3" maxlength="1800" placeholder="ما الخطوات التي قمت بها بنفسك؟ وكيف تعاملت مع الفريق أو التحدي؟"></textarea></div>
+  <div class="app-field"><label for="starResult">النتيجة والدليل</label><textarea id="starResult" rows="2" maxlength="1200" placeholder="ما الذي تغير؟ اذكر دليلاً أو نتيجة واقعية، أو قل إن النتيجة غير قابلة للقياس."></textarea></div>
+  <div class="app-field"><label for="starLearning">ما تعلمته</label><textarea id="starLearning" rows="2" maxlength="1000" placeholder="ما الذي ستفعله بشكل أفضل في المرة القادمة؟"></textarea></div>
+  <div class="app-field"><label for="starRole">الدور الأقرب لتجربتك</label><select id="starRole"><option value="مساهم">مساهم في تنفيذ العمل</option><option value="متعاون / منسق">متعاون أو منسق</option><option value="متواصل">متواصل بين أعضاء الفريق</option><option value="صاحب رأي بنّاء">صاحب رأي بنّاء أو معارض باحترام</option></select></div>
+ </div>
+ <div class="toolbar"><button class="primary" id="starGenerate" data-click="generateSTARStory">صياغة القصة بطريقة STAR</button><button class="light" data-click="appendSTARStory">إضافة القصة إلى تحضير المقابلة</button></div>
+ <div id="starStoryStatus" class="hint" aria-live="polite"></div>
+ <div id="starStoryPreview" class="ai-output-preview"><div class="empty">ستظهر قصتك هنا بعد الصياغة.</div></div>
+ <textarea id="starStoryOutput" rows="9" hidden></textarea>
+</div>
 <div class="notice info" style="margin-top:10px">قاعدة الدليل التنفيذي: لا تذكر إنجازاً أو رقماً أو مستوى لغة لا تستطيع شرحه بثقة لمدة دقيقتين. الفجوة الناتجة عن الحرب ليست فجوة تحتاج تبريرًا — تُذكر في جملة واقعية ثم تنتقل لجاهزيتك الحالية.</div>
 <button class="primary" id="intGenerate" data-click="generateInterviewPrep">إنشاء خطة المقابلة بالذكاء الاصطناعي</button>
 <div aria-live="polite" class="hint" id="intStatus"></div>
@@ -1609,6 +1637,35 @@
           <a href="https://europass.europa.eu/en/common-european-framework-reference-language-skills" rel="noopener" target="_blank">Europass – CEFR</a>.
           هذه المراجع تدعم إرشاداتها ضمن سياقاتها، ولا تجعلها قوانين عالمية لكل دولة أو جهة.
         </div>
+<div class="card professional-email-builder" id="professionalEmailBuilder" style="margin-top:16px">
+<div class="section-kicker">أداة تطبيقية · PROFESSIONAL EMAIL STUDIO</div>
+<h3 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg>منشئ المراسلات المهنية</h3>
+<p class="muted">أنشئ مسودة واضحة ومهذبة للاستفسار عن الأهلية، أو طلب التوصية، أو متابعة الطلب، أو الشكر بعد المقابلة. راجع البيانات قبل الإرسال.</p>
+<div class="app-grid">
+<div class="app-field"><label for="proEmailType">نوع الرسالة</label><select id="proEmailType">
+<option value="eligibility">استفسار عن شرط أو أهلية منحة</option>
+<option value="recommendation">طلب خطاب توصية</option>
+<option value="followup">متابعة طلب تقديم</option>
+<option value="clarification">طلب توضيح من مكتب القبول</option>
+<option value="thanks">رسالة شكر بعد مقابلة</option>
+<option value="other">رسالة مهنية أخرى</option>
+</select></div>
+<div class="app-field"><label for="proEmailLanguage">لغة الرسالة</label><select id="proEmailLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
+<div class="app-field"><label for="proEmailRecipient">اسم المستلم / الجهة</label><input id="proEmailRecipient" maxlength="140" placeholder="مثال: Admissions Office / Dr. Ahmad"/></div>
+<div class="app-field"><label for="proEmailSender">اسمك كما تريد ظهوره</label><input id="proEmailSender" maxlength="140" placeholder="اسمك الكامل"/></div>
+<div class="app-field"><label for="proEmailProgram">المنحة أو البرنامج أو الوظيفة</label><input id="proEmailProgram" maxlength="220" placeholder="اسم الفرصة والجهة"/></div>
+<div class="app-field"><label for="proEmailDeadline">الموعد المرتبط بالرسالة (اختياري)</label><input id="proEmailDeadline" type="date"/></div>
+<div class="app-field full"><label for="proEmailContext">التفاصيل الضرورية</label><textarea id="proEmailContext" rows="4" maxlength="2400" placeholder="اكتب خلفية مختصرة، رقم الطلب إن وجد، الشرط الذي تريد الاستفسار عنه، أو تاريخ إرسال الطلب السابق..."></textarea></div>
+<div class="app-field full"><label for="proEmailRequest">ما الذي تطلبه تحديداً؟</label><textarea id="proEmailRequest" rows="3" maxlength="1200" placeholder="اكتب طلبك المباشر والخطوة التي تريدها من المستلم..."></textarea></div>
+<div class="app-field full"><label for="proEmailAttachments">المرفقات أو الروابط (اختياري)</label><textarea id="proEmailAttachments" rows="2" maxlength="1200" placeholder="السيرة الذاتية، مسودة خطاب الدافع، رابط البرنامج، تعليمات الإرسال..."></textarea></div>
+</div>
+<div class="toolbar">
+<button class="primary" id="proEmailGenerate" data-click="generateProfessionalEmail" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-sparkles"></use></svg>إنشاء مسودة الرسالة</button>
+<button class="light" data-click="clearProfessionalEmail" type="button">مسح الحقول</button>
+</div>
+<div class="hint" id="proEmailStatus" aria-live="polite">المسودة للمراجعة فقط؛ لن تُرسل تلقائياً.</div>
+<div id="proEmailResult" class="professional-email-result" aria-live="polite"></div>
+</div>
 <div class="notice" style="margin-top:14px"><b>مراجع إرشادية موثوقة: </b><a href="https://careerhub.umt.edu/resources/common-career-questions-a-guide-for-new-and-transfer-students/" rel="noopener noreferrer" target="_blank">University of Montana – سيرة ذاتية دون خبرة</a> · <a href="https://careerservices.upenn.edu/channels/resume/" rel="noopener noreferrer" target="_blank">University of Pennsylvania – موارد السيرة الذاتية</a></div><div class="q-filter-bar" role="region" aria-label="البحث والتحكم في دليل الجودة">
   <div class="q-search-box">
     <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-search"></use></svg>
@@ -2576,14 +2633,34 @@ $$الصق الرسالة$$
 <div class="cmd-tool-grid">
 <article class="cmd-tool-card cmd-tool-featured"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-amber"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-target"></use></svg></span><span class="cmd-tool-tag">تحليل</span></div><h4>محرك المطابقة الذكي</h4><p>تقدير توافق مبدئي اعتماداً على ملفك والبيانات المسجلة للفرصة؛ وليس احتمال قبول.</p><div class="toolbar"><button class="primary" data-click="commandMatchAll">احسب توافق فرصي</button><button class="light" data-nav="profile">تحديث ملفي الأكاديمي</button></div><div class="stack-list" id="cmdMatches"><div class="empty">احسب التوافق لعرض النتائج.</div></div></article>
 <article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-blue"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-compare"></use></svg></span><span class="cmd-tool-tag">مقارنة</span></div><h4>مقارنة المنح</h4><p>قارن التمويل والموعد والأهلية والجهة بين فرصتين أو أكثر.</p><div class="check-grid" id="cmdComparePick"></div><button class="primary" data-click="commandCompare">قارن الفرص المحددة</button><div id="cmdCompareResult"></div></article>
-<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-indigo"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-globe"></use></svg></span><span class="cmd-tool-tag">بحث وتخطيط</span></div><h4>مستكشف الجامعات والدول</h4><p>احتفظ بالجامعات والبرامج التي تبحث عنها وروابطها الرسمية وتفاصيلها.</p><div class="row"><div><label>الجامعة / البرنامج</label><input id="cmdUniName" placeholder="اسم الجامعة والبرنامج"/></div><div><label>الدولة</label><input id="cmdUniCountry" placeholder="الدولة"/></div></div><div class="row"><div><label>التخصص والتمويل</label><input id="cmdUniDetails" placeholder="التخصص، التمويل، اللغة..."/></div><div><label>الموقع الرسمي</label><input id="cmdUniUrl" placeholder="https://..."/></div></div><button class="primary" data-click="commandAddUni">حفظ الجامعة</button><div class="stack-list" id="cmdUniList"></div></article>
+<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-indigo"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-globe"></use></svg></span><span class="cmd-tool-tag">بحث وتخطيط</span></div><h4>مستكشف الجامعات والدول</h4><p>احتفظ بالجامعات والبرامج التي تبحث عنها وروابطها الرسمية وتفاصيلها.</p><div class="row"><div><label>الجامعة / البرنامج</label><input id="cmdUniName" placeholder="اسم الجامعة والبرنامج"/></div><div><label>الدولة</label><input id="cmdUniCountry" placeholder="الدولة"/></div></div><div class="row"><div><label>التخصص والتمويل</label><input id="cmdUniDetails" placeholder="التخصص، التمويل، اللغة..."/></div><div><label>الموقع الرسمي</label><input id="cmdUniUrl" placeholder="https://..."/></div></div><button class="primary" data-click="commandAddUni">حفظ الجامعة</button><div class="stack-list" id="cmdUniList"></div>
+<div class="cmd-funding-explorer" id="cmdFundingExplorer">
+ <div class="section-kicker">FUNDING ROUTE EXPLORER</div><h4>مستكشف مسارات التمويل الخمسة</h4>
+ <p class="muted">هذا تصنيف لمسارات البحث، وليس قائمة منح مفتوحة. تحقّق من كل إعلان في موقع الجهة الرسمي قبل التقديم.</p>
+ <div class="cmd-funding-grid">
+  <article><b>1. الحكومات</b><p>منح وزارات التعليم والخارجية والهيئات الحكومية وبرامج التعاون الثنائي.</p><small>تحقق من جنسية المتقدم، بلد الإقامة، وسنة التخرج.</small></article>
+  <article><b>2. برامج الاتحاد الأوروبي</b><p>برامج تعليم وتبادل وتمويل أوروبية، وتختلف شروطها حسب البرنامج والمرحلة.</p><small>لا تفترض أن كل برنامج أوروبي متاح للبكالوريوس أو لكل الجنسيات.</small></article>
+  <article><b>3. المؤسسات والصناديق</b><p>مؤسسات خيرية وتعليمية وصناديق دعم ومنظمات تقدم منحاً أو مساعدات.</p><small>تحقق من بلد الاستهداف، الفئة المستفيدة، والرسوم الحقيقية.</small></article>
+  <article><b>4. الجامعات</b><p>منح التفوق والحاجة المالية والإعفاءات والتمويل الجزئي أو الكامل.</p><small>افحص هل يلزم قبول جامعي منفصل وهل التمويل يغطي المعيشة.</small></article>
+  <article><b>5. الوظائف والبحث الممول</b><p>وظائف أو مساعدات بحثية ومشاريع ممولة، وتكثر في الدراسات العليا وبعض المسارات المهنية.</p><small>ميّز بين عقد عمل، تدريب، ومقعد دراسي ممول.</small></article>
+ </div>
+ <div class="cmd-funding-check"><b>قائمة تحقق قبل اعتبار أي تمويل مناسباً</b><ul><li>هل يقبل جنسيتك وبلد إقامتك؟ وهما ليسا الشيء نفسه.</li><li>هل يقبل مرحلتك الدراسية وسنة تخرجك؟</li><li>ما الذي يغطيه التمويل تحديداً: الرسوم، السكن، المعيشة، السفر والتأمين؟</li><li>هل توجد سنة لغة تحضيرية؟ وهل هي ممولة؟</li><li>ما الموعد الرسمي والمنطقة الزمنية؟ وهل الإعلان للدورة الحالية؟</li><li>هل التقديم مجاني، وهل الرابط تابع للجهة الرسمية؟</li></ul></div>
+</div></article>
 <article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-emerald"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-sparkles"></use></svg></span><span class="cmd-tool-tag">خطة شخصية</span></div><h4>تحسين ملفك الأكاديمي</h4><p>اكتشف النواقص في ملفك ومستنداتك واحصل على خطوات عملية للتحسين.</p><button class="primary" data-click="commandBuildPlan">أنشئ خطة تحسين ملفي</button><div class="notice info" id="cmdPlan">أنشئ خطة مبنية على بيانات ملفك الحالي.</div></article>
 </div>
 <div class="cmd-section-heading"><span>03</span><div><h3>التنفيذ والمتابعة</h3><p>حوّل خطة التقديم إلى مهام واضحة وتأكد من موثوقية المعلومات والوثائق.</p></div></div>
 <div class="cmd-tool-grid">
-<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-blue"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-list-checks"></use></svg></span><span class="cmd-tool-tag">مهام</span></div><h4>مسار التقديم والمهام</h4><p>أضف مهاماً مرتبطة بكل فرصة وتابع ما أنجزته وما تبقى.</p><div class="row"><div><label>الفرصة</label><select id="cmdTaskOpp"></select></div><div><label>المهمة الجديدة</label><input id="cmdTaskText" placeholder="مثال: طلب كشف علامات مصدق"/></div></div><button class="primary" data-click="commandAddTask">إضافة مهمة</button><div class="stack-list" id="cmdTasks"></div></article>
+<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-blue"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-list-checks"></use></svg></span><span class="cmd-tool-tag">مهام</span></div><h4>مسار التقديم والمهام</h4><p>أضف مهاماً مرتبطة بكل فرصة وتابع ما أنجزته وما تبقى.</p><div class="row"><div><label>الفرصة</label><select id="cmdTaskOpp"></select></div><div><label>المهمة الجديدة</label><input id="cmdTaskText" placeholder="مثال: طلب كشف علامات مصدق"/></div></div><button class="primary" data-click="commandAddTask">إضافة مهمة</button><div class="row"><div><label for="cmdTaskDate">موعد التنفيذ (اختياري)</label><input id="cmdTaskDate" type="date"/></div><div><label for="cmdTaskCategory">نوع العمل</label><select id="cmdTaskCategory"><option value="research">بحث واستكشاف</option><option value="writing">كتابة وتجهيز</option><option value="application" selected>تقديم ومتابعة</option></select></div><div><label for="cmdTaskPriority">الأولوية</label><select id="cmdTaskPriority"><option value="high">عالية</option><option value="medium" selected>متوسطة</option><option value="low">منخفضة</option></select></div></div><div class="cmd-weekly-planner"><h5>مخطط التركيز الأسبوعي</h5><p class="muted">قسّم وقتك بين البحث، وتجهيز المستندات، والتقديم. تظهر هنا المهام المسندة إلى أيام هذا الأسبوع وأهم ثلاث أولويات مفتوحة.</p><div id="cmdWeeklyFocus" aria-live="polite"></div></div><div class="stack-list" id="cmdTasks"></div></article>
 <article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-emerald"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-folder-check"></use></svg></span><span class="cmd-tool-tag">مستندات</span></div><h4>فحص جاهزية المستندات</h4><p>يعرض اكتمال قائمة المستندات فقط؛ ولا يفحص محتوى PDF أو صحة الشهادات تلقائياً.</p><div id="cmdDocsReview"></div><div class="toolbar"><button class="light" data-nav="documents">قائمة تجهيز المستندات</button><button class="light" data-nav="cv">استوديو السيرة الذاتية</button></div></article>
-<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-amber"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-shield"></use></svg></span><span class="cmd-tool-tag">توثيق</span></div><h4>التحقق من مصداقية الفرصة</h4><p>سجل تحققك اليدوي من المصدر والموعد والأهلية والرسوم.</p><div class="row"><div><label>الفرصة</label><select id="cmdVerifyOpp"></select></div><div><label>رابط المصدر الرسمي</label><input id="cmdVerifyUrl" placeholder="https://..."/></div></div><div class="check-grid" id="cmdVerifyChecks"><label><input data-verify="official" type="checkbox"/> المصدر رسمي</label><label><input data-verify="deadline" type="checkbox"/> الموعد مؤكد</label><label><input data-verify="eligibility" type="checkbox"/> شروط الأهلية مؤكدة</label><label><input data-verify="fees" type="checkbox"/> لا توجد رسوم مشبوهة</label></div><button class="primary" data-click="commandSaveVerification">حفظ نتيجة التحقق</button><div class="hint" id="cmdVerifyStatus"></div></article>
+<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-amber"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-shield"></use></svg></span><span class="cmd-tool-tag">توثيق</span></div><h4>التحقق من مصداقية الفرصة</h4><p>سجل تحققك اليدوي من المصدر والموعد والأهلية والرسوم.</p><div class="row"><div><label>الفرصة</label><select id="cmdVerifyOpp" onchange="commandLoadVerification()"></select></div><div><label>رابط المصدر الرسمي</label><input id="cmdVerifyUrl" placeholder="https://..."/></div></div><div class="check-grid" id="cmdVerifyChecks"><label><input data-verify="official" type="checkbox"/> المصدر رسمي</label><label><input data-verify="deadline" type="checkbox"/> الموعد مؤكد</label><label><input data-verify="eligibility" type="checkbox"/> شروط الأهلية مؤكدة</label><label><input data-verify="fees" type="checkbox"/> لا توجد رسوم مشبوهة</label></div><div class="cmd-preflight"><h5>فحص الأهلية من 6 نقاط</h5><p class="muted">سجّل نتيجة مراجعتك للشروط من الإعلان الرسمي. الحالة الافتراضية «تحتاج تحققاً» ولا تعني أن الشرط مستوفى.</p><div class="app-grid">
+<div class="app-field"><label for="preflightNationality">1. الجنسية والإقامة</label><select id="preflightNationality" data-preflight="nationality"><option value="unknown">تحتاج تحققاً</option><option value="confirmed">مؤكد من المصدر</option><option value="not_met">غير مستوفى</option></select></div>
+<div class="app-field"><label for="preflightAge">2. العمر</label><select id="preflightAge" data-preflight="age"><option value="unknown">تحتاج تحققاً</option><option value="confirmed">مؤكد من المصدر</option><option value="not_met">غير مستوفى</option></select></div>
+<div class="app-field"><label for="preflightQualification">3. المؤهل وسنة التخرج والمعدل</label><select id="preflightQualification" data-preflight="qualification"><option value="unknown">تحتاج تحققاً</option><option value="confirmed">مؤكد من المصدر</option><option value="not_met">غير مستوفى</option></select></div>
+<div class="app-field"><label for="preflightLanguage">4. اللغة والاختبار المطلوب</label><select id="preflightLanguage" data-preflight="language"><option value="unknown">تحتاج تحققاً</option><option value="confirmed">مؤكد من المصدر</option><option value="not_met">غير مستوفى</option></select></div>
+<div class="app-field"><label for="preflightDocuments">5. المستندات المطلوبة</label><select id="preflightDocuments" data-preflight="documents"><option value="unknown">تحتاج تحققاً</option><option value="confirmed">مؤكد من المصدر</option><option value="not_met">غير مستوفى</option></select></div>
+<div class="app-field"><label for="preflightDeadline">6. الموعد والمنطقة الزمنية</label><select id="preflightDeadline" data-preflight="deadline"><option value="unknown">تحتاج تحققاً</option><option value="confirmed">مؤكد من المصدر</option><option value="not_met">غير مستوفى</option></select></div>
+<div class="app-field full"><label for="cmdVerifyEvidence">ملاحظات وأدلة التحقق (اختياري)</label><textarea id="cmdVerifyEvidence" rows="2" maxlength="1800" placeholder="اكتب نص الشرط أو رابط الصفحة الرسمية أو ملاحظة تحتاج مراجعتها..."></textarea></div>
+</div></div><button class="primary" data-click="commandSaveVerification">حفظ نتيجة التحقق</button><div class="hint" id="cmdVerifyStatus"></div></article>
 <article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-indigo"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-calendar"></use></svg></span><span class="cmd-tool-tag">تقدم ومواعيد</span></div><h4>لوحة الإنجاز والتذكيرات</h4><p>تابع تقدمك ومواعيدك، وصدّرها إلى تطبيق التقويم. التذكيرات أثناء إغلاق الصفحة غير مضمونة.</p><div id="cmdProgress"></div><div class="toolbar"><button class="primary" data-click="commandExportCalendar">تصدير المواعيد للتقويم</button><button class="light" data-nav="opportunities">إدارة الفرص والمواعيد</button></div></article>
 </div>
 <div class="cmd-section-heading"><span>04</span><div><h3>المساعدة والأدوات المساندة</h3><p>أدوات مساعدة عند الحاجة، دون تكرار الأقسام الموجودة في المنصة.</p></div></div>
@@ -2907,7 +2984,7 @@ $$الصق الرسالة$$
   window.setTimeout(openWorkspace, 4500);
 })();
 </script>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 <script>
 /* Post-handler navigation recovery: only intervene if the app's own click
    handler did not activate the requested section. Never block normal actions. */
