@@ -3060,6 +3060,8 @@ async function analyzeScholarship() {
   if (!text && !url) { toast(isEn ? 'Enter the official URL or paste the requirements first.' : 'أدخل رابط الإعلان أو الصق شروط المنحة أولاً.'); return; }
   if (text && text.length < 35 && !url) { toast(isEn ? 'Please provide more announcement details.' : 'أدخل تفاصيل أكثر عن شروط المنحة.'); return; }
 
+  lastEligibilitySource = null;
+  put('minhati_analysis_source_v1', null);
   $('analysisResult').innerHTML = `<div class="empty">${isEn ? 'Preparing the announcement and analyzing your eligibility...' : 'جارٍ تجهيز الإعلان ومقارنة الشروط بملفك...'}</div>`;
   try {
     let fetchedPage = null;
