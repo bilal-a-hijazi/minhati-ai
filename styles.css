@@ -2401,28 +2401,41 @@ body[data-theme="dark"] .sidebar .nav button.active .ico {
   color: var(--ink) !important;
 }
 
-/* Reliable selected state for sidebar navigation, including Profile and Documents. */
-.sidebar .nav button.active,
-#mobileSheet button[data-page].active {
-  background: var(--navy) !important;
-  color: #FFFFFF !important;
+/* Desktop sidebar: clear selected state without the dark full-width/black focus frame. */
+.sidebar .nav button {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+.sidebar .nav button:focus,
+.sidebar .nav button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.sidebar-scroll > .nav-group .nav button.active,
+.sidebar-scroll > .nav-group .nav button.active:hover,
+.sidebar-scroll > .nav-group .nav button.active:focus,
+.sidebar-scroll > .nav-group .nav button.active:focus-visible {
+  background: color-mix(in srgb, var(--nav-group-accent, #2563EB) 12%, var(--surface)) !important;
+  color: var(--nav-group-accent, #2563EB) !important;
+  border: 1px solid color-mix(in srgb, var(--nav-group-accent, #2563EB) 30%, transparent) !important;
+  box-shadow: none !important;
+  outline: none !important;
   font-weight: 750 !important;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, .16) !important;
-  border-color: transparent !important;
 }
-.sidebar .nav button.active .nav-label { color: #FFFFFF !important; }
-.sidebar .nav button.active .ico {
-  background: var(--nav-group-accent, var(--navy)) !important;
+.sidebar-scroll > .nav-group .nav button.active .nav-label {
+  color: var(--nav-group-accent, #2563EB) !important;
+}
+.sidebar-scroll > .nav-group .nav button.active .ico {
+  background: var(--nav-group-accent, #2563EB) !important;
   color: #FFFFFF !important;
 }
-body[data-theme="dark"] .sidebar .nav button.active,
-body[data-theme="dark"] #mobileSheet button[data-page].active {
-  background: var(--surface-alt) !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--line-strong) !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, .28) !important;
+.sidebar-scroll > .nav-group .nav button .ico .icon {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  stroke: currentColor;
 }
-body[data-theme="dark"] .sidebar .nav button.active .nav-label { color: var(--ink) !important; }
 
 /* Unified sidebar palette: each navigation group owns one accent across labels, icons, hover and active states. */
 .sidebar-scroll > .nav-group:nth-child(1) { --nav-group-accent: #0F766E; }
