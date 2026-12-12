@@ -2907,7 +2907,36 @@ $$الصق الرسالة$$
   window.setTimeout(openWorkspace, 4500);
 })();
 </script>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
+<script>
+/* Post-handler navigation recovery: only intervene if the app's own click
+   handler did not activate the requested section. Never block normal actions. */
+(function () {
+  document.addEventListener('click', function (event) {
+    var button = event.target && event.target.closest
+      ? event.target.closest('[data-page], [data-nav], [data-mnav]') : null;
+    if (!button) return;
+    var page = button.getAttribute('data-page') || button.getAttribute('data-nav') || button.getAttribute('data-mnav');
+    if (!page) return;
+    window.setTimeout(function () {
+      var section = document.getElementById(page);
+      if (!section || !section.classList.contains('section') || section.classList.contains('active')) return;
+      if (typeof window.showPage === 'function') {
+        try { window.showPage(page, { instantScroll: true }); } catch (error) { console.error('Navigation recovery:', error); }
+      }
+      if (!section.classList.contains('active')) {
+        document.querySelectorAll('.section').forEach(function (item) {
+          item.classList.toggle('active', item === section);
+        });
+        document.querySelectorAll('[data-page], [data-nav], [data-mnav]').forEach(function (item) {
+          var id = item.getAttribute('data-page') || item.getAttribute('data-nav') || item.getAttribute('data-mnav');
+          item.classList.toggle('active', id === page);
+        });
+      }
+    }, 80);
+  }, false);
+})();
+</script>
 <script>
 /* Reliable entry recovery: bind directly after the entry button exists. */
 (function () {
