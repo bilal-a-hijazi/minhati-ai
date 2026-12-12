@@ -1,4 +1,4 @@
-name: Validate application and feature contracts
+name: Validate application, Worker and feature contracts
 
 on:
   push:
@@ -18,3 +18,5 @@ jobs:
         run: node --check app.js
       - name: Run feature contract tests
         run: node --test tests/feature-contracts.test.mjs
+      - name: Smoke-test production Worker health and URL safety
+        run: node --test tests/worker-smoke.test.mjs
