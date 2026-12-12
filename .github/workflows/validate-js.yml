@@ -1,4 +1,4 @@
-name: Validate application JavaScript
+name: Validate application, Worker and browser workflows
 
 on:
   push:
@@ -7,12 +7,22 @@ on:
     branches: [main]
 
 jobs:
-  syntax:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check app.js syntax
+      - name: Check application JavaScript syntax
         run: node --check app.js
+      - name: Run feature contract tests
+        run: node --test tests/feature-contracts.test.mjs
+      - name: Smoke-test production Worker health and URL safety
+        run: node --test tests/worker-smoke.test.mjs
+      - name: Install browser test runtime
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Test mobile startup and profile navigation
+        run: node --test tests/browser-smoke.test.mjs
