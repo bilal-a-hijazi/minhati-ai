@@ -251,13 +251,17 @@ const SUBPAGE_PARENT_MAP = {
 
 function syncNavigationState(targetId) {
   const parentId = SUBPAGE_PARENT_MAP[targetId] || targetId;
-  document.querySelectorAll('.sidebar .nav button, #mobileSheet button[data-page]').forEach(b => {
-    b.classList.toggle('active', b.dataset.page === parentId);
+  // Keep every navigation representation in sync (sidebar, shortcuts and mobile sheet).
+  document.querySelectorAll('.sidebar [data-page], #mobileSheet [data-page]').forEach(b => {
+    const isActive = b.dataset.page === parentId;
+    b.classList.toggle('active', isActive);
+    if (isActive) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
   });
-  document.querySelectorAll('.workspace-subtabs button').forEach(b => {
-    const isAct = b.dataset.subtab === targetId;
-    b.classList.toggle('active', isAct);
-    b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+  document.querySelectorAll('.workspace-subtabs [data-subtab]').forEach(b => {
+    const isActive = b.dataset.subtab === targetId;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-selected', isActive ? 'true' : 'false');
   });
   const mainMobileTabs = new Set(['dashboard', 'opportunities', 'search', 'profile']);
   document.querySelectorAll('.mobile-nav button').forEach(b => {
