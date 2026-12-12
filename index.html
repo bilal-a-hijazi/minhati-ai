@@ -2907,7 +2907,7 @@ $$الصق الرسالة$$
   window.setTimeout(openWorkspace, 4500);
 })();
 </script>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 <script>
 /* Reliable entry recovery: bind directly after the entry button exists. */
 (function () {
@@ -3041,47 +3041,6 @@ $$الصق الرسالة$$
 })();
 </script>
 
-<script>
-/* Independent navigation safety net: keep core navigation responsive if
-   the main delegated event pipeline fails during startup. */
-(function () {
-  document.addEventListener('click', function (event) {
-    var el = event.target && event.target.closest
-      ? event.target.closest('[data-page], [data-nav], [data-mnav], [data-click]') : null;
-    if (!el) return;
-    var page = el.getAttribute('data-page') || el.getAttribute('data-nav') || el.getAttribute('data-mnav');
-    var action = el.getAttribute('data-click');
-    if (!page && !action) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (page) {
-      try {
-        if (typeof window.showPage === 'function') {
-          window.showPage(page);
-        } else {
-          var target = document.getElementById(page);
-          if (target && target.classList.contains('section')) {
-            document.querySelectorAll('.section').forEach(function (section) {
-              section.classList.toggle('active', section === target);
-            });
-            document.querySelectorAll('[data-page], [data-nav], [data-mnav]').forEach(function (button) {
-              var id = button.getAttribute('data-page') || button.getAttribute('data-nav') || button.getAttribute('data-mnav');
-              button.classList.toggle('active', id === page);
-            });
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          }
-        }
-      } catch (error) { console.error('Minhati navigation fallback:', error); }
-      return;
-    }
-    if (action && typeof window[action] === 'function') {
-      var args = [];
-      try { args = JSON.parse(el.getAttribute('data-args') || '[]'); } catch (_) {}
-      try { window[action].apply(window, args); }
-      catch (error) { console.error('Minhati action fallback:', error); }
-    }
-  }, true);
-})();
-</script>
+
 </body>
 </html>
