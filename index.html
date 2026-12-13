@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.18"/>
+<link rel="stylesheet" href="styles.css?v=6.19"/>
 <link rel="stylesheet" href="styles-workspaces.css?v=3"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -64,175 +64,22 @@
 </script>
 </head>
 <body>
-<!-- Minhati AI v3.2 — Flagship Bilingual Optical Constellation & Portal Entry -->
+<!-- Intro screen: same layout on phone and desktop (styles in styles.css, behaviour in intro.js) -->
 <div class="minhati-splash" id="minhatiSplash" role="dialog" aria-modal="true" aria-label="مرحباً بك في منحتي AI">
-  <canvas class="splash-canvas" id="splashParticlesCanvas" aria-hidden="true"></canvas>
-  <div class="splash-grid-bg" aria-hidden="true"></div>
-  <div class="splash-burst-wash" aria-hidden="true"></div>
-
-  <div class="splash-stage" id="splashStage">
-    <div class="splash-top-mark" id="splashTopMark" dir="rtl">
-      <span class="mark-dot" aria-hidden="true"></span>
-      <span id="splashTopBadgeText">منحتي AI · محرك المنح الذكي</span>
-    </div>
-
-    <!-- Unified Precision Constellation Arena (Dynamic Dual-Layer Bezier Conduits) -->
-    <div class="splash-constellation" id="splashConstellation" dir="ltr">
-      <svg class="splash-conduits-svg" id="splashConduitsSvg" aria-hidden="true">
-        <defs>
-          <linearGradient id="gradCV" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#FDE047" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#F59E0B"/>
-          </linearGradient>
-          <linearGradient id="gradMot" x1="100%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#10B981"/>
-          </linearGradient>
-          <linearGradient id="gradRec" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#38BDF8"/>
-          </linearGradient>
-        </defs>
-        <!-- Subtle Dashed Guide Rails -->
-        <path class="conduit-rail rail-cv" id="railCV"></path>
-        <path class="conduit-rail rail-mot" id="railMot"></path>
-        <path class="conduit-rail rail-rec" id="railRec"></path>
-        <!-- Soft Optical Bloom Under-Beams -->
-        <path class="conduit-glow glow-cv" id="glowCV" pathLength="100" stroke="#F59E0B"></path>
-        <path class="conduit-glow glow-mot" id="glowMot" pathLength="100" stroke="#10B981"></path>
-        <path class="conduit-glow glow-rec" id="glowRec" pathLength="100" stroke="#8B5CF6"></path>
-        <!-- Crisp Drawn Core Beams -->
-        <path class="conduit-beam beam-cv" id="beamCV" pathLength="100" stroke="url(#gradCV)"></path>
-        <path class="conduit-beam beam-mot" id="beamMot" pathLength="100" stroke="url(#gradMot)"></path>
-        <path class="conduit-beam beam-rec" id="beamRec" pathLength="100" stroke="url(#gradRec)"></path>
-        <!-- High-Velocity Energy Pulses -->
-        <path class="conduit-pulse pulse-cv" id="pulseCV" pathLength="100"></path>
-        <path class="conduit-pulse pulse-mot" id="pulseMot" pathLength="100"></path>
-        <path class="conduit-pulse pulse-rec" id="pulseRec" pathLength="100"></path>
-        <!-- Precision Arrowheads Computed Exactly at Orb Perimeter -->
-        <polygon class="conduit-tip tip-cv" id="tipCV" points="0,-6 12,0 0,6 3,0" fill="#FDE047"></polygon>
-        <polygon class="conduit-tip tip-mot" id="tipMot" points="0,-6 12,0 0,6 3,0" fill="#34D399"></polygon>
-        <polygon class="conduit-tip tip-rec" id="tipRec" points="0,-6 12,0 0,6 3,0" fill="#7DD3FC"></polygon>
-      </svg>
-
-      <!-- Node 1 (Top Center): CV -->
-      <div class="splash-slot slot-cv" id="slotCV">
-        <div class="splash-node-inner">
-          <div class="lux-pill gold" id="splashPillCV" dir="rtl">
-            <span class="lux-pill-ico"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg></span>
-            <span class="lux-pill-meta">
-              <span class="lux-pill-title-row">
-                <span class="lux-pill-status" aria-hidden="true"></span>
-                <span id="splashNodeCVTitle">السيرة الذاتية</span>
-              </span>
-              <span class="lux-pill-sub" id="splashNodeCVSub">معايير ATS العالمية</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Node 2 (Bottom Right): Motivation Letter -->
-      <div class="splash-slot slot-mot" id="slotMot">
-        <div class="splash-node-inner">
-          <div class="lux-pill emerald" id="splashPillMot" dir="rtl">
-            <span class="lux-pill-ico"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-pen"></use></svg></span>
-            <span class="lux-pill-meta">
-              <span class="lux-pill-title-row">
-                <span class="lux-pill-status" aria-hidden="true"></span>
-                <span id="splashNodeMotTitle">خطاب الدافع</span>
-              </span>
-              <span class="lux-pill-sub" id="splashNodeMotSub">رؤية وأهداف مقنعة</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Node 3 (Bottom Left): Recommendation Letter -->
-      <div class="splash-slot slot-rec" id="slotRec">
-        <div class="splash-node-inner">
-          <div class="lux-pill violet" id="splashPillRec" dir="rtl">
-            <span class="lux-pill-ico"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-mail"></use></svg></span>
-            <span class="lux-pill-meta">
-              <span class="lux-pill-title-row">
-                <span class="lux-pill-status" aria-hidden="true"></span>
-                <span id="splashNodeRecTitle">رسالة التوصية</span>
-              </span>
-              <span class="lux-pill-sub" id="splashNodeRecSub">توثيق أكاديمي ومهني</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Center Precision Orb -->
-      <div class="splash-hub" id="splashHub" dir="rtl">
-        <div class="hub-halo halo-gold" aria-hidden="true"></div>
-        <div class="hub-halo halo-emerald" aria-hidden="true"></div>
-        <div class="hub-halo halo-violet" aria-hidden="true"></div>
-        <div class="hub-halo halo-burst" aria-hidden="true"></div>
-        <div class="hub-sheen" aria-hidden="true"></div>
-
-        <svg class="hub-svg-rings" viewBox="0 0 280 280" fill="none" aria-hidden="true">
-          <circle class="orb-ring-outer" cx="140" cy="140" r="134" stroke="url(#orbRingGold)" stroke-width="1.4" stroke-dasharray="10 8"/>
-          <circle class="orb-ring-mid" cx="140" cy="140" r="122" stroke="url(#orbRingEmerald)" stroke-width="1.1" stroke-dasharray="48 16 12 16"/>
-          <circle class="orb-charge-arc" cx="140" cy="140" r="128" pathLength="100" stroke="url(#orbChargeGrad)" stroke-width="3.2" stroke-linecap="round"/>
-          <defs>
-            <linearGradient id="orbRingGold" x1="0" y1="0" x2="280" y2="280" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9"/>
-              <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#34D399" stop-opacity="0.88"/>
-            </linearGradient>
-            <linearGradient id="orbRingEmerald" x1="280" y1="0" x2="0" y2="280" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.8"/>
-              <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.8"/>
-            </linearGradient>
-            <linearGradient id="orbChargeGrad" x1="0" y1="0" x2="280" y2="280" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FDE047"/>
-              <stop offset="50%" stop-color="#34D399"/>
-              <stop offset="100%" stop-color="#A78BFA"/>
-            </linearGradient>
-          </defs>
-        </svg>
-
-        <div class="hub-face face-interview">
-          <div class="hub-ico interview-ico"><svg aria-hidden="true" class="icon icon-xl"><use href="#ico-mic"></use></svg></div>
-          <div class="hub-title" id="splashHubTitle">المقابلة</div>
-          <div class="hub-sub" id="splashHubSub">بوابة القبول</div>
-        </div>
-
-        <div class="hub-face face-scholarship">
-          <div class="hub-ico brand-ico"><svg aria-hidden="true" class="icon icon-xl"><use href="#ico-sparkles"></use></svg></div>
-          <div class="hub-win-badge" id="splashHubBadge">الحصول على منحة</div>
-          <div class="hub-brand" id="splashHubBrand">منحتي <span>AI</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Executive Cinema HUD -->
-    <div class="splash-cinema-hud" id="splashCinemaHud" dir="rtl">
-      <div class="splash-steps-strip" aria-hidden="true">
-        <span class="splash-pip pip-cv"><i></i><span id="splashPipCV">السيرة</span></span>
-        <span class="splash-pip pip-mot"><i></i><span id="splashPipMot">الدافع</span></span>
-        <span class="splash-pip pip-rec"><i></i><span id="splashPipRec">التوصية</span></span>
-        <span class="splash-pip pip-win"><i></i><span id="splashPipWin">المنحة</span></span>
-      </div>
-      <div class="splash-headline" id="splashHeadline">كل مستند متقن يقودك نحو المقابلة… ومنها إلى منحتك</div>
-      <div class="splash-hairline-meta">
-        <span id="splashStepLabel">تهيئة مساحة العمل الذكية</span>
-        <span id="splashPctLabel">0%</span>
-      </div>
-      <div class="splash-hairline-track">
-        <div class="splash-hairline-fill" id="splashProgressFill"></div>
-      </div>
-      <div class="splash-actions">
-        <button type="button" class="splash-skip-btn" id="splashEnterBtn" data-click="dismissMinhatiSplash" data-args="[true]">
-          <span id="splashEnterText">الدخول المباشر للمنصة</span>
-          <span id="splashEnterArrow" aria-hidden="true">←</span>
-        </button>
-      </div>
-    </div>
+  <div class="intro-stage">
+    <div class="intro-mark"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg></div>
+    <div class="intro-brand"><span data-intro="brand">منحتي</span> <b>AI</b></div>
+    <p class="intro-tag" data-intro="tag">طريقك من أول مستند حتى المنحة</p>
+    <ol class="intro-path">
+      <li class="intro-step is-cv"><span class="intro-step-ico"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg></span><span data-intro="step">السيرة الذاتية</span></li>
+      <li class="intro-step is-mot"><span class="intro-step-ico"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg></span><span data-intro="step">خطاب الدافع</span></li>
+      <li class="intro-step is-rec"><span class="intro-step-ico"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg></span><span data-intro="step">التوصية</span></li>
+      <li class="intro-step is-win"><span class="intro-step-ico"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></span><span data-intro="step">المنحة</span></li>
+    </ol>
+    <button type="button" class="intro-enter" id="splashEnterBtn"><span data-intro="enter">ابدأ الآن</span></button>
   </div>
 </div>
+<script src="intro.js?v=1"></script>
 
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol fill="none" id="ico-sparkles" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
@@ -805,7 +652,7 @@
   window.setTimeout(openWorkspace, 4500);
 })();
 </script>
-<script src="html-sections-loader.js?v=3"></script>
+<script src="html-sections-loader.js?v=4"></script>
 
 
 
