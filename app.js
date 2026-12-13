@@ -246,7 +246,7 @@ function customConfirm(message, title = 'تأكيد الإجراء') {
 /* ---------- Navigation & Theme (Unified) ---------- */
 const SUBPAGE_PARENT_MAP = {
   journey: 'opportunities',
-  command: 'command',
+  command: 'opportunities',
 };
 
 function syncNavigationState(targetId) {
