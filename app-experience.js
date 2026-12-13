@@ -341,7 +341,7 @@ function toggleSidebarCollapse() {
   const collapsed = document.body.classList.toggle('sidebar-collapsed');
   const btn = $('sidebarCollapseBtn');
   if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-  try { localStorage.setItem('minhati_sidebar_collapsed_v1', collapsed ? '1' : '0'); } catch {}
+  try { localStorage.setItem('minhati_sidebar_collapsed_v1', collapsed ? '1' : '0'); } catch (err) { console.debug('[Minhati]', err); }
 }
 (function initSaasShell() {
   try {
@@ -350,7 +350,7 @@ function toggleSidebarCollapse() {
       const btn = $('sidebarCollapseBtn');
       if (btn) btn.setAttribute('aria-expanded', 'false');
     }
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 })();
 
 function toggleAccountPasswordVisibility() {
@@ -403,7 +403,7 @@ const pendingMutNodes = new Set();
 try {
   localStorage.removeItem('minhati_live_en_cache_v1');
   localStorage.removeItem('minhati_live_en_cache_v2');
-} catch {}
+} catch (err) { console.debug('[Minhati]', err); }
 
 function normalizeTrKey(s) {
   return String(s || '').replace(/\s+/g, ' ').trim();
@@ -483,10 +483,10 @@ async function fetchLiveEnBatch(rawList, sessionToken) {
               const d2 = await r2.json();
               const t2 = postCleanEnTranslation(Array.isArray(d2?.[0]) ? d2[0].map(seg => seg?.[0] || '').join('') : '');
               if (t2) liveSessionEnMap.set(orig, t2);
-            } catch {}
+            } catch (err) { console.debug('[Minhati]', err); }
           }));
         }
-      } catch {}
+      } catch (err) { console.debug('[Minhati]', err); }
     }));
   }
 }
@@ -616,7 +616,7 @@ function translateSubtree(root, toEn) {
 }
 
 function rerenderAllDynamicWidgets() {
-  const safeCall = fn => { try { if (typeof fn === 'function') fn(); } catch {} };
+  const safeCall = fn => { try { if (typeof fn === 'function') fn(); } catch (err) { console.debug('[Minhati]', err); } };
   safeCall(() => { if (typeof renderProfile === 'function') renderProfile(); });
   safeCall(() => { if (typeof renderDocs === 'function') renderDocs(); });
   safeCall(() => { if (typeof renderSources === 'function') renderSources(); });
@@ -694,9 +694,9 @@ async function applyAppLanguage(lang) {
     }
 
     if (typeof window.syncMinhatiSplashLang === 'function') {
-      try { window.syncMinhatiSplashLang(currentUiLang); } catch {}
+      try { window.syncMinhatiSplashLang(currentUiLang); } catch (err) { console.debug('[Minhati]', err); }
     }
-    try { localStorage.setItem('minhati_ui_lang_v1', currentUiLang); } catch {}
+    try { localStorage.setItem('minhati_ui_lang_v1', currentUiLang); } catch (err) { console.debug('[Minhati]', err); }
   } finally {
     i18nApplying = false;
   }
@@ -726,7 +726,7 @@ async function applyAppLanguage(lang) {
 
 function toggleAppLanguage() {
   const next = currentUiLang === 'ar' ? 'en' : 'ar';
-  try { localStorage.setItem('minhati_ui_lang_manual_v1', next); } catch {}
+  try { localStorage.setItem('minhati_ui_lang_manual_v1', next); } catch (err) { console.debug('[Minhati]', err); }
   applyAppLanguage(next);
   toast(next === 'en' ? 'Switching interface to English...' : 'تمت العودة إلى الواجهة العربية الأصلية');
 }

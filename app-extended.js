@@ -26,13 +26,13 @@ function setCVInputMode(mode) {
   if (generate) generate.hidden = !hasTemplate;
   const output = document.querySelector('.document-output-pane');
   if (output) output.hidden = !hasTemplate;
-  try { localStorage.setItem('minhati_cv_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch {}
+  try { localStorage.setItem('minhati_cv_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch (err) { console.debug('[Minhati]', err); }
 }
 (function initCVInputMode() {
   try {
     const saved = localStorage.getItem('minhati_cv_input_mode_v1');
     if (saved === 'upload') setCVInputMode('upload');
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 })();
 
 /* Preserve the user's CV draft when switching between ATS and Europass.
@@ -216,7 +216,7 @@ function setMotInputMode(mode) {
   $('motModeBtnUpload')?.setAttribute('aria-selected', !isStruct ? 'true' : 'false');
   $('motPanelStructured')?.classList.toggle('active', isStruct);
   $('motPanelUpload')?.classList.toggle('active', !isStruct);
-  try { localStorage.setItem('minhati_mot_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch {}
+  try { localStorage.setItem('minhati_mot_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch (err) { console.debug('[Minhati]', err); }
 }
 function setRecInputMode(mode) {
   const isStruct = mode !== 'upload';
@@ -226,13 +226,13 @@ function setRecInputMode(mode) {
   $('recModeBtnUpload')?.setAttribute('aria-selected', !isStruct ? 'true' : 'false');
   $('recPanelStructured')?.classList.toggle('active', isStruct);
   $('recPanelUpload')?.classList.toggle('active', !isStruct);
-  try { localStorage.setItem('minhati_rec_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch {}
+  try { localStorage.setItem('minhati_rec_input_mode_v1', isStruct ? 'structured' : 'upload'); } catch (err) { console.debug('[Minhati]', err); }
 }
 (function initLetterInputModes() {
   try {
     if (localStorage.getItem('minhati_mot_input_mode_v1') === 'upload') setMotInputMode('upload');
     if (localStorage.getItem('minhati_rec_input_mode_v1') === 'upload') setRecInputMode('upload');
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 })();
 
 (function initCVScopeAndOrder() {
@@ -240,7 +240,7 @@ function setRecInputMode(mode) {
     const savedScope = localStorage.getItem('minhati_cv_scope_v1');
     setCVScope(savedScope === 'opportunity' ? 'opportunity' : 'general');
     reorderCVFieldsForType($('cvType')?.value || 'bachelor');
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 })();
 
 /* ---------- Recommendation Type Cards & Scope Switcher ---------- */
@@ -285,7 +285,7 @@ function setRecScope(scope) {
   $('recScopeBtnGeneral')?.setAttribute('aria-selected', !isOpp ? 'true' : 'false');
   $('recScopeBtnOpportunity')?.setAttribute('aria-selected', isOpp ? 'true' : 'false');
   $('recOpportunityBox')?.classList.toggle('open', isOpp);
-  try { localStorage.setItem('minhati_rec_scope_v1', isOpp ? 'opportunity' : 'general'); } catch {}
+  try { localStorage.setItem('minhati_rec_scope_v1', isOpp ? 'opportunity' : 'general'); } catch (err) { console.debug('[Minhati]', err); }
 }
 (function initRecUnifiedStudio() {
   try {
@@ -293,7 +293,7 @@ function setRecScope(scope) {
     setRecScope(savedScope === 'opportunity' ? 'opportunity' : 'general');
     const savedType = $('recType')?.value || 'scholarship';
     setRecType(['scholarship', 'academic', 'professional'].includes(savedType) ? savedType : 'scholarship');
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 })();
 
 /* ---------- Motivation Letter Scope Switcher (General vs. Specific) ---------- */
@@ -305,13 +305,13 @@ function setMotScope(scope) {
   $('motScopeBtnGeneral')?.setAttribute('aria-selected', !isOpp ? 'true' : 'false');
   $('motScopeBtnOpportunity')?.setAttribute('aria-selected', isOpp ? 'true' : 'false');
   $('motOpportunityBox')?.classList.toggle('open', isOpp);
-  try { localStorage.setItem('minhati_mot_scope_v1', isOpp ? 'opportunity' : 'general'); } catch {}
+  try { localStorage.setItem('minhati_mot_scope_v1', isOpp ? 'opportunity' : 'general'); } catch (err) { console.debug('[Minhati]', err); }
 }
 (function initMotScope() {
   try {
     const saved = localStorage.getItem('minhati_mot_scope_v1');
     setMotScope(saved === 'general' ? 'general' : 'opportunity');
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 })();
 
 /* ==========================================================================
@@ -624,7 +624,7 @@ window.addEventListener('pageshow', () => {
     if (remembered && $('accountEmail') && !$('accountEmail').value) {
       $('accountEmail').value = remembered;
     }
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 })();
 
 /* ==========================================================================
@@ -1192,7 +1192,7 @@ function flagInvalidField(el, msg) {
     el.classList.remove('input-guard-error');
     void el.offsetWidth;
     el.classList.add('input-guard-error');
-    try { el.focus(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch {}
+    try { el.focus(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { console.debug('[Minhati]', err); }
     setTimeout(() => { el.classList.remove('input-guard-error'); }, 3200);
   }
   toast(msg);
@@ -1389,7 +1389,7 @@ function guardField(elOrId, opts) {
     const url = URL.createObjectURL(blob);
     const link = $('pwaManifestLink');
     if (link) link.setAttribute('href', url);
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 })();
 
 /* ==========================================================================
@@ -1579,7 +1579,7 @@ function guardField(elOrId, opts) {
       gain.connect(ac.destination);
       osc.start();
       osc.stop(ac.currentTime + (duration || 0.28) + 0.02);
-    } catch (_) {}
+    } catch (err) { console.debug('[Minhati]', err); }
   }
 
   function playBurstChord() {
@@ -1761,7 +1761,7 @@ function guardField(elOrId, opts) {
   }
 
   window.dismissMinhatiSplash = function(instantSkip) {
-    try { localStorage.setItem(SPLASH_SEEN_KEY, '1'); } catch {}
+    try { localStorage.setItem(SPLASH_SEEN_KEY, '1'); } catch (err) { console.debug('[Minhati]', err); }
     if (dismissed) return;
     dismissed = true;
     timers.forEach(id => clearTimeout(id));
@@ -2146,7 +2146,7 @@ function guardField(elOrId, opts) {
   });
 
   let alreadySeenSplash = false;
-  try { alreadySeenSplash = localStorage.getItem(SPLASH_SEEN_KEY) === '1'; } catch {}
+  try { alreadySeenSplash = localStorage.getItem(SPLASH_SEEN_KEY) === '1'; } catch (err) { console.debug('[Minhati]', err); }
   if (alreadySeenSplash) {
     dismissed = true;
     splash.classList.add('is-hidden');
@@ -2223,13 +2223,13 @@ function guardField(elOrId, opts) {
    ========================================================================== */
 (function bootstrapMinhatiUI() {
   function runStartup() {
-    try { setSearchMode('global'); } catch {}
-    try { updateCVTemplateGuide(); } catch {}
-    try { renderReadinessBar(); } catch {}
-    try { populateStudioOppImports(); } catch {}
-    try { renderDocs(); } catch {}
-    try { commandRefresh(); } catch {}
-    try { syncOppFormFold(); } catch {}
+    try { setSearchMode('global'); } catch (err) { console.debug('[Minhati]', err); }
+    try { updateCVTemplateGuide(); } catch (err) { console.debug('[Minhati]', err); }
+    try { renderReadinessBar(); } catch (err) { console.debug('[Minhati]', err); }
+    try { populateStudioOppImports(); } catch (err) { console.debug('[Minhati]', err); }
+    try { renderDocs(); } catch (err) { console.debug('[Minhati]', err); }
+    try { commandRefresh(); } catch (err) { console.debug('[Minhati]', err); }
+    try { syncOppFormFold(); } catch (err) { console.debug('[Minhati]', err); }
 
     // Live preview bindings for Motivation & Recommendation studios
     ['motOutput', 'recOutput'].forEach(id => {
@@ -2282,7 +2282,7 @@ function guardField(elOrId, opts) {
       try {
         const curHash = String(window.location.hash || '');
         if (!curHash.startsWith('#page=')) history.replaceState(null, '', '#page=dashboard');
-      } catch {}
+      } catch (err) { console.debug('[Minhati]', err); }
     }
 
     // Apply preferred UI language (device language unless manually toggled)
@@ -2297,7 +2297,7 @@ function guardField(elOrId, opts) {
         if (typeof window.syncMinhatiSplashLang === 'function') window.syncMinhatiSplashLang('ar');
         renderEligibilityProfileGate();
       }
-    } catch {}
+    } catch (err) { console.debug('[Minhati]', err); }
   }
 
   if (document.readyState === 'loading') {

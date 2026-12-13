@@ -50,6 +50,7 @@ Minhati AI is a bilingual scholarship and opportunity workspace. It brings oppor
 ├── index.html
 ├── styles.css
 ├── styles-workspaces.css
+├── countries-data.js         # بيانات الدول والجنسيات
 ├── app.js
 ├── app-experience.js
 ├── app-extended.js

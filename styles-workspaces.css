@@ -1053,3 +1053,23 @@ body[data-theme="dark"] .sidebar-scroll > .nav-group .nav button.active .ico {
 .development-access-grid button:hover{border-color:var(--primary);color:var(--primary)}
 .development-access-note{margin:13px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-alt);color:var(--muted);font-size:.78rem;line-height:1.7}
 @media(max-width:680px){.development-access{padding:14px}.development-access-grid{grid-template-columns:1fr}.development-access-head{align-items:center}}
+
+/* ---------- Phone and touch fixes ---------- */
+@media (max-width: 600px) {
+  /* Three tabs do not fit side by side with icons: stack icon over label and let it wrap. */
+  .workspace-subtabs button { flex-direction: column; gap: 3px; min-width: 0; padding: 7px 4px; font-size: 11.5px; line-height: 1.35; white-space: normal; }
+  .workspace-subtabs-profile button { flex-direction: row; }
+  /* Show full titles instead of cutting them with an ellipsis. */
+  .search-mode-btn b, .search-mode-btn small, #quality .q-tab > div, #quality .q-tab small { white-space: normal; overflow-wrap: break-word; }
+  .stat-body span, .journey-stat small, .section .stat span { white-space: normal; }
+}
+@media (pointer: coarse) {
+  /* Comfortable touch targets. */
+  .section :where(button), .section :where(select, input:not([type="checkbox"], [type="radio"])) { min-height: 40px; }
+  .section .doc-studio-btn, .section .search-mode-btn, #quality .q-search-box input { min-height: 40px; }
+  .section .pw-toggle { width: 40px; height: 40px; }
+}
+@media (max-width: 900px) {
+  /* Below 16px, iOS Safari zooms the page when a field is focused. */
+  :is(input, select, textarea):not(#_), #matches #scholarshipUrl { font-size: 16px; }
+}

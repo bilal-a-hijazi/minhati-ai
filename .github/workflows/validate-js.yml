@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - name: Check application JavaScript syntax
-        run: node --check app.js
+        run: for f in *.js; do node --check "$f" || exit 1; done
       - name: Run feature contract tests
         run: node --test tests/feature-contracts.test.mjs
       - name: Smoke-test production Worker health and URL safety

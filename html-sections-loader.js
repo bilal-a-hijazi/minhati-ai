@@ -20,11 +20,12 @@
 
   await loadFragments(document);
   const scripts = [
-    'app.js?v=33',
-    'app-experience.js?v=1',
-    'app-extended.js?v=2',
+    'countries-data.js?v=1',
+    'app.js?v=34',
+    'app-experience.js?v=2',
+    'app-extended.js?v=3',
     'europass-studio.js?v=1',
-    'startup-recovery.js?v=1'
+    'startup-recovery.js?v=2'
   ];
   for (const src of scripts) {
     await new Promise((resolve, reject) => {

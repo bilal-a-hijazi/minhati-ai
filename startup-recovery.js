@@ -34,12 +34,12 @@
     splash.classList.add('is-hidden');
     splash.classList.remove('is-leaving', 'is-ready');
     document.body.classList.remove('splash-is-open', 'splash-revealing-app');
-    try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (_) {}
+    try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (err) { console.debug('[Minhati]', err); }
     try {
       if (typeof window.dismissMinhatiSplash === 'function') {
         window.dismissMinhatiSplash(true);
       }
-    } catch (_) {}
+    } catch (err) { console.debug('[Minhati]', err); }
   }
   var enter = document.getElementById('splashEnterBtn');
   if (enter) {
@@ -75,7 +75,7 @@
         current.classList.add('is-hidden');
         current.classList.remove('is-leaving');
         document.body.classList.remove('splash-is-open', 'splash-revealing-app');
-        try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (_) {}
+        try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (err) { console.debug('[Minhati]', err); }
       }
     }, 450);
   }
@@ -96,7 +96,7 @@
       if (current && !current.classList.contains('is-hidden')) {
         current.classList.add('is-hidden');
         document.body.classList.remove('splash-is-open', 'splash-revealing-app');
-        try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (_) {}
+        try { localStorage.setItem('minhati_splash_seen_v1', '1'); } catch (err) { console.debug('[Minhati]', err); }
       }
     }, 450);
   }, true);

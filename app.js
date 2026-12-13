@@ -52,35 +52,12 @@ let minhatiChatHistory = [];
 let minhatiChatBusy = false;
 
 /* ---------- Global Country Picker ---------- */
-const MINHATI_COUNTRIES = [
-'أفغانستان','ألبانيا','الجزائر','أندورا','أنغولا','أنتيغوا وباربودا','الأرجنتين','أرمينيا','أستراليا','النمسا','أذربيجان','الباهاما','البحرين','بنغلاديش','باربادوس','بيلاروس','بلجيكا','بليز','بنين','بوتان','بوليفيا','البوسنة والهرسك','بوتسوانا','البرازيل','بروناي','بلغاريا','بوركينا فاسو','بوروندي','الرأس الأخضر','كمبوديا','الكاميرون','كندا','جمهورية أفريقيا الوسطى','تشاد','تشيلي','الصين','كولومبيا','جزر القمر','الكونغو','جمهورية الكونغو الديمقراطية','ساحل العاج','كوستاريكا','كرواتيا','كوبا','قبرص','التشيك','الدنمارك','جيبوتي','دومينيكا','جمهورية الدومينيكان','الإكوادور','مصر','السلفادور','غينيا الاستوائية','إريتريا','إستونيا','إسواتيني','إثيوبيا','فيجي','فنلندا','فرنسا','الغابون','غامبيا','جورجيا','ألمانيا','غانا','اليونان','غرينادا','غواتيمالا','غينيا','غينيا بيساو','غيانا','هايتي','هندوراس','المجر','آيسلندا','الهند','إندونيسيا','إيران','العراق','أيرلندا','إيطاليا','جامايكا','اليابان','الأردن','كازاخستان','كينيا','كيريباتي','الكويت','قرغيزستان','لاوس','لاتفيا','لبنان','ليسوتو','ليبيريا','ليبيا','ليختنشتاين','ليتوانيا','لوكسمبورغ','مدغشقر','ملاوي','ماليزيا','المالديف','مالي','مالطا','جزر مارشال','موريتانيا','موريشيوس','المكسيك','ميكرونيزيا','مولدوفا','موناكو','منغوليا','الجبل الأسود','المغرب','موزمبيق','ميانمار','ناميبيا','ناورو','نيبال','هولندا','نيوزيلندا','نيكاراغوا','النيجر','نيجيريا','كوريا الشمالية','مقدونيا الشمالية','النرويج','عُمان','باكستان','بالاو','فلسطين','بنما','بابوا غينيا الجديدة','باراغواي','بيرو','الفلبين','بولندا','البرتغال','قطر','رومانيا','روسيا','رواندا','سانت كيتس ونيفيس','سانت لوسيا','سانت فنسنت والغرينادين','ساموا','سان مارينو','ساو تومي وبرينسيب','السعودية','السنغال','صربيا','سيشل','سيراليون','سنغافورة','سلوفاكيا','سلوفينيا','جزر سليمان','الصومال','جنوب أفريقيا','كوريا الجنوبية','جنوب السودان','إسبانيا','سريلانكا','السودان','سورينام','السويد','سويسرا','سوريا','طاجيكستان','تنزانيا','تايلاند','تيمور الشرقية','توغو','تونغا','ترينيداد وتوباغو','تونس','تركيا','تركمانستان','توفالو','أوغندا','أوكرانيا','الإمارات العربية المتحدة','المملكة المتحدة','الولايات المتحدة','أوروغواي','أوزبكستان','فانواتو','الفاتيكان','فنزويلا','فيتنام','اليمن','زامبيا','زيمبابوي','تايوان','كوسوفو'
-].sort((a,b)=>a.localeCompare(b,'ar'));
-// أسماء الجنسيات بصيغة الصفة فقط، دون تكرار اسم الدولة بجانبها.
-const MINHATI_DEMONYMS = {
-'أفغانستان':'أفغاني','ألبانيا':'ألباني','الجزائر':'جزائري','أندورا':'أندوري','أنغولا':'أنغولي','أنتيغوا وباربودا':'أنتيغوي','الأرجنتين':'أرجنتيني','أرمينيا':'أرميني','أستراليا':'أسترالي','النمسا':'نمساوي','أذربيجان':'أذربيجاني','الباهاما':'باهامي','البحرين':'بحريني','بنغلاديش':'بنغلاديشي','باربادوس':'باربادوسي','بيلاروس':'بيلاروسي','بلجيكا':'بلجيكي','بليز':'بليزي','بنين':'بنيني','بوتان':'بوتاني','بوليفيا':'بوليفي','البوسنة والهرسك':'بوسني','بوتسوانا':'بوتسواني','البرازيل':'برازيلي','بروناي':'بروناوي','بلغاريا':'بلغاري','بوركينا فاسو':'بوركيني','بوروندي':'بوروندي','الرأس الأخضر':'رأس أخضري','كمبوديا':'كمبودي','الكاميرون':'كاميروني','كندا':'كندي','جمهورية أفريقيا الوسطى':'أفريقي أوسطي','تشاد':'تشادي','تشيلي':'تشيلي','الصين':'صيني','كولومبيا':'كولومبي','جزر القمر':'قمري','الكونغو':'كونغولي','جمهورية الكونغو الديمقراطية':'كونغولي','ساحل العاج':'إيفواري','كوستاريكا':'كوستاريكي','كرواتيا':'كرواتي','كوبا':'كوبي','قبرص':'قبرصي','التشيك':'تشيكي','الدنمارك':'دنماركي','جيبوتي':'جيبوتي','دومينيكا':'دومينيكي','جمهورية الدومينيكان':'دومينيكاني','الإكوادور':'إكوادوري','مصر':'مصري','السلفادور':'سلفادوري','غينيا الاستوائية':'غيني استوائي','إريتريا':'إريتري','إستونيا':'إستوني','إسواتيني':'إسواتيني','إثيوبيا':'إثيوبي','فيجي':'فيجي','فنلندا':'فنلندي','فرنسا':'فرنسي','الغابون':'غابوني','غامبيا':'غامبي','جورجيا':'جورجي','ألمانيا':'ألماني','غانا':'غاني','اليونان':'يوناني','غرينادا':'غرينادي','غواتيمالا':'غواتيمالي','غينيا':'غيني','غينيا بيساو':'غيني بيساوي','غيانا':'غياني','هايتي':'هايتي','هندوراس':'هندوراسي','المجر':'مجري','آيسلندا':'آيسلندي','الهند':'هندي','إندونيسيا':'إندونيسي','إيران':'إيراني','العراق':'عراقي','أيرلندا':'أيرلندي','إيطاليا':'إيطالي','جامايكا':'جامايكي','اليابان':'ياباني','الأردن':'أردني','كازاخستان':'كازاخستاني','كينيا':'كيني','كيريباتي':'كيريباتي','الكويت':'كويتي','قرغيزستان':'قرغيزستاني','لاوس':'لاوسي','لاتفيا':'لاتفي','لبنان':'لبناني','ليسوتو':'ليسوتي','ليبيريا':'ليبيري','ليبيا':'ليبي','ليختنشتاين':'ليختنشتايني','ليتوانيا':'ليتواني','لوكسمبورغ':'لوكسمبورغي','مدغشقر':'مدغشقري','ملاوي':'ملاوي','ماليزيا':'ماليزي','المالديف':'مالديفي','مالي':'مالي','مالطا':'مالطي','جزر مارشال':'مارشالي','موريتانيا':'موريتاني','موريشيوس':'موريشيوسي','المكسيك':'مكسيكي','ميكرونيزيا':'ميكرونيزي','مولدوفا':'مولدوفي','موناكو':'موناكي','منغوليا':'منغولي','الجبل الأسود':'مونتينيغري','المغرب':'مغربي','موزمبيق':'موزمبيقي','ميانمار':'ميانماري','ناميبيا':'ناميبي','ناورو':'ناوروي','نيبال':'نيبالي','هولندا':'هولندي','نيوزيلندا':'نيوزيلندي','نيكاراغوا':'نيكاراغوي','النيجر':'نيجري','نيجيريا':'نيجيري','كوريا الشمالية':'كوري شمالي','مقدونيا الشمالية':'مقدوني شمالي','النرويج':'نرويجي','عُمان':'عُماني','باكستان':'باكستاني','بالاو':'بالاوي','فلسطين':'فلسطيني','بنما':'بنمي','بابوا غينيا الجديدة':'بابوي','باراغواي':'باراغواياني','بيرو':'بيروفي','الفلبين':'فلبيني','بولندا':'بولندي','البرتغال':'برتغالي','قطر':'قطري','رومانيا':'روماني','روسيا':'روسي','رواندا':'رواندي','سانت كيتس ونيفيس':'كيتسي','سانت لوسيا':'لوسي','سانت فنسنت والغرينادين':'فنسنتي','ساموا':'ساموي','سان مارينو':'سان ماريني','ساو تومي وبرينسيب':'ساوتومي','السعودية':'سعودي','السنغال':'سنغالي','صربيا':'صربي','سيشل':'سيشلي','سيراليون':'سيراليوني','سنغافورة':'سنغافوري','سلوفاكيا':'سلوفاكي','سلوفينيا':'سلوفيني','جزر سليمان':'سليماني','الصومال':'صومالي','جنوب أفريقيا':'جنوب أفريقي','كوريا الجنوبية':'كوري جنوبي','جنوب السودان':'جنوب سوداني','إسبانيا':'إسباني','سريلانكا':'سريلانكي','السودان':'سوداني','سورينام':'سورينامي','السويد':'سويدي','سويسرا':'سويسري','سوريا':'سوري','طاجيكستان':'طاجيكي','تنزانيا':'تنزاني','تايلاند':'تايلندي','تيمور الشرقية':'تيموري شرقي','توغو':'توغولي','تونغا':'تونغي','ترينيداد وتوباغو':'ترينيدادي','تونس':'تونسي','تركيا':'تركي','تركمانستان':'تركماني','توفالو':'توفالي','أوغندا':'أوغندي','أوكرانيا':'أوكراني','الإمارات العربية المتحدة':'إماراتي','المملكة المتحدة':'بريطاني','الولايات المتحدة':'أمريكي','أوروغواي':'أوروغواياني','أوزبكستان':'أوزبكي','فانواتو':'فانواتي','الفاتيكان':'فاتيكاني','فنزويلا':'فنزويلي','فيتنام':'فيتنامي','اليمن':'يمني','زامبيا':'زامبي','زيمبابوي':'زيمبابوي','تايوان':'تايواني','كوسوفو':'كوسوفي'
-};
 function getNationalityLabel(countryName) { return MINHATI_DEMONYMS[countryName] || countryName; }
-// مرادفات شائعة لأسماء الدول: البحث بها يعرض الاسم الرسمي الموحد في نتيجة واحدة.
-const MINHATI_COUNTRY_ALIASES = {
-  'الولايات المتحدة':['أمريكا','الولايات','الولايات المتحدة الأمريكية','امريكا','USA','US'],
-  'المملكة المتحدة':['بريطانيا','إنجلترا','انجلترا','UK','بريطانيا العظمى'],
-  'أذربيجان':['اذربيجان','أذربيجاني','اذربيجاني'],
-  'الإمارات العربية المتحدة':['الإمارات','الامارات','الإمارات العربية','امارات'],
-  'كوريا الجنوبية':['كوريا','كوريا الجنوبيه'],
-  'جمهورية الكونغو الديمقراطية':['الكونغو الديمقراطية'],
-  'جمهورية الدومينيكان':['الدومينيكان'],
-  'هولندا':['الأراضي المنخفضة','نيذرلاندز'],
-  'الرأس الأخضر':['كابو فيردي'],
-  'ميانمار':['بورما'],
-  'ساحل العاج':['كوت ديفوار','كوت ديفوار'],
-  'فلسطين':['دولة فلسطين']
-};
 function normalizeCountrySearch(value) {
   return String(value || '').toLocaleLowerCase('ar')
     .replace(/[أإآٱ]/g, 'ا').replace(/[ىي]/g, 'ي').replace(/ة/g, 'ه')
     .replace(/[ًٌٍَُِّْـ]/g, '').replace(/[.,،]/g, ' ').replace(/\s+/g, ' ').trim();
 }
-const MINHATI_COUNTRIES_EN = {"أفغانستان": ["Afghanistan", "Afghan"], "ألبانيا": ["Albania", "Albanian"], "الجزائر": ["Algeria", "Algerian"], "أندورا": ["Andorra", "Andorran"], "أنغولا": ["Angola", "Angolan"], "أنتيغوا وباربودا": ["Antigua and Barbuda", "Antiguan"], "الأرجنتين": ["Argentina", "Argentine"], "أرمينيا": ["Armenia", "Armenian"], "أستراليا": ["Australia", "Australian"], "النمسا": ["Austria", "Austrian"], "أذربيجان": ["Azerbaijan", "Azerbaijani"], "الباهاما": ["Bahamas", "Bahamian"], "البحرين": ["Bahrain", "Bahraini"], "بنغلاديش": ["Bangladesh", "Bangladeshi"], "باربادوس": ["Barbados", "Barbadian"], "بيلاروس": ["Belarus", "Belarusian"], "بلجيكا": ["Belgium", "Belgian"], "بليز": ["Belize", "Belizean"], "بنين": ["Benin", "Beninese"], "بوتان": ["Bhutan", "Bhutanese"], "بوليفيا": ["Bolivia", "Bolivian"], "البوسنة والهرسك": ["Bosnia and Herzegovina", "Bosnian"], "بوتسوانا": ["Botswana", "Motswana"], "البرازيل": ["Brazil", "Brazilian"], "بروناي": ["Brunei", "Bruneian"], "بلغاريا": ["Bulgaria", "Bulgarian"], "بوركينا فاسو": ["Burkina Faso", "Burkinabe"], "بوروندي": ["Burundi", "Burundian"], "الرأس الأخضر": ["Cabo Verde", "Cape Verdean"], "كمبوديا": ["Cambodia", "Cambodian"], "الكاميرون": ["Cameroon", "Cameroonian"], "كندا": ["Canada", "Canadian"], "جمهورية أفريقيا الوسطى": ["Central African Republic", "Central African"], "تشاد": ["Chad", "Chadian"], "تشيلي": ["Chile", "Chilean"], "الصين": ["China", "Chinese"], "كولومبيا": ["Colombia", "Colombian"], "جزر القمر": ["Comoros", "Comoran"], "الكونغو": ["Congo", "Congolese"], "جمهورية الكونغو الديمقراطية": ["Democratic Republic of the Congo", "Congolese (DRC)"], "ساحل العاج": ["Cote d'Ivoire", "Ivorian"], "كوستاريكا": ["Costa Rica", "Costa Rican"], "كرواتيا": ["Croatia", "Croatian"], "كوبا": ["Cuba", "Cuban"], "قبرص": ["Cyprus", "Cypriot"], "التشيك": ["Czech Republic", "Czech"], "الدنمارك": ["Denmark", "Danish"], "جيبوتي": ["Djibouti", "Djiboutian"], "دومينيكا": ["Dominica", "Dominican"], "جمهورية الدومينيكان": ["Dominican Republic", "Dominican"], "الإكوادور": ["Ecuador", "Ecuadorian"], "مصر": ["Egypt", "Egyptian"], "السلفادور": ["El Salvador", "Salvadoran"], "غينيا الاستوائية": ["Equatorial Guinea", "Equatorial Guinean"], "إريتريا": ["Eritrea", "Eritrean"], "إستونيا": ["Estonia", "Estonian"], "إسواتيني": ["Eswatini", "Swazi"], "إثيوبيا": ["Ethiopia", "Ethiopian"], "فيجي": ["Fiji", "Fijian"], "فنلندا": ["Finland", "Finnish"], "فرنسا": ["France", "French"], "الغابون": ["Gabon", "Gabonese"], "غامبيا": ["Gambia", "Gambian"], "جورجيا": ["Georgia", "Georgian"], "ألمانيا": ["Germany", "German"], "غانا": ["Ghana", "Ghanaian"], "اليونان": ["Greece", "Greek"], "غرينادا": ["Grenada", "Grenadian"], "غواتيمالا": ["Guatemala", "Guatemalan"], "غينيا": ["Guinea", "Guinean"], "غينيا بيساو": ["Guinea-Bissau", "Bissau-Guinean"], "غيانا": ["Guyana", "Guyanese"], "هايتي": ["Haiti", "Haitian"], "هندوراس": ["Honduras", "Honduran"], "المجر": ["Hungary", "Hungarian"], "آيسلندا": ["Iceland", "Icelandic"], "الهند": ["India", "Indian"], "إندونيسيا": ["Indonesia", "Indonesian"], "إيران": ["Iran", "Iranian"], "العراق": ["Iraq", "Iraqi"], "أيرلندا": ["Ireland", "Irish"], "إيطاليا": ["Italy", "Italian"], "جامايكا": ["Jamaica", "Jamaican"], "اليابان": ["Japan", "Japanese"], "الأردن": ["Jordan", "Jordanian"], "كازاخستان": ["Kazakhstan", "Kazakh"], "كينيا": ["Kenya", "Kenyan"], "كيريباتي": ["Kiribati", "I-Kiribati"], "الكويت": ["Kuwait", "Kuwaiti"], "قرغيزستان": ["Kyrgyzstan", "Kyrgyz"], "لاوس": ["Laos", "Lao"], "لاتفيا": ["Latvia", "Latvian"], "لبنان": ["Lebanon", "Lebanese"], "ليسوتو": ["Lesotho", "Mosotho"], "ليبيريا": ["Liberia", "Liberian"], "ليبيا": ["Libya", "Libyan"], "ليختنشتاين": ["Liechtenstein", "Liechtensteiner"], "ليتوانيا": ["Lithuania", "Lithuanian"], "لوكسمبورغ": ["Luxembourg", "Luxembourgish"], "مدغشقر": ["Madagascar", "Malagasy"], "ملاوي": ["Malawi", "Malawian"], "ماليزيا": ["Malaysia", "Malaysian"], "المالديف": ["Maldives", "Maldivian"], "مالي": ["Mali", "Malian"], "مالطا": ["Malta", "Maltese"], "جزر مارشال": ["Marshall Islands", "Marshallese"], "موريتانيا": ["Mauritania", "Mauritanian"], "موريشيوس": ["Mauritius", "Mauritian"], "المكسيك": ["Mexico", "Mexican"], "ميكرونيزيا": ["Micronesia", "Micronesian"], "مولدوفا": ["Moldova", "Moldovan"], "موناكو": ["Monaco", "Monegasque"], "منغوليا": ["Mongolia", "Mongolian"], "الجبل الأسود": ["Montenegro", "Montenegrin"], "المغرب": ["Morocco", "Moroccan"], "موزمبيق": ["Mozambique", "Mozambican"], "ميانمار": ["Myanmar", "Burmese"], "ناميبيا": ["Namibia", "Namibian"], "ناورو": ["Nauru", "Nauruan"], "نيبال": ["Nepal", "Nepalese"], "هولندا": ["Netherlands", "Dutch"], "نيوزيلندا": ["New Zealand", "New Zealander"], "نيكاراغوا": ["Nicaragua", "Nicaraguan"], "النيجر": ["Niger", "Nigerien"], "نيجيريا": ["Nigeria", "Nigerian"], "كوريا الشمالية": ["North Korea", "North Korean"], "مقدونيا الشمالية": ["North Macedonia", "Macedonian"], "النرويج": ["Norway", "Norwegian"], "عُمان": ["Oman", "Omani"], "باكستان": ["Pakistan", "Pakistani"], "بالاو": ["Palau", "Palauan"], "فلسطين": ["Palestine", "Palestinian"], "بنما": ["Panama", "Panamanian"], "بابوا غينيا الجديدة": ["Papua New Guinea", "Papua New Guinean"], "باراغواي": ["Paraguay", "Paraguayan"], "بيرو": ["Peru", "Peruvian"], "الفلبين": ["Philippines", "Filipino"], "بولندا": ["Poland", "Polish"], "البرتغال": ["Portugal", "Portuguese"], "قطر": ["Qatar", "Qatari"], "رومانيا": ["Romania", "Romanian"], "روسيا": ["Russia", "Russian"], "رواندا": ["Rwanda", "Rwandan"], "سانت كيتس ونيفيس": ["Saint Kitts and Nevis", "Kittitian"], "سانت لوسيا": ["Saint Lucia", "Saint Lucian"], "سانت فنسنت والغرينادين": ["Saint Vincent and the Grenadines", "Vincentian"], "ساموا": ["Samoa", "Samoan"], "سان مارينو": ["San Marino", "Sammarinese"], "ساو تومي وبرينسيب": ["Sao Tome and Principe", "Sao Tomean"], "السعودية": ["Saudi Arabia", "Saudi"], "السنغال": ["Senegal", "Senegalese"], "صربيا": ["Serbia", "Serbian"], "سيشل": ["Seychelles", "Seychellois"], "سيراليون": ["Sierra Leone", "Sierra Leonean"], "سنغافورة": ["Singapore", "Singaporean"], "سلوفاكيا": ["Slovakia", "Slovak"], "سلوفينيا": ["Slovenia", "Slovenian"], "جزر سليمان": ["Solomon Islands", "Solomon Islander"], "الصومال": ["Somalia", "Somali"], "جنوب أفريقيا": ["South Africa", "South African"], "كوريا الجنوبية": ["South Korea", "South Korean"], "جنوب السودان": ["South Sudan", "South Sudanese"], "إسبانيا": ["Spain", "Spanish"], "سريلانكا": ["Sri Lanka", "Sri Lankan"], "السودان": ["Sudan", "Sudanese"], "سورينام": ["Suriname", "Surinamese"], "السويد": ["Sweden", "Swedish"], "سويسرا": ["Switzerland", "Swiss"], "سوريا": ["Syria", "Syrian"], "طاجيكستان": ["Tajikistan", "Tajik"], "تنزانيا": ["Tanzania", "Tanzanian"], "تايلاند": ["Thailand", "Thai"], "تيمور الشرقية": ["Timor-Leste", "Timorese"], "توغو": ["Togo", "Togolese"], "تونغا": ["Tonga", "Tongan"], "ترينيداد وتوباغو": ["Trinidad and Tobago", "Trinidadian"], "تونس": ["Tunisia", "Tunisian"], "تركيا": ["Turkey", "Turkish"], "تركمانستان": ["Turkmenistan", "Turkmen"], "توفالو": ["Tuvalu", "Tuvaluan"], "أوغندا": ["Uganda", "Ugandan"], "أوكرانيا": ["Ukraine", "Ukrainian"], "الإمارات العربية المتحدة": ["United Arab Emirates", "Emirati"], "المملكة المتحدة": ["United Kingdom", "British"], "الولايات المتحدة": ["United States", "American"], "أوروغواي": ["Uruguay", "Uruguayan"], "أوزبكستان": ["Uzbekistan", "Uzbek"], "فانواتو": ["Vanuatu", "Ni-Vanuatu"], "الفاتيكان": ["Vatican City", "Vatican"], "فنزويلا": ["Venezuela", "Venezuelan"], "فيتنام": ["Vietnam", "Vietnamese"], "اليمن": ["Yemen", "Yemeni"], "زامبيا": ["Zambia", "Zambian"], "زيمبابوي": ["Zimbabwe", "Zimbabwean"], "تايوان": ["Taiwan", "Taiwanese"], "كوسوفو": ["Kosovo", "Kosovar"]};
 function renderCountryMenu(inputId) {
   const input = $(inputId), menu = $(inputId + 'Options');
   if (!input || !menu) return;
@@ -280,7 +257,7 @@ function accountRestorePendingWorkspace() {
   try {
     target = sessionStorage.getItem(MINHATI_PENDING_WORKSPACE_KEY) || '';
     sessionStorage.removeItem(MINHATI_PENDING_WORKSPACE_KEY);
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
   if (MINHATI_PRIVATE_WORKSPACE_PAGES.has(target)) {
     showPage(target, { instantScroll: true });
     return true;
@@ -295,12 +272,12 @@ function showPage(id, opts = {}) {
   // Editing, saving and profile-powered actions are gated separately.
   id = requestedId;
   const targetId = validIds.has(id) ? id : 'dashboard';
-  try { sessionStorage.setItem('minhati_active_page_v1', targetId); } catch {}
+  try { sessionStorage.setItem('minhati_active_page_v1', targetId); } catch (err) { console.debug('[Minhati]', err); }
   if (!opts.skipHash) {
     try {
       const nextHash = '#page=' + encodeURIComponent(targetId);
       if (window.location.hash !== nextHash) history.replaceState(null, '', nextHash);
-    } catch {}
+    } catch (err) { console.debug('[Minhati]', err); }
   }
 
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === targetId));
@@ -327,9 +304,9 @@ function showPage(id, opts = {}) {
     try {
       if (typeof renderSearchContextPreviews === 'function') renderSearchContextPreviews();
       if (typeof syncSearchModeTranslations === 'function') syncSearchModeTranslations();
-    } catch {}
+    } catch (err) { console.debug('[Minhati]', err); }
   } else if (targetId === 'matches' && typeof renderEligibilityProfileGate === 'function') {
-    try { renderEligibilityProfileGate(); } catch {}
+    try { renderEligibilityProfileGate(); } catch (err) { console.debug('[Minhati]', err); }
   }
 
   if (isEn && typeof translateSubtreeLive === 'function') {
@@ -365,11 +342,11 @@ function getPersistedPageId() {
     const h = String(window.location.hash || '');
     const m = h.match(/^#page=([a-zA-Z0-9_-]+)$/);
     if (m && m[1]) return m[1];
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
   try {
     const s = String(sessionStorage.getItem('minhati_active_page_v1') || '').trim();
     if (s) return s;
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
   return '';
 }
 function toggleMobileSheet(open) {
@@ -392,7 +369,7 @@ function applyTheme(theme) {
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', dark ? '#090D16' : '#0F172A');
-  try { localStorage.setItem('minhati_theme_v1', dark ? 'dark' : 'light'); } catch {}
+  try { localStorage.setItem('minhati_theme_v1', dark ? 'dark' : 'light'); } catch (err) { console.debug('[Minhati]', err); }
 }
 function toggleTheme() { applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'); }
 try { applyTheme(localStorage.getItem('minhati_theme_v1') || 'light'); } catch { applyTheme('light'); }
@@ -554,7 +531,7 @@ function collectFormState() {
 }
 let formSaveTimer = null;
 function persistFormStateNow() {
-  try { put('minhati_form_state_v1', collectFormState()); } catch {}
+  try { put('minhati_form_state_v1', collectFormState()); } catch (err) { console.debug('[Minhati]', err); }
 }
 function saveFormState() {
   // Debounce frequent input events to avoid synchronous storage writes per keystroke.
@@ -597,7 +574,7 @@ function loadChecklists() {
     cb.addEventListener('change', () => {
       const cur = get(CHECKLIST_STORE_KEY, {});
       cur[cb.dataset.chk] = cb.checked;
-      try { put(CHECKLIST_STORE_KEY, cur); } catch {}
+      try { put(CHECKLIST_STORE_KEY, cur); } catch (err) { console.debug('[Minhati]', err); }
     });
   });
 }
@@ -697,9 +674,9 @@ function getDocsTrack() {
     const raw = localStorage.getItem('minhati_docs_track_v1');
     if (!raw) return 'bachelor';
     let saved = raw;
-    try { saved = JSON.parse(raw); } catch {}
+    try { saved = JSON.parse(raw); } catch (err) { console.debug('[Minhati]', err); }
     if (saved && DOCS_TRACK_CONFIG[saved]) return saved;
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
   return 'bachelor';
 }
 
@@ -856,7 +833,7 @@ function renderSources() {
   if (!el) return;
   if (!a.length) {
     el.innerHTML = '<div class="empty">لم تضف مصادر بعد. يمكنك تفعيل أي مصدر من المكتبة المقترحة أدناه متى شئت.</div>';
-    try { renderCuratedSources(); } catch {}
+    try { renderCuratedSources(); } catch (err) { console.debug('[Minhati]', err); }
     renderStats();
     return;
   }
@@ -881,7 +858,7 @@ function renderSources() {
         </button>
       </div>`;
     }).join('');
-  try { renderCuratedSources(); } catch {}
+  try { renderCuratedSources(); } catch (err) { console.debug('[Minhati]', err); }
   renderStats();
 }
 function addSource() {
@@ -1672,7 +1649,7 @@ async function runSearchMode(mode = activeSearchMode) {
       sourceUrl: safeUrl(r.sourceUrl || r.url || ''),
       url: safeUrl(r.sourceUrl || r.url || '')
     })).filter(r => r.title);
-    try { put('minhati_latest_results_v1', latestResults); } catch {}
+    try { put('minhati_latest_results_v1', latestResults); } catch (err) { console.debug('[Minhati]', err); }
 
     if (latestResults.length) {
       resultsEl.innerHTML = latestResults.map((r, i) => resultCard(r, i)).join('');
@@ -2005,7 +1982,7 @@ function renderOpportunityTracker() {
     if (!o.deadline || !Number.isFinite(d.deadline?.getTime?.())) deadlineText = 'غير محدد — اضغط تعديل لإضافته';
     else { try { deadlineText = d.deadline.toLocaleString('ar', { dateStyle: 'long', timeStyle: 'short', timeZone: o.timezone || undefined }); } catch { deadlineText = o.deadline; } }
     let startDateLabel = d.startDate || 'غير محدد';
-    try { if (d.startDate) startDateLabel = new Date(d.startDate + 'T00:00:00').toLocaleDateString('ar', { year:'numeric', month:'long', day:'numeric' }); } catch {}
+    try { if (d.startDate) startDateLabel = new Date(d.startDate + 'T00:00:00').toLocaleDateString('ar', { year:'numeric', month:'long', day:'numeric' }); } catch (err) { console.debug('[Minhati]', err); }
     const countdownLabel = d.days === null ? 'المدة غير محددة' : d.days < 0 ? `انتهى الموعد منذ ${Math.abs(d.days)} يوم` : d.days === 0 ? 'آخر يوم للتقديم' : `متبقي ${d.days} يوم`;
     const countdownClass = (d.days !== null && d.days < 0) || red ? 'urgent' : '';
 
@@ -2196,7 +2173,7 @@ function setCVScope(scope) {
   $('cvScopeBtnGeneral')?.setAttribute('aria-selected', !isOpp ? 'true' : 'false');
   $('cvScopeBtnOpportunity')?.setAttribute('aria-selected', isOpp ? 'true' : 'false');
   $('cvOpportunityBox')?.classList.toggle('open', isOpp);
-  try { localStorage.setItem('minhati_cv_scope_v1', isOpp ? 'opportunity' : 'general'); } catch {}
+  try { localStorage.setItem('minhati_cv_scope_v1', isOpp ? 'opportunity' : 'general'); } catch (err) { console.debug('[Minhati]', err); }
 }
 function setCVType(type) {
   if (!['bachelor', 'master', 'job'].includes(type)) return;
@@ -2591,8 +2568,8 @@ function cvInline(text) {
 /* ---------- AI-powered CV format compatibility review ---------- */
 function parseCVFormatReview(raw) {
   const clean=String(raw||'').trim().replace(/^\s*\{?\s*/,'{');
-  try{return JSON.parse(clean)}catch{}
-  const m=String(raw||'').match(/\{[\s\S]*\}/);if(m){try{return JSON.parse(m[0])}catch{}}
+  try{return JSON.parse(clean)}catch (err) { console.debug('[Minhati]', err); }
+  const m=String(raw||'').match(/\{[\s\S]*\}/);if(m){try{return JSON.parse(m[0])}catch (err) { console.debug('[Minhati]', err); }}
   return null;
 }
 async function analyzeCVFormatWithAI(format) {
@@ -2699,7 +2676,7 @@ function setCVFontOptions() {
   const tpl = $('cvTemplate')?.value === 'europass' ? 'europass' : 'standard';
   const options = CV_FONT_SETS[tpl], previous = select.value || '';
   select.innerHTML = options.map(([v,l]) => '<option value="' + esc(v) + '">' + esc(l) + '</option>').join('');
-  let stored = ''; try { stored = localStorage.getItem('minhati_cv_font_' + tpl) || ''; } catch {}
+  let stored = ''; try { stored = localStorage.getItem('minhati_cv_font_' + tpl) || ''; } catch (err) { console.debug('[Minhati]', err); }
   select.value = [previous,stored].find(v => options.some(o => o[0] === v)) || 'Arial';
   const hint = $('cvFontHint'); if (hint) hint.textContent = tpl === 'europass' ? 'خطوط مناسبة لتنسيق Europass ودعم العربية' : 'خطوط شائعة وواضحة لمستندات ATS';
   if ($('cvLivePreview')?.classList.contains('open')) renderLiveCVPreview();
@@ -2707,7 +2684,7 @@ function setCVFontOptions() {
 function setCVFont(value) {
   const select = $('cvFont'); if (select && [...select.options].some(o => o.value === value)) select.value = value;
   const tpl = $('cvTemplate')?.value === 'europass' ? 'europass' : 'standard';
-  try { localStorage.setItem('minhati_cv_font_' + tpl, select?.value || 'Arial'); } catch {}
+  try { localStorage.setItem('minhati_cv_font_' + tpl, select?.value || 'Arial'); } catch (err) { console.debug('[Minhati]', err); }
   if ($('cvLivePreview')?.classList.contains('open')) renderLiveCVPreview();
 }
 function buildCVTemplate(text, outputLanguage = 'auto') {
@@ -2925,7 +2902,7 @@ function printLetter(outputId, fileTitle, languageId) {
 
 </head><body>${formatLetterHtml(text)}</body></html>`);
   w.document.close(); w.focus();
-  setTimeout(() => { try { w.print(); } catch {} }, 600);
+  setTimeout(() => { try { w.print(); } catch (err) { console.debug('[Minhati]', err); } }, 600);
 }
 async function downloadLetterDocx(outputId, filename, languageId) {
   try { await loadExternalLibrary('docx'); } catch (e) { toast(e.message); return; }
@@ -2957,7 +2934,7 @@ async function downloadLetterDocx(outputId, filename, languageId) {
 
 /* ---------- Eligibility Analysis ---------- */
 function saveAnalysisResult(rawText) {
-  try { const el = $('analysisResult').querySelector('.facts'); put('minhati_analysis_text_v1', typeof rawText === 'string' ? rawText : (el ? el.innerText : '')); if (lastEligibilitySource) put('minhati_analysis_source_v1', lastEligibilitySource); } catch {}
+  try { const el = $('analysisResult').querySelector('.facts'); put('minhati_analysis_text_v1', typeof rawText === 'string' ? rawText : (el ? el.innerText : '')); if (lastEligibilitySource) put('minhati_analysis_source_v1', lastEligibilitySource); } catch (err) { console.debug('[Minhati]', err); }
 }
 function restoreAnalysisResult() {
   lastEligibilitySource = get('minhati_analysis_source_v1', null);
@@ -3065,7 +3042,7 @@ function printEligibilityReport() {
   const css = '@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;color:#182238;background:#fff;font-family:Arial,"IBM Plex Sans Arabic",sans-serif;direction:'+(rtl?'rtl':'ltr')+';line-height:1.8;font-size:10.5pt}.hero{padding:22px 26px;border-radius:16px;background:linear-gradient(120deg,#211638,#173a50);color:#fff;margin-bottom:18px}.brand{font-size:9pt;font-weight:800;letter-spacing:1px;color:#f4bd45}.hero h1{font-size:21pt;margin:7px 0}.hero p{margin:0;color:#dbe7f2;font-size:9pt}section{border:1px solid #dce5ed;border-radius:13px;padding:15px 17px;margin:0 0 14px;break-inside:avoid}h2{font-size:13pt;margin:0 0 11px;color:#452268;border-bottom:1px solid #e6ebf0;padding-bottom:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kv{padding:8px 10px;background:#f6f8fb;border-radius:8px;display:flex;flex-direction:column}.kv b{font-size:8.5pt;color:#64748b}.kv span{font-weight:700}.url{overflow-wrap:anywhere;color:#2563a6;font-size:9pt}.source-text{white-space:pre-wrap;background:#f7f9fc;padding:10px;border-radius:8px;font-size:9pt}.report{overflow-wrap:anywhere}.report p{margin:0 0 8px}.report h1,.report h2,.report h3,.report h4{color:#263653;margin:13px 0 7px}.report ul,.report ol{padding-inline-start:22px}.report li{margin:3px 0}.report blockquote{border-inline-start:3px solid #00a6a6;padding:7px 12px;background:#f3f8f8}.foot{text-align:center;color:#64748b;font-size:8pt;margin-top:18px;border-top:1px solid #e2e8f0;padding-top:9px}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}';
   w.document.open();
   w.document.write('<!doctype html><html lang="'+(rtl?'ar':'en')+'" dir="'+(rtl?'rtl':'ltr')+'"><head><meta charset="utf-8"><title>'+(rtl?'تقرير تحليل الأهلية':'Eligibility Analysis Report')+'</title><style>'+css+'</style></head><body><header class="hero"><div class="brand">MINHATI AI · ELIGIBILITY REPORT</div><h1>'+(rtl?'تقرير تحليل أهلية المنحة':'Scholarship Eligibility Report')+'</h1><p>'+(rtl?'مقارنة شروط الإعلان ببيانات الملف الأكاديمي':'Scholarship requirements compared with your academic profile')+'</p></header>'+profileHtml+sourceHtml+reportHtml+'<footer class="foot">منحتي AI · '+new Date().toLocaleString(rtl?'ar':'en')+' · '+(rtl?'راجع المصدر الرسمي قبل اتخاذ قرار التقديم.':'Verify all details with the official provider.')+'</footer></body></html>');
-  w.document.close(); w.focus(); setTimeout(()=>{try{w.print();}catch{}},650);
+  w.document.close(); w.focus(); setTimeout(()=>{try{w.print();}catch (err) { console.debug('[Minhati]', err); }},650);
 }
 async function analyzeScholarship() {
   const isEn = typeof currentUiLang !== 'undefined' && currentUiLang === 'en';
@@ -3162,7 +3139,7 @@ function addBubble(t, who) {
   $('chatlog').scrollTop = $('chatlog').scrollHeight;
   return d;
 }
-function saveChatHistory() { try { put('minhati_chat_history_v1', minhatiChatHistory.slice(-40)); } catch {} }
+function saveChatHistory() { try { put('minhati_chat_history_v1', minhatiChatHistory.slice(-40)); } catch (err) { console.debug('[Minhati]', err); } }
 function restoreChatHistory() {
   minhatiChatHistory = get('minhati_chat_history_v1', []);
   if (!Array.isArray(minhatiChatHistory)) minhatiChatHistory = [];
@@ -3346,7 +3323,7 @@ async function loadPptxGenJS() {
           document.head.appendChild(s);
         });
         if (getCtor()) return getCtor();
-      } catch {}
+      } catch (err) { console.debug('[Minhati]', err); }
     }
     throw new Error('تعذر تحميل مكتبة PowerPoint. تحقق من الإنترنت.');
   })();
@@ -3796,7 +3773,7 @@ function printPresentationPDF(title, subtitle, text) {
   w.document.write(`<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body><header class="hero"><div class="brand">MINHATI AI · PRESENTATION STUDIO</div><h1>${esc(title)}</h1><p>${esc(subtitle || nowStamp)}</p></header><main class="wrap">${metaHtml}${topicBanner}${blocks.join('')}</main><footer class="foot"><span>منحتي AI — استوديو العروض التقديمية</span><span>${esc(nowStamp)}</span></footer></body></html>`);
   w.document.close();
   w.focus();
-  setTimeout(() => { try { w.print(); } catch {} }, 600);
+  setTimeout(() => { try { w.print(); } catch (err) { console.debug('[Minhati]', err); } }, 600);
 }
 
 function printPremiumDocument(title, subtitle, text, documentTitle) {
@@ -3832,7 +3809,7 @@ function printPremiumDocument(title, subtitle, text, documentTitle) {
   w.document.open();
   w.document.write(`<!doctype html><html lang="${rtl?'ar':'en'}" dir="${rtl?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cleanMarkdownInline(documentTitle || title))}</title><style>${css}</style></head><body><header class="hero"><div class="brand">MINHATI AI · EXECUTIVE REPORT</div><h1>${safeTitle}</h1><p class="sub">${safeSubtitle}</p></header><main class="content">${body.join('')}</main><footer class="foot">مستند مُعدّ عبر منصة منحتي AI · راجع المعلومات قبل مشاركتها أو استخدامها في التقديم</footer></body></html>`);
   w.document.close(); w.focus();
-  setTimeout(() => { try { w.print(); } catch {} }, 600);
+  setTimeout(() => { try { w.print(); } catch (err) { console.debug('[Minhati]', err); } }, 600);
 }
 
 /* ---------- Human-readable Notes Report Export ---------- */
@@ -4048,7 +4025,7 @@ function exportNotesReport() {
   w.document.write(`<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${esc(docTitle)}</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet"><style>${reportCss}</style></head><body><header class="hero"><div class="brand">MINHATI AI</div><h1>${esc(docTitle)}</h1><p>${esc(subTitle)}</p></header><main class="wrap">${htmlBlocks}</main><footer class="foot">${isEn ? 'Generated dynamically by Minhati AI · Always verify official deadlines and requirements before applying.' : 'مُلخّص مُنشأ ديناميكياً عبر منصة منحتي AI بناءً على بياناتك المسجّلة فقط · تحقّق دائماً من المصادر الرسمية قبل التقديم.'}</footer></body></html>`);
   w.document.close();
   w.focus();
-  setTimeout(() => { try { w.print(); } catch {} }, 700);
+  setTimeout(() => { try { w.print(); } catch (err) { console.debug('[Minhati]', err); } }, 700);
 }
 
 /* ---------- Interactive Quality Playbook Tabs & Executive Prompts ---------- */
@@ -4290,7 +4267,7 @@ function stopVoicePitch(runAutoCheck = true) {
     if ($('voiceTranscript')) $('voiceTranscript').value = voiceFinalTranscript.trim();
   }
   if (voiceRecognition) {
-    try { voiceRecognition.onend = null; voiceRecognition.stop(); } catch {}
+    try { voiceRecognition.onend = null; voiceRecognition.stop(); } catch (err) { console.debug('[Minhati]', err); }
     voiceRecognition = null;
   }
   if ($('voiceStartBtn')) $('voiceStartBtn').disabled = false;
@@ -4314,7 +4291,7 @@ async function toggleAudioOnlyRec() {
     voiceAudioOnlyLive = false;
     clearInterval(voiceTimerInterval);
     if (voiceMediaRecorder && voiceMediaRecorder.state !== 'inactive') {
-      try { voiceMediaRecorder.stop(); } catch {}
+      try { voiceMediaRecorder.stop(); } catch (err) { console.debug('[Minhati]', err); }
     } else if (voiceAudioStream) {
       voiceAudioStream.getTracks().forEach(t => t.stop()); voiceAudioStream = null;
     }
@@ -4890,7 +4867,7 @@ function accountCacheUser(user) {
     } else {
       localStorage.removeItem(MINHATI_CACHED_USER_KEY);
     }
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 }
 function accountReadCachedUser() {
   try {
@@ -5018,7 +4995,7 @@ function accountClearSignedOutWorkspace() {
       MINHATI_CLOUD_BACKUP_KEY,
       'minhati_remembered_email_v1'
     ].forEach(key => localStorage.removeItem(key));
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
   accountDirtyFields = new Set();
   accountCloudRevision = null;
   fields.forEach(k => { if ($(k)) $(k).value = ''; });
@@ -5032,7 +5009,7 @@ function accountClearSignedOutWorkspace() {
     restoreChatHistory(); restoreAnalysisResult(); restoreNewTools();
     renderProfile(); renderDocs(); renderSources(); renderSaved();
     renderOpportunityTracker(); renderDashboardDeadlines(); renderStats();
-  } catch {}
+  } catch (err) { console.debug('[Minhati]', err); }
 }
 function accountRender() {
   const signedIn = !!accountUser;
@@ -5075,11 +5052,11 @@ function accountReadPendingFields() {
   } catch { return []; }
 }
 function accountPersistPendingFields() {
-  try { localStorage.setItem(MINHATI_CLOUD_PENDING_KEY, JSON.stringify([...accountDirtyFields])); } catch {}
+  try { localStorage.setItem(MINHATI_CLOUD_PENDING_KEY, JSON.stringify([...accountDirtyFields])); } catch (err) { console.debug('[Minhati]', err); }
 }
 function accountClearPendingFields() {
   accountDirtyFields.clear();
-  try { localStorage.removeItem(MINHATI_CLOUD_PENDING_KEY); } catch {}
+  try { localStorage.removeItem(MINHATI_CLOUD_PENDING_KEY); } catch (err) { console.debug('[Minhati]', err); }
 }
 function accountMarkLocalChange(key) {
   if (accountSyncSuppressed) return;
@@ -5161,7 +5138,7 @@ function accountApplyCloudData(data) {
   renderDashboardDeadlines(); renderStats(); commandRefresh(); renderJourney();
 }
 function accountSetOwner(email) {
-  try { localStorage.setItem(MINHATI_CLOUD_OWNER_KEY, String(email || '').trim().toLowerCase()); } catch {}
+  try { localStorage.setItem(MINHATI_CLOUD_OWNER_KEY, String(email || '').trim().toLowerCase()); } catch (err) { console.debug('[Minhati]', err); }
 }
 function accountGetOwner() {
   try { return (localStorage.getItem(MINHATI_CLOUD_OWNER_KEY) || '').trim().toLowerCase(); } catch { return ''; }
@@ -5318,7 +5295,7 @@ async function accountSubmit() {
     try {
       if ($('accountRememberEmail')?.checked) localStorage.setItem('minhati_remembered_email_v1', email);
       else localStorage.removeItem('minhati_remembered_email_v1');
-    } catch {}
+    } catch (err) { console.debug('[Minhati]', err); }
     $('accountPassword').value = '';
     accountRender();
     accountSetStatus(accountMode === 'register' ? 'تم إنشاء الحساب وتسجيل الدخول بنجاح.' : 'تم تسجيل الدخول بنجاح.');
