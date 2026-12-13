@@ -1011,12 +1011,11 @@ body[data-theme="dark"] .sidebar .nav button.active .ico {
 }
 
 /* Unified sidebar palette: each navigation group owns one accent across labels, icons, hover and active states. */
-.sidebar-scroll > .nav-group:nth-child(1) { --nav-group-accent: #0F766E; }
-.sidebar-scroll > .nav-group:nth-child(2) { --nav-group-accent: #2563EB; }
-.sidebar-scroll > .nav-group:nth-child(3) { --nav-group-accent: #7C3AED; }
-.sidebar-scroll > .nav-group:nth-child(4) { --nav-group-accent: #0E7490; }
-.sidebar-scroll > .nav-group:nth-child(5) { --nav-group-accent: #B7791F; }
-.sidebar-scroll > .nav-group:nth-child(6) { --nav-group-accent: #BE5678; }
+/* One colour per section, shared by the desktop sidebar and the phone menu. */
+:is(.nav-group, .sheet-section).cat-emerald { --nav-group-accent: var(--teal); }
+:is(.nav-group, .sheet-section).cat-blue { --nav-group-accent: var(--blue); }
+:is(.nav-group, .sheet-section).cat-amber { --nav-group-accent: var(--gold-accent); }
+:is(.nav-group, .sheet-section).cat-indigo { --nav-group-accent: var(--indigo); }
 
 .sidebar-scroll > .nav-group .nav-group-label {
   color: var(--nav-group-accent);
@@ -1073,3 +1072,8 @@ body[data-theme="dark"] .sidebar-scroll > .nav-group .nav button.active .ico {
   /* Below 16px, iOS Safari zooms the page when a field is focused. */
   :is(input, select, textarea):not(#_), #matches #scholarshipUrl { font-size: 16px; }
 }
+
+/* Phone menu: the selected tool uses its section colour, like the sidebar. */
+.sheet-section .sheet-grid button.active { border-color: color-mix(in srgb, var(--nav-group-accent) 30%, transparent); background: color-mix(in srgb, var(--nav-group-accent) 12%, var(--surface)); color: var(--nav-group-accent); }
+.sheet-section .sheet-grid button.active .tool-ico { background: var(--nav-group-accent); color: #FFFFFF; }
+.sheet-section .sheet-cat-head { color: var(--nav-group-accent); }
