@@ -1,87 +1,45 @@
-<section class="section active dashboard-v3 dashboard-v4" id="dashboard">
-  <header class="v3-masthead">
-    <div class="v3-intro">
-      <span class="v3-eyebrow">MINHATI / YOUR NEXT CHAPTER</span>
-      <h1>فرصتك القادمة<br><em>تبدأ من هنا.</em></h1>
-      <p>اكتشف المنح التي تناسبك، افهم فرص قبولك، وأنجز طلبك — من مساحة عمل واحدة صُممت حولك.</p>
-      <div class="v3-hero-actions">
-        <button class="v3-primary" data-nav="search" type="button">استكشف الفرص المناسبة <svg aria-hidden="true" class="icon"><use href="#ico-arrow-left"></use></svg></button>
-        <button class="v3-secondary" data-nav="profile" type="button">راجع ملفك الأكاديمي</button>
-      </div>
+<section class="section active dashboard-v5" id="dashboard">
+  <header class="dash-welcome">
+    <div class="dash-welcome-copy">
+      <span class="dash-overline">مساحة منحك الخاصة</span>
+      <h1>مرحباً بك، لنخطّط لفرصتك القادمة.</h1>
+      <p>كل ما تحتاجه لمتابعة فرصك وتجهيز طلباتك، في مكان واحد واضح.</p>
     </div>
-    <div class="v3-hero-aside">
-      <span class="v3-aside-label">MINHATI AI / 01</span>
-      <div class="v3-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
-      <p>من الطموح<br>إلى الإنجاز.</p>
-      <small>اكتشف فرصتك، ثم حوّلها إلى خطة قابلة للتنفيذ.</small>
+    <div class="dash-welcome-action">
+      <div class="dash-readiness">
+        <div class="dash-readiness-label"><span>جاهزية ملفك</span><strong id="readinessPct">0%</strong></div>
+        <div class="readiness-track" id="readinessBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="readiness-fill" id="readinessFill"></div></div>
+        <p id="readinessNextText">أكمل بياناتك لرفع جاهزية ملفك.</p>
+      </div>
+      <button class="dash-primary" type="button" data-nav="search">استكشف الفرص <svg aria-hidden="true" class="icon"><use href="#ico-arrow-left"></use></svg></button>
     </div>
   </header>
 
-  <section class="v3-next" aria-labelledby="v3NextTitle">
-    <div class="v3-section-label"><span>01</span><span>YOUR NEXT MOVE</span></div>
-    <div class="v3-next-content">
-      <div><span class="v3-kicker">ابدأ من هنا</span><h2 id="v3NextTitle">رحلتك نحو الفرصة</h2><p>أربع محطات مرتبة — اختر الخطوة التي تريد إنجازها الآن.</p></div>
-      <div class="v3-journey">
-        <button data-nav="search" type="button"><span>01</span><b>اكتشف الفرص</b><small>منح ومصادر موثوقة</small><i>↖</i></button>
-        <button data-nav="opportunities" type="button"><span>02</span><b>قيّم فرصتك</b><small>الأهلية والمواعيد</small><i>↖</i></button>
-        <button data-nav="command" type="button"><span>03</span><b>جهّز ملفك</b><small>المستندات المطلوبة</small><i>↖</i></button>
-        <button data-nav="interview" type="button"><span>04</span><b>استعد للمقابلة</b><small>تدرّب بثقة</small><i>↖</i></button>
-      </div>
-    </div>
-  </section>
-
   <div class="notice info dashboard-safety-note">حافظ على خصوصيتك: لا تُدخل كلمات المرور أو أرقام الهوية أو البيانات شديدة الحساسية في المحادثات.</div>
 
-  <section class="v3-progress" id="dashboardReadiness" aria-label="جاهزية التقديم">
-    <div class="v3-progress-copy"><span class="v3-kicker">YOUR APPLICATION READINESS</span><h2><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-sparkles"></use></svg> جاهزية ملفك للتقديم</h2><p id="readinessNextText">أكمل ملفك الأكاديمي لتبدأ رحلتك بأعلى دقة.</p></div>
-    <div class="v3-progress-meter"><strong id="readinessPct">0%</strong><div class="readiness-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readinessBar"><div class="readiness-fill" id="readinessFill"></div></div></div>
-    <button type="button" id="readinessActionBtn" data-nav="profile">أكمل ملفك <span>←</span></button>
+  <section class="dash-kpis" aria-label="ملخص نشاطك">
+    <div class="dash-kpi" data-nav="search"><span class="dash-kpi-icon"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg></span><div><strong id="resultCount">0</strong><span>نتائج البحث</span></div></div>
+    <div class="dash-kpi" data-nav="search"><span class="dash-kpi-icon"><svg aria-hidden="true" class="icon"><use href="#ico-bookmark"></use></svg></span><div><strong id="savedCount">0</strong><span>فرص محفوظة</span></div></div>
+    <div class="dash-kpi" data-nav="opportunities"><span class="dash-kpi-icon"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg></span><div><strong id="trackedCount">0</strong><span>قيد المتابعة</span></div></div>
+    <div class="dash-kpi" data-nav="opportunities"><span class="dash-kpi-icon"><svg aria-hidden="true" class="icon"><use href="#ico-calendar"></use></svg></span><div><strong id="urgentCount">0</strong><span>مواعيد خلال 7 أيام</span></div></div>
+    <span class="sr-only" aria-hidden="true"><span id="sourceCount">0</span><span id="docCount">0/8</span></span>
   </section>
 
-  <section class="v3-activity" aria-labelledby="dashboardOverviewTitle">
-    <div class="v3-section-label"><span>02</span><span>AT A GLANCE</span></div>
-    <div class="v3-activity-head"><div><span class="v3-kicker">نظرة سريعة</span><h2 id="dashboardOverviewTitle">مساحة عملك</h2></div><p>أرقامك الحالية، في لمحة واحدة.</p></div>
-    <div class="stats dashboard-stats v3-stats">
-      <div class="stat" data-nav="search"><div class="stat-body"><b id="resultCount">0</b><span>نتائج البحث</span></div><div class="stat-ico"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg></div></div>
-      <div class="stat" data-nav="search"><div class="stat-body"><b id="savedCount">0</b><span>فرص محفوظة</span></div><div class="stat-ico gold"><svg aria-hidden="true" class="icon"><use href="#ico-bookmark"></use></svg></div></div>
-      <div class="stat" data-nav="opportunities"><div class="stat-body"><b id="trackedCount">0</b><span>قيد المتابعة</span></div><div class="stat-ico teal"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg></div></div>
-      <div class="stat urgent" data-nav="opportunities"><div class="stat-body"><b id="urgentCount">0</b><span>مواعيد خلال 7 أيام</span></div><div class="stat-ico danger"><svg aria-hidden="true" class="icon"><use href="#ico-alert"></use></svg></div></div>
-      <div class="stat" data-nav="sources"><div class="stat-body"><b id="sourceCount">0</b><span>مصادر مضافة</span></div><div class="stat-ico"><svg aria-hidden="true" class="icon"><use href="#ico-globe"></use></svg></div></div>
-      <div class="stat" data-nav="documents"><div class="stat-body"><b id="docCount">0/8</b><span>مستندات جاهزة</span></div><div class="stat-ico success"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg></div></div>
-    </div>
-  </section>
-
-  <section class="v3-workspace" aria-label="أولوياتك وملفك">
-    <div class="v3-section-label"><span>03</span><span>YOUR WORKSPACE</span></div>
-    <div class="v3-workspace-grid">
-      <section class="v3-deadlines">
-        <div class="v3-panel-heading"><div><span class="v3-kicker">KEEP ON TRACK</span><h2 id="dashboardDeadlinesTitle">المواعيد القادمة</h2></div><button data-nav="opportunities" type="button">عرض الكل ↗</button></div>
+  <div class="dash-main-grid">
+    <div class="dash-primary-column">
+      <section class="dash-panel dash-deadlines-panel">
+        <div class="dash-panel-heading"><div><span class="dash-overline">لا تفوّت موعدك</span><h2 id="dashboardDeadlinesTitle">المواعيد القادمة</h2></div><button type="button" data-nav="opportunities">عرض كل المواعيد <svg aria-hidden="true" class="icon"><use href="#ico-arrow-left"></use></svg></button></div>
         <div id="dashboardDeadlines"><div class="empty">لا توجد فرص مجدولة بعد.</div></div>
       </section>
-      <section class="v3-profile">
-        <div class="v3-panel-heading"><div><span class="v3-kicker">YOUR ACADEMIC PROFILE</span><h2 id="profileSummaryTitle">ملفك الأكاديمي</h2></div><button data-nav="profile" type="button">تعديل ↗</button></div>
-        <div id="profileSummary"></div>
+      <section class="dash-panel dash-saved-panel">
+        <div class="dash-panel-heading"><div><span class="dash-overline">احتفظ بما يهمك</span><h2>الفرص المحفوظة</h2></div><button class="dash-text-danger" id="clearAllSavedBtn" data-click="clearAllSaved" style="display:none" type="button">حذف الكل</button></div>
+        <div class="grid2" id="recentSaved"><div class="empty">لم تحفظ أي فرصة بعد.</div></div>
       </section>
     </div>
-  </section>
-
-  <section class="v3-saved dashboard-saved-panel">
-    <div class="v3-section-label"><span>04</span><span>BOOKMARKED FOR YOU</span></div>
-    <div class="v3-panel-heading"><div><span class="v3-kicker">KEEP WHAT MATTERS</span><h2>الفرص المحفوظة مؤخراً</h2></div><button class="danger-btn" id="clearAllSavedBtn" data-click="clearAllSaved" style="display:none" type="button">حذف الكل</button></div>
-    <div class="grid2" id="recentSaved"><div class="empty">لم تحفظ أي فرصة بعد.</div></div>
-  </section>
-
-  <section class="v3-tools development-access" aria-labelledby="developmentAccessTitle">
-    <div class="v3-section-label"><span>05</span><span>TOOLS THAT MOVE YOU FORWARD</span></div>
-    <div class="v3-tools-heading"><div><span class="v3-kicker">YOUR PRACTICAL TOOLKIT</span><h2 id="developmentAccessTitle">من أدوات متفرقة إلى إنجاز حقيقي.</h2><p>كل ما تحتاجه لإكمال طلبك، منظماً في مساحة واحدة.</p></div><span class="development-access-count">6 أدوات</span></div>
-    <div class="development-access-grid">
-      <article><span class="development-access-number">01</span><div><h3>منشئ المراسلات المهنية</h3><p>استفسارات الأهلية وطلبات التوصية ورسائل المتابعة والقبول.</p><small>دليل الجودة ← التواصل المهني</small></div><button type="button" data-click="openDevelopmentFeature" data-args='["quality","professionalEmailBuilder","q-cv"]'>افتح الأداة ←</button></article>
-      <article><span class="development-access-number">02</span><div><h3>مخطط التركيز الأسبوعي</h3><p>وزّع مهام البحث والكتابة والتقديم حسب الأولوية.</p><small>مركز التطوير الذكي ← التنفيذ والمتابعة</small></div><button type="button" data-click="openDevelopmentFeature" data-args='["command","cmdWeeklyPlanner"]'>افتح الأداة ←</button></article>
-      <article><span class="development-access-number">03</span><div><h3>فحص الأهلية من 6 نقاط</h3><p>راجع الجنسية والعمر والمؤهل واللغة والمستندات والموعد.</p><small>مركز التطوير الذكي ← التحقق من الفرصة</small></div><button type="button" data-click="openDevelopmentFeature" data-args='["command","cmdPreflight"]'>افتح الأداة ←</button></article>
-      <article><span class="development-access-number">04</span><div><h3>بناء قصص المقابلة STAR</h3><p>نظّم تجاربك الحقيقية إلى موقف ومهمة وإجراء ونتيجة.</p><small>مختبر المقابلات</small></div><button type="button" data-click="openDevelopmentFeature" data-args='["interview","starStoryBuilder"]'>افتح الأداة ←</button></article>
-      <article><span class="development-access-number">05</span><div><h3>مستكشف مسارات التمويل</h3><p>استكشف المنح الحكومية والبرامج الأوروبية والجامعات والمؤسسات.</p><small>مركز التطوير الذكي ← مستكشف الجامعات والدول</small></div><button type="button" data-click="openDevelopmentFeature" data-args='["command","cmdFundingExplorer"]'>افتح الأداة ←</button></article>
-      <article><span class="development-access-number">06</span><div><h3>دليل إنجازات السيرة الذاتية</h3><p>صغ إنجازاتك بالأفعال والأدلة دون اختراع أرقام أو نتائج.</p><small>دليل الجودة ← السيرة الذاتية</small></div><button type="button" data-click="openDevelopmentFeature" data-args='["quality","cvEvidenceGuide","q-cv"]'>افتح الأداة ←</button></article>
-    </div>
-    <p class="development-access-note">هذه اختصارات للأدوات الأصلية داخل المنصة؛ لا تنشئ نسخاً مكررة أو قواعد حفظ جديدة.</p>
-  </section>
+    <aside class="dash-panel dash-profile-panel">
+      <div class="dash-panel-heading"><div><span class="dash-overline">بياناتك الأساسية</span><h2 id="profileSummaryTitle">ملفك الأكاديمي</h2></div><button type="button" data-nav="profile">تعديل <svg aria-hidden="true" class="icon"><use href="#ico-arrow-left"></use></svg></button></div>
+      <div id="profileSummary"></div>
+      <div class="dash-profile-footer"><span>تحتاج إلى تجهيز مستنداتك؟</span><button type="button" data-nav="documents">افتح مستنداتي <svg aria-hidden="true" class="icon"><use href="#ico-arrow-left"></use></svg></button></div>
+    </aside>
+  </div>
 </section>
