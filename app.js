@@ -5412,7 +5412,8 @@ function initApp() {
   updateRecommendationStats();
   updateCVStats();
   // Start at the required format-choice step; reveal the matching workspace only after selection.
-  updateCVTemplateGuide();
+  // Defined in app-extended.js, which loads later and calls it again from its own startup.
+  if (typeof updateCVTemplateGuide === 'function') updateCVTemplateGuide();
   if ($('oppTimezone') && !$('oppTimezone').value) $('oppTimezone').value = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   renderProfile();
   renderDocs();

@@ -2192,14 +2192,15 @@ function guardField(elOrId, opts) {
       return;
     }
 
-    // Legacy sidebar buttons use data-page; route them through the same page controller.
-    if (el.dataset.page) {
-      if (typeof showPage === 'function') showPage(el.dataset.page);
+    // Phone menu buttons also carry data-page, so check data-mnav first: mobileGo closes the menu.
+    if (el.dataset.mnav) {
+      if (typeof mobileGo === 'function') mobileGo(el.dataset.mnav);
       return;
     }
 
-    if (el.dataset.mnav) {
-      if (typeof mobileGo === 'function') mobileGo(el.dataset.mnav);
+    // Legacy sidebar buttons use data-page; route them through the same page controller.
+    if (el.dataset.page) {
+      if (typeof showPage === 'function') showPage(el.dataset.page);
       return;
     }
 

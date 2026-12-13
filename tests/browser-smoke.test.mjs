@@ -34,6 +34,13 @@ test('mobile startup opens the workspace and profile navigation works', async ()
     await page.waitForFunction(() => document.querySelector('#profile')?.classList.contains('active'));
     assert.equal(await page.locator('.section.active').count(), 1, 'only one workspace section should be active');
     assert.equal(await page.locator('#profile').isVisible(), true);
+    assert.doesNotMatch(await page.locator('#toast').textContent(), /خطأ أثناء تهيئة/, 'startup must finish without errors');
+
+    await page.locator('.mobile-nav button').last().click();
+    await page.locator('#mobileSheet [data-page="cv"]').click();
+    await page.waitForFunction(() => document.querySelector('#cv')?.classList.contains('active'));
+    assert.equal(await page.locator('#mobileSheet').evaluate(el => el.classList.contains('open')), false,
+      'choosing a tool should close the phone menu');
     assert.deepEqual(pageErrors, [], 'no uncaught browser JavaScript errors');
   } finally {
     await browser.close();
