@@ -90,3 +90,54 @@
 .cmd-quick-tools-grid button b{font-size:12px}
 .cmd-quick-tools-grid button small{font-size:10px;line-height:1.6;color:#64748B}
 @media(max-width:760px){.cmd-quick-tools{padding:14px}.cmd-quick-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd-quick-tools-grid button{min-height:112px;padding:11px}.cmd-quick-tools-grid button b{font-size:11px}}
+
+
+/* v6 — Dribbble-inspired analytics composition, adapted for scholarships */
+#dashboard.dashboard-v5{
+  --d5-bg:#EEF1F5;--d5-card:#FFFFFF;--d5-line:#E7EAF0;--d5-ink:#171923;--d5-muted:#7B8190;--d5-primary:#5145D8;
+  padding:clamp(14px,2.2vw,30px);border-radius:20px;
+  background:linear-gradient(145deg,#F0F2F6 0%,#E8EBF1 100%);
+}
+#dashboard.dashboard-v5 .dash-welcome{
+  position:relative;overflow:hidden;min-height:150px;padding:27px 30px;
+  border:1px solid #E9EAF0;border-radius:18px;
+  background:linear-gradient(112deg,#FFFFFF 0%,#FFFFFF 65%,#F4F3FF 100%);
+  box-shadow:0 5px 18px rgba(27,32,54,.035);
+}
+#dashboard.dashboard-v5 .dash-welcome:after{
+  content:"";position:absolute;inset:auto -35px -90px auto;width:260px;height:220px;
+  border-radius:50%;background:radial-gradient(circle,rgba(81,69,216,.10),rgba(81,69,216,0) 70%);pointer-events:none
+}
+#dashboard.dashboard-v5 .dash-welcome-copy,#dashboard.dashboard-v5 .dash-welcome-action{position:relative;z-index:1}
+#dashboard.dashboard-v5 .dash-welcome h1{font-size:clamp(23px,2.5vw,32px);letter-spacing:-.045em}
+#dashboard.dashboard-v5 .dash-readiness{padding:13px 15px;border:1px solid #ECECF5;border-radius:12px;background:rgba(255,255,255,.86)}
+#dashboard.dashboard-v5 .dash-primary{box-shadow:0 5px 12px rgba(81,69,216,.16);border-radius:11px}
+#dashboard.dashboard-v5 .dashboard-safety-note{border-radius:11px;background:rgba(255,255,255,.8)}
+#dashboard.dashboard-v5 .dash-kpis{gap:13px}
+#dashboard.dashboard-v5 .dash-kpi{
+  min-height:102px;padding:17px 18px;border-radius:15px;
+  box-shadow:0 4px 15px rgba(27,32,54,.025);border-color:#E8EAF0
+}
+#dashboard.dashboard-v5 .dash-kpi-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;background:#F0EFFF}
+#dashboard.dashboard-v5 .dash-kpi strong{font-size:28px}
+#dashboard.dashboard-v5 .dash-main-grid{grid-template-columns:minmax(0,1.7fr) minmax(270px,.82fr);gap:15px}
+#dashboard.dashboard-v5 .dash-panel{
+  padding:21px;border-radius:16px;border-color:#E8EAF0;
+  box-shadow:0 4px 16px rgba(27,32,54,.025)
+}
+#dashboard.dashboard-v5 .dash-panel-heading{margin-bottom:18px}
+#dashboard.dashboard-v5 .dash-panel-heading h2{font-size:18px}
+#dashboard.dashboard-v5 .dash-panel-heading>button{border-radius:9px}
+#dashboard.dashboard-v5 .dash-profile-panel{background:linear-gradient(180deg,#FFFFFF 0%,#FBFBFF 100%)}
+#dashboard.dashboard-v5 .dash-profile-footer{border-top-color:#ECECF2}
+#dashboard.dashboard-v5 #dashboardDeadlines .empty,
+#dashboard.dashboard-v5 #recentSaved .empty{background:#FAFAFC;border-color:#E6E8EF}
+@media(max-width:1050px){#dashboard.dashboard-v5 .dash-main-grid{grid-template-columns:minmax(0,1.4fr) minmax(245px,.85fr)}}
+@media(max-width:760px){
+  #dashboard.dashboard-v5{padding:10px;border-radius:14px}
+  #dashboard.dashboard-v5 .dash-welcome{padding:19px 16px;border-radius:14px}
+  #dashboard.dashboard-v5 .dash-readiness{padding:11px 12px}
+  #dashboard.dashboard-v5 .dash-kpi{min-height:82px;padding:11px}
+  #dashboard.dashboard-v5 .dash-kpi strong{font-size:23px}
+  #dashboard.dashboard-v5 .dash-panel{padding:15px 13px}
+}
