@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css?v=6.18"/>
 <link rel="stylesheet" href="styles-workspaces.css?v=1"/>
-<link rel="stylesheet" href="styles-dashboard.css?v=4"/>
+<link rel="stylesheet" href="styles-dashboard.css?v=5"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function minhatiEarlyLangBoot() {
@@ -297,72 +297,20 @@
   <aside class="sidebar" aria-label="التنقل الرئيسي">
     <div class="sidebar-brand">
       <div class="brand-mark"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-sparkles"></use></svg></div>
-      <div class="sidebar-brand-text">
-        <div class="brand-logo">منحتي <span>AI</span></div>
-        <div class="brand-sub">مساحة المنح الذكية</div>
-      </div>
-      <button id="sidebarCollapseBtn" class="collapse-btn" data-click="toggleSidebarCollapse" aria-label="طي أو توسيع القائمة الجانبية" aria-expanded="true" title="طي / توسيع القائمة" type="button">
-        <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-panel-right"></use></svg>
-      </button>
+      <div class="sidebar-brand-text"><div class="brand-logo">منحتي <span>AI</span></div><div class="brand-sub">مساحة المنح الذكية</div></div>
+      <button id="sidebarCollapseBtn" class="collapse-btn" data-click="toggleSidebarCollapse" aria-label="طي أو توسيع القائمة الجانبية" aria-expanded="true" title="طي / توسيع القائمة" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-panel-right"></use></svg></button>
     </div>
-
-    <div class="sidebar-scroll">
-      <div class="nav-group">
-        <div class="nav-group-label">البداية والمتابعة</div>
-        <nav class="nav">
-          <button class="active" data-page="dashboard" title="لوحة التحكم"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-home"></use></svg></span><span class="nav-label">لوحة التحكم</span></button>
-          <button data-page="opportunities" title="الفرص والرحلة"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg></span><span class="nav-label">الفرص والرحلة</span></button>
-        </nav>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-group-label">اكتشاف الفرص والتمويل</div>
-        <nav class="nav">
-          <button data-page="search" title="البحث العالمي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg></span><span class="nav-label">البحث العالمي</span></button>
-          <button data-page="sources" title="مصادري الرسمية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-globe"></use></svg></span><span class="nav-label">مصادري الرسمية</span></button>
-        </nav>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-group-label">طلبات التقديم والملف</div>
-        <nav class="nav">
-          <button data-page="profile" title="ملفي الشخصي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span class="nav-label">ملفي الشخصي</span></button>
-          <button data-page="documents" title="مستنداتي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg></span><span class="nav-label">مستنداتي</span></button>
-          <button data-page="account" title="حسابي السحابي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-shield"></use></svg></span><span class="nav-label">حسابي السحابي</span></button>
-        </nav>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-group-label">استوديو المستندات والكتابة</div>
-        <nav class="nav">
-          <button data-page="cv" title="السيرة الذاتية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg></span><span class="nav-label">السيرة الذاتية</span></button>
-          <button data-page="motivation" title="إنشاء الرسائل"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg></span><span class="nav-label">إنشاء الرسائل</span></button>
-          <button data-page="recommendation" title="رسالة التوصية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg></span><span class="nav-label">رسالة التوصية</span></button>
-        </nav>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-group-label">التحليل والمساعدة</div>
-        <nav class="nav">
-          <button data-page="matches" title="تحليل الأهلية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-check-circle"></use></svg></span><span class="nav-label">تحليل الأهلية</span></button>
-          <button data-page="assistant" title="المساعد الذكي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-bot"></use></svg></span><span class="nav-label">المساعد الذكي</span></button>
-        </nav>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-group-label">الاستعداد والتطوير</div>
-        <nav class="nav">
-          <button data-page="interview" title="مختبر المقابلات"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-mic"></use></svg></span><span class="nav-label">مختبر المقابلات</span></button>
-          <button data-page="presentation" title="استوديو العروض"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-presentation"></use></svg></span><span class="nav-label">استوديو العروض</span></button>
-          <button data-page="quality" title="دليل الجودة"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></span><span class="nav-label">دليل الجودة</span></button>
-        </nav>
-      </div>
+    <div class="sidebar-scroll dash-sidebar-v5">
+      <nav class="nav" aria-label="الأقسام الرئيسية">
+        <button class="active" data-page="dashboard" title="لوحة التحكم"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-home"></use></svg></span><span class="nav-label">الرئيسية</span></button>
+        <button data-page="search" title="اكتشاف الفرص"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg></span><span class="nav-label">اكتشاف الفرص</span></button>
+        <button data-page="opportunities" title="متابعة الطلبات"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg></span><span class="nav-label">متابعة الطلبات</span></button>
+        <button data-page="profile" title="ملفي الشخصي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span class="nav-label">ملفي الشخصي</span></button>
+        <button data-page="command" title="الأدوات الذكية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg></span><span class="nav-label">الأدوات الذكية</span></button>
+        <button data-page="assistant" title="المساعد الذكي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-bot"></use></svg></span><span class="nav-label">المساعد الذكي</span></button>
+      </nav>
     </div>
-
-    <div class="side-goal">
-      <b><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>هدف البحث النشط</span></b>
-      <div id="sidebarGoalText">لم يُحدد الهدف بعد</div>
-    </div>
+    <div class="side-goal"><b><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-target"></use></svg><span>هدفك الدراسي</span></b><div id="sidebarGoalText">لم يُحدد الهدف بعد</div></div>
   </aside>
 
   <!-- Right / Main Workspace Column -->
