@@ -50,6 +50,7 @@
 <div><label>أيام الاحتياط</label><select id="oppBuffer"><option value="3">3 أيام</option><option value="4">4 أيام</option><option selected="" value="5">5 أيام (المعياري)</option></select></div>
 <div><label>الأولوية (1 الأعلى)</label><select id="oppPriority"><option value="1">1 — عاجلة</option><option value="2">2 — عالية</option><option selected="" value="3">3 — متوسطة</option><option value="4">4 — منخفضة</option><option value="5">5 — لاحقاً</option></select></div>
 </div>
+<details class="more-fold"><summary>المهام والملاحظات (اختياري)</summary><div class="more-body">
 <h3>المرحلة 2 — فصل المهام حسب المسؤولية</h3>
 <div class="row">
 <div><label>مطلوب من الآخرين — ابدأ بها أولاً</label><textarea id="oppOthers" placeholder="خطاب توصية
@@ -65,6 +66,8 @@
 <div><label>النواقص التي اكتشفتها</label><textarea id="oppMissing" placeholder="ما الذي ينقصك تحديداً؟ وما الخطوة لسد الفجوة؟" rows="3"></textarea></div>
 <div><label>مصدر التحقق / ملاحظات إضافية</label><textarea id="oppNotes" placeholder="تاريخ مراجعة الموقع الرسمي، جهة التواصل..." rows="3"></textarea></div>
 </div>
+
+</div></details>
 <div class="toolbar">
 <button class="primary" id="oppSaveBtn" data-click="addOpportunity">حفظ الفرصة وخطة العمل</button>
 <button class="light" data-click="resetOpportunityForm">مسح الحقول</button>

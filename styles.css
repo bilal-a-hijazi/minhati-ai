@@ -836,7 +836,7 @@ html[dir="ltr"] .cv-type-btn { flex-direction: row; text-align: left; }
 .topbar-right { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
 .topbar-breadcrumb { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topbar-breadcrumb strong { color: var(--ink); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 1260px) and (min-width: 901px) {
+@media (max-width: 1260px) and (min-width: 1101px) {
   .topbar { padding: 0 16px; }
   .topbar-inner { gap: 8px; }
   .topbar-actions { gap: 6px; }
@@ -845,7 +845,7 @@ html[dir="ltr"] .cv-type-btn { flex-direction: row; text-align: left; }
   .top-btn { padding: 0 9px; font-size: 12px; }
   .status-pill { padding: 0 9px; font-size: 11.5px; }
 }
-@media (max-width: 1100px) and (min-width: 901px) {
+@media (max-width: 1100px) and (min-width: 1101px) {
   .topbar-search-trigger span { display: none; }
   .top-btn:not(.top-lang-btn):not(.top-btn-account) span { display: none; }
   .crumb-root, .crumb-sep { display: none; }
@@ -976,7 +976,7 @@ body[data-theme="dark"] .side-goal { background: var(--surface-subtle); border-c
 .q-search-box input[type="search"] { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 6px 4px; font-size: 13px; }
 .q-bulk-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .sticker.q-hidden, .prompt-card.q-hidden { display: none !important; }
-@media (min-width: 901px) {
+@media (min-width: 1101px) {
   #quality .quality-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   #quality .q-tab { padding: 13px 14px; gap: 10px; align-items: center; }
   #quality .sticker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -1129,7 +1129,7 @@ body[data-theme="dark"] .curated-pill-btn.active { background: var(--accent); co
 .footer-copy-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: #94A3B8; white-space: nowrap; }
 .footer-copy-brand { color: #CBD5E1; font-weight: 700; }
 .footer-copy-sep { opacity: 0.45; }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .app-shell, body.sidebar-collapsed .app-shell { display: block; }
   .sidebar { display: none; }
   .topbar-breadcrumb { display: none; }

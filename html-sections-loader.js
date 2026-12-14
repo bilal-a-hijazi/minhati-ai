@@ -22,7 +22,7 @@
   const scripts = [
     'countries-data.js?v=1',
     'app.js?v=36',
-    'app-experience.js?v=3',
+    'app-experience.js?v=4',
     'app-extended.js?v=6',
     'europass-studio.js?v=1',
     'startup-recovery.js?v=3'

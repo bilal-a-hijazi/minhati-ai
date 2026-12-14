@@ -755,3 +755,26 @@ function toggleAppLanguage() {
   });
   i18nObserver.observe(document.body, { childList: true, subtree: true });
 })();
+
+/* ---------- Guide cards open on tap; guide search shows full text ---------- */
+(function initGuideCards() {
+  const toggle = (title) => {
+    const open = title.parentElement.classList.toggle('open');
+    title.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  document.querySelectorAll('#quality .sticker > h4').forEach(title => {
+    title.tabIndex = 0;
+    title.setAttribute('role', 'button');
+    title.setAttribute('aria-expanded', 'false');
+    title.addEventListener('click', () => toggle(title));
+    title.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(title); }
+    });
+  });
+  document.addEventListener('input', event => {
+    const input = event.target;
+    if (input.matches?.('#quality input[type="search"]')) {
+      input.closest('.q-panel')?.classList.toggle('searching', !!input.value.trim());
+    }
+  });
+})();

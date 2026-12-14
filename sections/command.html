@@ -7,13 +7,17 @@
 <div class="app-field full"><label for="appWorkspaceOpp">المنحة التي تعمل عليها</label><select id="appWorkspaceOpp" onchange="appLoadWorkspace()"><option value="">اختر من الفرص المحفوظة</option></select></div>
 <div class="app-field"><label for="appStage">مرحلة التقديم</label><select id="appStage"><option value="not_started">لم أبدأ</option><option value="preparing">تجهيز المستندات</option><option value="writing">كتابة الإجابات</option><option value="review">المراجعة النهائية</option><option value="submitted">تم الإرسال</option><option value="interview">مقابلة</option><option value="accepted">قبول</option><option value="rejected">رفض</option><option value="withdrawn">انسحاب</option></select></div>
 <div class="app-field"><label for="appPortalUrl">رابط نموذج التقديم الرسمي</label><input id="appPortalUrl" placeholder="https://..." type="url"/></div>
-<div class="app-field"><label for="appReference">رقم الطلب / Application ID</label><input id="appReference" placeholder="يُضاف بعد إرسال الطلب"/></div>
-<div class="app-field"><label for="appSubmittedAt">تاريخ الإرسال</label><input id="appSubmittedAt" type="date"/></div>
-<div class="app-field full"><label for="appNotes">ملاحظات خاصة بهذه المنحة</label><textarea id="appNotes" placeholder="تعليمات البوابة، نقاط المتابعة، أو معلومات مهمة..." rows="3"></textarea></div>
 </div>
 <div class="cmd-subhead"><h4>قائمة تجهيز هذا الطلب</h4><span>تُحفظ لكل منحة بشكل مستقل</span></div>
 <div class="app-checks" id="appChecklist"></div>
 <div class="app-grid"><div class="app-field full"><label for="appAnswerBank">بنك الإجابات المخصصة لهذه المنحة</label><textarea id="appAnswerBank" placeholder="احفظ إجابات أسئلة المنحة، وافصل كل سؤال عن إجابته بوضوح..." rows="5"></textarea></div></div>
+<details class="more-fold"><summary>بيانات الإرسال والملاحظات (اختياري)</summary><div class="more-body">
+<div class="app-grid">
+<div class="app-field"><label for="appReference">رقم الطلب / Application ID</label><input id="appReference" placeholder="يُضاف بعد إرسال الطلب"/></div>
+<div class="app-field"><label for="appSubmittedAt">تاريخ الإرسال</label><input id="appSubmittedAt" type="date"/></div>
+<div class="app-field full"><label for="appNotes">ملاحظات خاصة بهذه المنحة</label><textarea id="appNotes" placeholder="تعليمات البوابة، نقاط المتابعة، أو معلومات مهمة..." rows="3"></textarea></div>
+</div>
+</div></details>
 <div class="app-metrics"><div class="app-metric"><b id="appReadyPercent">0%</b><span>اكتمال القائمة</span></div><div class="app-metric"><b id="appMissingCount">0</b><span>عناصر متبقية</span></div><div class="app-metric"><b id="appSavedCount">0</b><span>ملفات تقديم محفوظة</span></div></div>
 <div class="toolbar"><button class="primary" data-click="appSaveWorkspace">حفظ ملف التقديم</button><button class="light" data-click="appRunPreflight">فحص الجاهزية قبل الإرسال</button><button class="light" data-click="appExportWorkspace">تصدير ملف هذه المنحة</button></div>
 <div class="notice info" id="appWorkspaceFeedback" style="margin-top:12px">اختر منحة لبدء إنشاء ملف تقديم مستقل لها.</div><div id="appPreflight" style="margin-top:10px"></div>

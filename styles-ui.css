@@ -1,0 +1,152 @@
+/* Visual layer: one icon system, larger type and controls, less clutter.
+   Icon colour follows the site area, matching the menu groups. */
+:root { --area:#B45309; --area-soft:#FEF3C7; }
+#dashboard,#search,#sources,#matches,#opportunities,#command { --area:#047857; --area-soft:#D1FAE5; }
+#documents,#cv,#motivation,#recommendation,#presentation { --area:#1D4ED8; --area-soft:#DBEAFE; }
+#interview,#assistant,#quality { --area:#B45309; --area-soft:#FEF3C7; }
+#profile,#account { --area:#4338CA; --area-soft:#E0E7FF; }
+body[data-theme="dark"] #dashboard,body[data-theme="dark"] :is(#search,#sources,#matches,#opportunities,#command){--area:#34D399;--area-soft:rgba(52,211,153,.16)}
+body[data-theme="dark"] :is(#documents,#cv,#motivation,#recommendation,#presentation){--area:#93C5FD;--area-soft:rgba(96,165,250,.18)}
+body[data-theme="dark"] :is(#interview,#assistant,#quality){--area:#FBBF24;--area-soft:rgba(251,191,36,.16)}
+body[data-theme="dark"] :is(#profile,#account){--area:#A5B4FC;--area-soft:rgba(129,140,248,.2)}
+
+/* Less clutter: the small English eyebrow labels above headings */
+.main :is(.section-kicker,.cmd-mini-label,.journey-eyebrow,.cmd-tool-tag,.ats-eyebrow),.sheet-kicker{display:none!important}
+
+/* Type and controls */
+.main :is(p,li,.hint,.muted,.notice){font-size:15px;line-height:1.75}
+.main label{font-size:14.5px;font-weight:700}
+.main :is(input:not([type=checkbox]):not([type=radio]),select,textarea):not(#_){font-size:16px;min-height:50px;border-radius:14px}
+.main :is(button.primary,button.teal-btn,button.light,.studio-generate-bar button):not(#_){min-height:48px;font-size:15px;border-radius:14px}
+.main h2{font-size:21px;line-height:1.45}
+.main h3{font-size:18px}
+.main h4{font-size:16.5px}
+.main .card{border-radius:20px}
+
+/* Section titles: icon in a tile */
+.main .title-with-icon{align-items:center;gap:12px}
+.main .title-with-icon>.icon{box-sizing:border-box;width:46px;height:46px;padding:11px;margin:0;border-radius:14px;background:var(--area-soft);color:var(--area)}
+
+/* Choice cards: big icon on top, short label below */
+.main :is(.cv-type-picker,.cv-type-picker[aria-label]):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+.main :is(.cv-type-picker .cv-type-btn,.search-mode-btn):not(#_){display:flex;flex-direction:column!important;align-items:center;justify-content:flex-start;gap:10px;text-align:center!important;padding:18px 8px;border-radius:18px;min-height:0}
+.main :is(.cv-type-btn,.search-mode-btn) .picker-ico:not(#_){order:-1;width:60px;height:60px;border-radius:18px;border:0;background:var(--area-soft);color:var(--area);display:grid;place-items:center}
+.main :is(.cv-type-btn,.search-mode-btn) .picker-ico .icon:not(#_){width:30px;height:30px}
+.main :is(.cv-type-btn,.search-mode-btn).active .picker-ico:not(#_){background:var(--area);color:var(--surface);box-shadow:0 8px 18px -8px var(--area)}
+.main :is(.cv-type-btn,.search-mode-btn).active:not(#_){border:2px solid var(--area);background:var(--surface);box-shadow:none}
+.main :is(.cv-type-btn,.search-mode-btn) b:not(#_){font-size:14.5px;line-height:1.45}
+.main :is(.cv-type-btn,.search-mode-btn) small:not(#_){font-size:12px;line-height:1.5}
+.main .search-mode-picker{gap:10px}
+
+/* Input method and scope switches */
+.main :is(.cv-input-mode-btn,.cv-scope-btn){min-height:52px;font-size:14.5px}
+.main :is(.cv-input-mode-btn,.cv-scope-btn) .icon{width:22px;height:22px}
+
+/* CV system choice */
+.main .cv-template-choice-mark{font-size:20px;min-width:60px;height:60px;display:grid;place-items:center;border-radius:18px;background:var(--area-soft);color:var(--area)}
+.main .cv-template-choice-btn{padding:20px 16px;border-radius:18px;gap:10px}
+.main .cv-template-choice-btn strong{font-size:17px}
+.main .cv-template-choice-btn small{font-size:14px;line-height:1.7}
+
+/* Quality guide topics: tiles */
+.main .q-tab{min-height:76px;gap:14px;border-radius:18px;font-size:15px;padding:12px 14px}
+.main .q-tab .q-ico{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;background:var(--area-soft);color:var(--area)}
+.main .q-tab .q-ico .icon{width:26px;height:26px}
+.main .q-tab.active .q-ico{background:var(--area);color:var(--surface)}
+
+/* Guide cards open on tap */
+.main .sticker>h4{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;min-height:44px}
+.main .sticker>h4::after{content:"+";flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--area-soft);color:var(--area);font-size:22px;font-weight:600}
+.main .sticker.open>h4::after{content:"−"}
+.main .sticker:not(.open)>:not(h4):not(.sticker-top){display:none}
+.main .q-panel.searching .sticker>:not(h4){display:revert}
+.main .sticker-top{display:none}
+.main .sticker{padding:12px 14px;min-height:0}
+.main .sticker-grid{align-items:start}
+
+/* Optional fields fold */
+.more-fold{margin:14px 0 4px;border:1px solid var(--line);border-radius:16px;background:var(--surface-subtle)}
+.more-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 14px;font-size:15px;font-weight:700;color:var(--ink)}
+.more-fold>summary::-webkit-details-marker{display:none}
+.more-fold>summary::after{content:"+";flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--area-soft);color:var(--area);font-size:22px}
+.more-fold[open]>summary::after{content:"−"}
+.more-fold>.more-body{padding:0 12px 14px}
+.more-body>.cv-scope-box{margin:0;border:0;padding:0;background:none}
+.more-body>.cv-scope-box>.cv-subblock-title{display:none}
+
+/* Workspace tabs */
+.main .workspace-subtabs button{min-height:52px;font-size:15px}
+.main .workspace-subtabs .icon{width:22px;height:22px}
+
+/* Menu sheet: app-style icon grid */
+.mobile-sheet .sheet-grid:not(#_){grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mobile-sheet .sheet-grid button:not(#_){display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-align:center;padding:8px 2px;background:none;border:0;font-size:12.5px;line-height:1.45;min-height:0}
+.mobile-sheet .sheet-grid .tool-ico:not(#_){width:58px;height:58px;border-radius:19px;display:grid;place-items:center}
+.mobile-sheet .sheet-grid .tool-ico .icon{width:28px;height:28px}
+.mobile-sheet .sheet-grid button.active .tool-ico{box-shadow:0 0 0 2.5px currentColor}
+.mobile-sheet .sheet-section[class]{margin-bottom:6px}
+
+/* Sidebar and bottom bar */
+.sidebar .nav button .ico:not(#_){width:34px;height:34px;border-radius:11px}
+.sidebar .nav button .ico .icon:not(#_){width:19px;height:19px}
+.mobile-nav button{min-height:58px;font-size:12px}
+.mobile-nav button .icon{width:25px;height:25px}
+
+/* Tablet and "desktop site" widths: one comfortable column */
+@media (min-width:640px) and (max-width:1100px){
+  .main{max-width:900px;padding-inline:20px}
+  .mobile-nav{max-width:640px;margin-inline:auto}
+  .mobile-nav button{min-height:70px;font-size:15px}
+  .mobile-nav button .icon{width:32px;height:32px}
+  .main :is(p,li,.hint,.muted,.notice,label){font-size:18px}
+  .main :is(input:not([type=checkbox]):not([type=radio]),select,textarea):not(#_){font-size:19px;min-height:62px}
+  .main :is(button.primary,button.teal-btn,button.light,.studio-generate-bar button,.cv-input-mode-btn,.cv-scope-btn,.more-fold>summary):not(#_){min-height:62px;font-size:18px}
+  .main h2{font-size:27px}.main h3{font-size:23px}.main h4{font-size:20px}
+  .main :is(.cv-type-btn,.search-mode-btn) .picker-ico:not(#_){width:84px;height:84px;border-radius:24px}
+  .main :is(.cv-type-btn,.search-mode-btn) .picker-ico .icon:not(#_){width:42px;height:42px}
+  .main :is(.cv-type-btn,.search-mode-btn) b:not(#_){font-size:19px}
+  .main :is(.cv-type-btn,.search-mode-btn) small:not(#_){font-size:15px}
+  .mobile-sheet .sheet-grid button:not(#_){font-size:16px}
+  .mobile-sheet .sheet-grid .tool-ico:not(#_){width:78px;height:78px}
+  .mobile-sheet .sheet-grid .tool-ico .icon{width:38px;height:38px}
+}
+@media (max-width:600px){
+  .main .search-mode-picker:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .main .cv-type-btn small:not(#_){display:none}
+}
+
+/* Small blocks that were still too small */
+.main .q-tab .q-ico:not(#_){width:52px;height:52px;flex:0 0 52px;border-radius:16px}
+.main .q-tab .q-ico:not(#_) .icon{width:26px;height:26px}
+#cv #cvTemplateChoice .cv-template-choice-grid{grid-template-columns:1fr;gap:12px}
+#cv #cvTemplateChoice .cv-template-choice-btn{padding:18px 16px}
+#cv #cvTemplateChoice .cv-template-choice-mark{font-size:20px;min-width:60px;height:60px;border-radius:18px}
+#cv #cvTemplateChoice .cv-template-choice-btn strong{font-size:18px}
+#cv #cvTemplateChoice .cv-template-choice-btn small,#cv #cvTemplateChoice .cv-template-choice-btn>span:last-child{font-size:14px;line-height:1.7}
+#cv #cvTemplateChoice>.cv-subblock-title{font-size:18px}
+.main .cv-subblock-title{font-size:16px}
+.main .cv-mode-note{font-size:14.5px;line-height:1.75}
+.main .ilab-mode{padding:18px 16px;gap:16px;border-radius:18px}
+.main .stats .stat{padding:16px 14px;gap:12px}
+.main .stats .stat-ico{width:50px;height:50px;border-radius:15px}
+.main .stats .stat-ico .icon{width:25px;height:25px}
+.main .stats .stat b{font-size:26px}
+.main .stats .stat span{font-size:14px}
+.main .journey-action-row b{font-size:16px}
+.main .journey-action-row small{font-size:14px}
+@media (min-width:640px) and (max-width:1100px){
+  .main .q-tab{min-height:104px;font-size:19px}
+  .main .q-tab small{font-size:14px}
+  .main .q-tab .q-ico:not(#_){width:68px;height:68px;flex-basis:68px}
+  .main .q-tab .q-ico:not(#_) .icon{width:34px;height:34px}
+  #cv #cvTemplateChoice .cv-template-choice-btn strong{font-size:22px}
+  #cv #cvTemplateChoice .cv-template-choice-btn small,#cv #cvTemplateChoice .cv-template-choice-btn>span:last-child{font-size:17px}
+  .main .ilab-mode b{font-size:19px}.main .ilab-mode small{font-size:15px}
+  .main .stats .stat b{font-size:32px}.main .stats .stat span{font-size:17px}
+  .main :is(.cv-subblock-title,.cv-mode-note,.journey-action-row b){font-size:19px}
+  .main .journey-action-row small{font-size:16px}
+}
+@media (min-width:640px) and (max-width:1100px){
+  .main .q-tab:not(#_),.main .q-tab:not(#_)>div{font-size:19px;line-height:1.5}
+  .main .q-tab:not(#_) small{font-size:15px}
+}
