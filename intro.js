@@ -3,12 +3,12 @@
   const splash = document.getElementById('minhatiSplash');
   if (!splash) return;
   const SEEN_KEY = 'minhati_splash_seen_v1';
-  const DURATION_MS = 4000;
+  const DURATION_MS = 5600;
   const TEXT = {
-    ar: { dir: 'rtl', label: 'مرحباً بك في منحتي AI', brand: 'منحتي', tag: 'طريقك من أول مستند حتى المنحة',
-          steps: ['السيرة الذاتية', 'خطاب الدافع', 'التوصية', 'المنحة'], enter: 'ابدأ الآن' },
-    en: { dir: 'ltr', label: 'Welcome to Minhati AI', brand: 'Minhati', tag: 'From your first document to your scholarship',
-          steps: ['CV', 'Motivation', 'Reference', 'Scholarship'], enter: 'Get started' }
+    ar: { dir: 'rtl', label: 'مرحباً بك في منحتي AI', brand: 'منحتي', title: 'قبولك يبدأ من هنا', tag: 'منح · مستندات · مقابلات',
+          docs: ['السيرة الذاتية', 'خطاب الدافع', 'التوصية'], enter: 'ابدأ رحلتك' },
+    en: { dir: 'ltr', label: 'Welcome to Minhati AI', brand: 'Minhati', title: 'Your acceptance starts here', tag: 'Scholarships · Documents · Interviews',
+          docs: ['CV', 'Motivation', 'Reference'], enter: 'Start your journey' }
   };
   let timers = [];
 
@@ -17,9 +17,22 @@
     splash.dir = t.dir;
     splash.setAttribute('aria-label', t.label);
     splash.querySelector('[data-intro="brand"]').textContent = t.brand;
+    splash.querySelector('[data-intro="title"]').textContent = t.title;
     splash.querySelector('[data-intro="tag"]').textContent = t.tag;
     splash.querySelector('[data-intro="enter"]').textContent = t.enter;
-    splash.querySelectorAll('[data-intro="step"]').forEach((el, i) => { el.textContent = t.steps[i]; });
+    splash.querySelectorAll('[data-intro="doc"]').forEach((el, i) => { el.textContent = t.docs[i]; });
+  }
+
+  // Gold sparks that fly out of the envelope when the letter appears.
+  const stars = splash.querySelector('.env-stars');
+  for (let i = 0; i < 24; i++) {
+    const star = document.createElement('i');
+    const angle = (i / 24) * Math.PI * 2;
+    const reach = 26 + ((i * 7) % 5) * 7;
+    star.style.setProperty('--x', `${(Math.cos(angle) * reach).toFixed(1)}vmin`);
+    star.style.setProperty('--y', `${(Math.sin(angle) * reach).toFixed(1)}vmin`);
+    star.style.setProperty('--d', `${2.9 + (i % 4) * 0.08}s`);
+    stars.appendChild(star);
   }
 
   function remember() {

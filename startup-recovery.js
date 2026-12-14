@@ -52,13 +52,13 @@
   window.setTimeout(function () {
     var splash = document.getElementById('minhatiSplash');
     if (splash && !splash.classList.contains('is-hidden')) openWorkspace();
-  }, 6500);
+  }, 9500);
 })();
 
 /* Minhati AI splash recovery: keep the entry screen from trapping visitors
    if the main application bundle fails or its startup animation is interrupted. */
 (function () {
-  var splashTimer = window.setTimeout(recoverSplashIfStuck, 8500);
+  var splashTimer = window.setTimeout(recoverSplashIfStuck, 10000);
   function recoverSplashIfStuck() {
     var splash = document.getElementById('minhatiSplash');
     if (!splash || splash.classList.contains('is-hidden')) return;

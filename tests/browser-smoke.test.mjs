@@ -27,7 +27,7 @@ test('mobile startup opens the workspace and profile navigation works', async ()
   await page.route('https://**/*', route => route.abort());
   try {
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(5200);
+    await page.waitForTimeout(7000);
     assert.equal(await page.locator('#minhatiSplash').evaluate(el => el.classList.contains('is-hidden')), true,
       'splash should automatically reveal the workspace');
     await page.locator('[data-mpage="profile"]').click();

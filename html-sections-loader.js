@@ -25,7 +25,7 @@
     'app-experience.js?v=2',
     'app-extended.js?v=5',
     'europass-studio.js?v=1',
-    'startup-recovery.js?v=2'
+    'startup-recovery.js?v=3'
   ];
   for (const src of scripts) {
     await new Promise((resolve, reject) => {

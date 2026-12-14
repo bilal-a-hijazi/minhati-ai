@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.19"/>
+<link rel="stylesheet" href="styles.css?v=6.20"/>
 <link rel="stylesheet" href="styles-workspaces.css?v=3"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -64,22 +64,29 @@
 </script>
 </head>
 <body>
-<!-- Intro screen: same layout on phone and desktop (styles in styles.css, behaviour in intro.js) -->
+<!-- Intro screen: an acceptance letter. Same layout on phone and desktop (styles.css, intro.js) -->
 <div class="minhati-splash" id="minhatiSplash" role="dialog" aria-modal="true" aria-label="مرحباً بك في منحتي AI">
-  <div class="intro-stage">
-    <div class="intro-mark"><svg aria-hidden="true" class="icon"><use href="#ico-sparkles"></use></svg></div>
-    <div class="intro-brand"><span data-intro="brand">منحتي</span> <b>AI</b></div>
-    <p class="intro-tag" data-intro="tag">طريقك من أول مستند حتى المنحة</p>
-    <ol class="intro-path">
-      <li class="intro-step is-cv"><span class="intro-step-ico"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg></span><span data-intro="step">السيرة الذاتية</span></li>
-      <li class="intro-step is-mot"><span class="intro-step-ico"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg></span><span data-intro="step">خطاب الدافع</span></li>
-      <li class="intro-step is-rec"><span class="intro-step-ico"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg></span><span data-intro="step">التوصية</span></li>
-      <li class="intro-step is-win"><span class="intro-step-ico"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></span><span data-intro="step">المنحة</span></li>
-    </ol>
-    <button type="button" class="intro-enter" id="splashEnterBtn"><span data-intro="enter">ابدأ الآن</span></button>
+  <div class="env-rays" aria-hidden="true"></div>
+  <div class="env-stars" aria-hidden="true"></div>
+  <div class="env-stage">
+    <div class="env-scene">
+      <div class="env-flap"></div>
+      <div class="env-back"></div>
+      <span class="env-doc is-cv"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg><span data-intro="doc">السيرة الذاتية</span></span>
+      <span class="env-doc is-mot"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg><span data-intro="doc">خطاب الدافع</span></span>
+      <span class="env-doc is-rec"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg><span data-intro="doc">التوصية</span></span>
+      <div class="env-letter">
+        <div class="env-letter-brand"><span data-intro="brand">منحتي</span> <b>AI</b></div>
+        <h2 data-intro="title">قبولك يبدأ من هنا</h2>
+        <p data-intro="tag">منح · مستندات · مقابلات</p>
+        <div class="env-seal"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></div>
+      </div>
+      <div class="env-front"></div>
+    </div>
+    <button type="button" class="intro-enter" id="splashEnterBtn"><span data-intro="enter">ابدأ رحلتك</span></button>
   </div>
 </div>
-<script src="intro.js?v=1"></script>
+<script src="intro.js?v=2"></script>
 
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol fill="none" id="ico-sparkles" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
@@ -649,10 +656,10 @@
       }
     }
   }, true);
-  window.setTimeout(openWorkspace, 4500);
+  window.setTimeout(openWorkspace, 9000);
 })();
 </script>
-<script src="html-sections-loader.js?v=4"></script>
+<script src="html-sections-loader.js?v=5"></script>
 
 
 
