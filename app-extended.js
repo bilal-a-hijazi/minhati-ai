@@ -409,23 +409,22 @@ function importTrackedOppToStudio(prefix, oppId) {
 
 /* 3. Command Palette (Ctrl + K) */
 const CMDK_TOOLS = [
-  { id: 'dashboard', ar: 'لوحة التحكم', en: 'Dashboard', icon: 'home', cat: 'المتابعة' },
-  { id: 'opportunities', ar: 'متابعة الفرص والتخطيط العكسي', en: 'Opportunity Tracker', icon: 'clock', cat: 'المتابعة' },
-  { id: 'search', ar: 'محرك البحث العالمي', en: 'Global Search', icon: 'search', cat: 'المتابعة' },
-  { id: 'journey', ar: 'رحلتي نحو المنحة', en: 'My Journey', icon: 'route', cat: 'المتابعة' },
-  { id: 'command', ar: 'مركز التطوير الذكي', en: 'Command Center', icon: 'sparkles', cat: 'المتابعة' },
+  { id: 'dashboard', ar: 'لوحة التحكم', en: 'Dashboard', icon: 'home', cat: 'الرئيسية' },
+  { id: 'opportunities', ar: 'متابعة الفرص والتخطيط العكسي', en: 'Opportunity Tracker', icon: 'clock', cat: 'الفرص' },
+  { id: 'search', ar: 'محرك البحث العالمي', en: 'Global Search', icon: 'search', cat: 'الفرص' },
+  { id: 'command', ar: 'التقديم والمهام', en: 'Applications & Tasks', icon: 'sparkles', cat: 'الفرص' },
   { id: 'cv', ar: 'استوديو السيرة الذاتية (ATS & Europass)', en: 'CV Studio (ATS & Europass)', icon: 'file-text', cat: 'المستندات' },
   { id: 'motivation', ar: 'استوديو الرسائل (الدافع / SOP / التغطية)', en: 'Letters Studio', icon: 'pen', cat: 'المستندات' },
   { id: 'recommendation', ar: 'استوديو رسالة التوصية', en: 'Recommendation Letter', icon: 'mail', cat: 'المستندات' },
-  { id: 'matches', ar: 'تحليل الأهلية', en: 'Eligibility Analyzer', icon: 'check-circle', cat: 'الذكاء' },
-  { id: 'assistant', ar: 'المساعد الذكي', en: 'AI Assistant', icon: 'bot', cat: 'الذكاء' },
-  { id: 'interview', ar: 'مختبر المقابلات ومحلل 90 ثانية', en: 'Interview Lab', icon: 'mic', cat: 'الذكاء' },
-  { id: 'presentation', ar: 'استوديو العروض التقديمية', en: 'Presentation Studio', icon: 'presentation', cat: 'الذكاء' },
-  { id: 'profile', ar: 'ملفي الأكاديمي', en: 'Academic Profile', icon: 'user', cat: 'الملف' },
-  { id: 'documents', ar: 'قائمة تجهيز المستندات', en: 'Documents Checklist', icon: 'folder-check', cat: 'الملف' },
-  { id: 'sources', ar: 'مصادري الرسمية', en: 'Trusted Sources', icon: 'globe', cat: 'المصادر' },
-  { id: 'quality', ar: 'دليل الجودة التنفيذي', en: 'Quality Playbook', icon: 'award', cat: 'الملف' },
-  { id: 'account', ar: 'حسابي السحابي', en: 'Cloud Account', icon: 'shield', cat: 'الملف' }
+  { id: 'matches', ar: 'تحليل الأهلية', en: 'Eligibility Analyzer', icon: 'check-circle', cat: 'الفرص' },
+  { id: 'assistant', ar: 'المساعد الذكي', en: 'AI Assistant', icon: 'bot', cat: 'التحضير' },
+  { id: 'interview', ar: 'مختبر المقابلات ومحلل 90 ثانية', en: 'Interview Lab', icon: 'mic', cat: 'التحضير' },
+  { id: 'presentation', ar: 'استوديو العروض التقديمية', en: 'Presentation Studio', icon: 'presentation', cat: 'المستندات' },
+  { id: 'profile', ar: 'ملفي الأكاديمي', en: 'Academic Profile', icon: 'user', cat: 'حسابي' },
+  { id: 'documents', ar: 'قائمة تجهيز المستندات', en: 'Documents Checklist', icon: 'folder-check', cat: 'المستندات' },
+  { id: 'sources', ar: 'مصادري الرسمية', en: 'Trusted Sources', icon: 'globe', cat: 'الفرص' },
+  { id: 'quality', ar: 'دليل الجودة التنفيذي', en: 'Quality Playbook', icon: 'award', cat: 'التحضير' },
+  { id: 'account', ar: 'حسابي السحابي', en: 'Cloud Account', icon: 'shield', cat: 'حسابي' }
 ];
 
 function openCommandPalette() {

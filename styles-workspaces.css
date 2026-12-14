@@ -912,28 +912,28 @@ body[data-theme="dark"] .workspace-subtabs button.active .icon {
 #command .cmd-section-heading>span{width:38px;height:38px;flex-basis:38px;border-radius:12px}
 #command .cmd-section-heading h3{font-size:17px;letter-spacing:-.2px}
 #command .cmd-section-heading p{font-size:12px;line-height:1.7}
-#command .cmd-workspace,#command .cmd-tool-card,#command .cmd-support-card{
+:is(#command,.cmd-moved) .cmd-workspace,:is(#command,.cmd-moved) .cmd-tool-card,:is(#command,.cmd-moved) .cmd-support-card{
   border-radius:16px;box-shadow:var(--shadow-xs,0 2px 8px rgba(15,23,42,.035));
   transition:border-color .2s,box-shadow .2s,transform .2s
 }
-#command .cmd-tool-card:hover,#command .cmd-support-card:hover{
+:is(#command,.cmd-moved) .cmd-tool-card:hover,:is(#command,.cmd-moved) .cmd-support-card:hover{
   border-color:var(--line-strong);box-shadow:var(--shadow-sm,0 7px 22px rgba(15,23,42,.07))
 }
 #command .cmd-overview{gap:10px;margin-bottom:8px}
 #command .cmd-stat{border-radius:14px;padding:12px 13px}
-#command .cmd-funding-explorer{padding:17px;border-radius:16px}
-#command .cmd-funding-grid{gap:10px}
-#command .cmd-funding-grid article{border-radius:13px;padding:14px}
+:is(#command,.cmd-moved) .cmd-funding-explorer{padding:17px;border-radius:16px}
+:is(#command,.cmd-moved) .cmd-funding-grid{gap:10px}
+:is(#command,.cmd-moved) .cmd-funding-grid article{border-radius:13px;padding:14px}
 @media(max-width:700px){
   #command .cmd-stage-nav{top:4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0 19px;padding:7px}
   #command .cmd-stage-nav a{justify-content:flex-start;min-height:40px;padding:7px 9px;font-size:11px}
   #command .cmd-section-heading{margin:22px 0 11px;padding:11px 12px;scroll-margin-top:105px}
   #command .cmd-section-heading h3{font-size:15px}
   #command .cmd-section-heading p{font-size:11px}
-  #command .cmd-workspace,#command .cmd-tool-card,#command .cmd-support-card{border-radius:14px}
+  :is(#command,.cmd-moved) .cmd-workspace,:is(#command,.cmd-moved) .cmd-tool-card,:is(#command,.cmd-moved) .cmd-support-card{border-radius:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  #command .cmd-stage-nav a,#command .cmd-tool-card,#command .cmd-support-card{transition:none}
+  #command .cmd-stage-nav a,:is(#command,.cmd-moved) .cmd-tool-card,:is(#command,.cmd-moved) .cmd-support-card{transition:none}
 }
 
 
@@ -1037,21 +1037,6 @@ body[data-theme="dark"] .sidebar-scroll > .nav-group .nav button.active .ico {
 
 
 /* Dashboard access hub for course-derived tools already implemented in the app. */
-.development-access{margin:18px 0 22px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
-.development-access-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
-.development-access-head h2{margin:5px 0 6px;font-size:1.2rem}
-.development-access-head p{margin:0;max-width:680px}
-.development-access-count{flex:0 0 auto;padding:7px 11px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
-.development-access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.development-access-grid article{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px 11px;align-items:start;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--surface-alt);min-width:0}
-.development-access-number{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--surface);color:var(--accent,var(--primary));font-size:.75rem;font-weight:800}
-.development-access-grid h3{margin:1px 0 5px;font-size:.96rem}
-.development-access-grid p{margin:0 0 5px;color:var(--muted);font-size:.84rem;line-height:1.65}
-.development-access-grid small{color:var(--muted);font-size:.74rem}
-.development-access-grid button{grid-column:2;justify-self:start;min-height:34px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:.8rem;font-weight:700;cursor:pointer}
-.development-access-grid button:hover{border-color:var(--primary);color:var(--primary)}
-.development-access-note{margin:13px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-alt);color:var(--muted);font-size:.78rem;line-height:1.7}
-@media(max-width:680px){.development-access{padding:14px}.development-access-grid{grid-template-columns:1fr}.development-access-head{align-items:center}}
 
 /* ---------- Phone and touch fixes ---------- */
 @media (max-width: 600px) {
@@ -1077,3 +1062,7 @@ body[data-theme="dark"] .sidebar-scroll > .nav-group .nav button.active .ico {
 .sheet-section .sheet-grid button.active { border-color: color-mix(in srgb, var(--nav-group-accent) 30%, transparent); background: color-mix(in srgb, var(--nav-group-accent) 12%, var(--surface)); color: var(--nav-group-accent); }
 .sheet-section .sheet-grid button.active .tool-ico { background: var(--nav-group-accent); color: #FFFFFF; }
 .sheet-section .sheet-cat-head { color: var(--nav-group-accent); }
+
+/* Blocks moved out of the former command center and journey pages */
+.cmd-moved,.journey-moved{display:grid;gap:14px;margin-top:14px;min-width:0}
+.cmd-moved .cmd-tool-grid,.cmd-moved .cmd-support-grid{margin:0}

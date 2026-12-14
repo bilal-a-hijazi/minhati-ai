@@ -30,8 +30,8 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.21"/>
-<link rel="stylesheet" href="styles-workspaces.css?v=3"/>
+<link rel="stylesheet" href="styles.css?v=6.22"/>
+<link rel="stylesheet" href="styles-workspaces.css?v=4"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function minhatiEarlyLangBoot() {
@@ -167,47 +167,43 @@
 
     <div class="sidebar-scroll">
       <div class="nav-group cat-emerald">
-        <div class="nav-group-label">المتابعة والبحث</div>
+        <div class="nav-group-label">الرئيسية</div>
         <nav class="nav">
           <button class="active" data-page="dashboard" title="لوحة التحكم"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-home"></use></svg></span><span class="nav-label">لوحة التحكم</span></button>
-          <button data-page="search" title="البحث العالمي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg></span><span class="nav-label">البحث العالمي</span></button>
-          <button data-page="opportunities" title="الفرص والرحلة"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg></span><span class="nav-label">الفرص والرحلة</span></button>
         </nav>
       </div>
-
-      <div class="nav-group cat-blue">
-        <div class="nav-group-label">استوديو المستندات</div>
+      <div class="nav-group cat-emerald">
+        <div class="nav-group-label">الفرص</div>
         <nav class="nav">
+          <button data-page="search" title="البحث العالمي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg></span><span class="nav-label">البحث العالمي</span></button>
+          <button data-page="sources" title="مصادري الرسمية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-globe"></use></svg></span><span class="nav-label">مصادري الرسمية</span></button>
+          <button data-page="matches" title="تحليل الأهلية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-check-circle"></use></svg></span><span class="nav-label">تحليل الأهلية</span></button>
+          <button data-page="opportunities" title="متابعة الفرص"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg></span><span class="nav-label">متابعة الفرص</span></button>
+        </nav>
+      </div>
+      <div class="nav-group cat-blue">
+        <div class="nav-group-label">المستندات</div>
+        <nav class="nav">
+          <button data-page="documents" title="مستنداتي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg></span><span class="nav-label">مستنداتي</span></button>
           <button data-page="cv" title="السيرة الذاتية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg></span><span class="nav-label">السيرة الذاتية</span></button>
           <button data-page="motivation" title="إنشاء الرسائل"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg></span><span class="nav-label">إنشاء الرسائل</span></button>
           <button data-page="recommendation" title="رسالة التوصية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg></span><span class="nav-label">رسالة التوصية</span></button>
-        </nav>
-      </div>
-
-      <div class="nav-group cat-amber">
-        <div class="nav-group-label">الذكاء والتحضير</div>
-        <nav class="nav">
-          <button data-page="matches" title="تحليل الأهلية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-check-circle"></use></svg></span><span class="nav-label">تحليل الأهلية</span></button>
-          <button data-page="assistant" title="المساعد الذكي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-bot"></use></svg></span><span class="nav-label">المساعد الذكي</span></button>
-          <button data-page="interview" title="مختبر المقابلات"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-mic"></use></svg></span><span class="nav-label">مختبر المقابلات</span></button>
           <button data-page="presentation" title="استوديو العروض"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-presentation"></use></svg></span><span class="nav-label">استوديو العروض</span></button>
         </nav>
       </div>
-
-      <div class="nav-group cat-indigo">
-        <div class="nav-group-label">الملف والنظام</div>
+      <div class="nav-group cat-amber">
+        <div class="nav-group-label">التحضير</div>
         <nav class="nav">
-          <button data-page="profile" title="ملفي الشخصي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span class="nav-label">ملفي الشخصي</span></button>
-          <button data-page="documents" title="مستنداتي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg></span><span class="nav-label">مستنداتي</span></button>
+          <button data-page="interview" title="مختبر المقابلات"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-mic"></use></svg></span><span class="nav-label">مختبر المقابلات</span></button>
+          <button data-page="assistant" title="المساعد الذكي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-bot"></use></svg></span><span class="nav-label">المساعد الذكي</span></button>
           <button data-page="quality" title="دليل الجودة"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></span><span class="nav-label">دليل الجودة</span></button>
-          <button data-page="account" title="حسابي السحابي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-shield"></use></svg></span><span class="nav-label">حسابي السحابي</span></button>
         </nav>
       </div>
-
-      <div class="nav-group cat-emerald">
-        <div class="nav-group-label">المصادر</div>
+      <div class="nav-group cat-indigo">
+        <div class="nav-group-label">حسابي</div>
         <nav class="nav">
-          <button data-page="sources" title="مصادري الرسمية"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-globe"></use></svg></span><span class="nav-label">مصادري الرسمية</span></button>
+          <button data-page="profile" title="ملفي الشخصي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span class="nav-label">ملفي الشخصي</span></button>
+          <button data-page="account" title="حسابي السحابي"><span class="ico"><svg aria-hidden="true" class="icon"><use href="#ico-shield"></use></svg></span><span class="nav-label">حسابي السحابي</span></button>
         </nav>
       </div>
     </div>
@@ -287,6 +283,10 @@
 <div class="toolbar"><button class="primary" data-click="analyzeScholarship">حلّل مقابل ملفي</button></div>
 <div id="analysisResult" style="margin-top:14px"><div class="empty">سيظهر تقييم كل شرط والنواقص والأسئلة المطلوب توجيهها للجهة.</div></div>
 </div>
+<div class="cmd-moved"><div class="cmd-tool-grid">
+<article class="cmd-tool-card cmd-tool-featured"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-amber"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-target"></use></svg></span><span class="cmd-tool-tag">تحليل</span></div><h4>محرك المطابقة الذكي</h4><p>تقدير توافق مبدئي اعتماداً على ملفك والبيانات المسجلة للفرصة؛ وليس احتمال قبول.</p><div class="toolbar"><button class="primary" data-click="commandMatchAll">احسب توافق فرصي</button><button class="light" data-nav="profile">تحديث ملفي الأكاديمي</button></div><div class="stack-list" id="cmdMatches"><div class="empty">احسب التوافق لعرض النتائج.</div></div></article>
+<article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-blue"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-compare"></use></svg></span><span class="cmd-tool-tag">مقارنة</span></div><h4>مقارنة المنح</h4><p>قارن التمويل والموعد والأهلية والجهة بين فرصتين أو أكثر.</p><div class="check-grid" id="cmdComparePick"></div><button class="primary" data-click="commandCompare">قارن الفرص المحددة</button><div id="cmdCompareResult"></div></article>
+</div></div>
 </section>
 <!-- 8. AI ASSISTANT -->
 <section class="section" id="assistant">
@@ -303,6 +303,9 @@
 </div>
 <div aria-live="polite" class="hint" id="chatStatus">إجابات المساعد لا تمثل قرار قبول رسمي.</div>
 </div>
+<div class="cmd-moved"><div class="cmd-support-grid">
+<article class="cmd-support-card"><span class="support-ico tint-amber"><svg aria-hidden="true" class="icon"><use href="#ico-bot"></use></svg></span><div><h4>مساعد منحتي</h4><p>اسأله عن أولوياتك باستخدام سياق ملفك وفرصك ومهامك. يحتاج اتصال الخدمة الذكية.</p><button class="light" data-click="commandAskAssistant">اسأل المساعد</button></div></article>
+</div></div>
 </section>
 <!-- 9. INTERVIEW LAB -->
 <div data-html-fragment="sections/interview.html"></div>
@@ -456,7 +459,6 @@
 <div class="hint" id="aiStatus">أدخل رابط Worker ثم اختبر الاتصال.</div>
 </div>
 </section>
-<div data-html-fragment="sections/journey.html"></div>
 <!-- ACCOUNT & CLOUD SYNC -->
 <div data-html-fragment="sections/account.html"></div>
 
@@ -497,8 +499,7 @@
             <h4>الأدوات الأساسية</h4>
             <button type="button" data-nav="search">البحث العالمي</button>
             <button type="button" data-nav="opportunities">متابعة الفرص</button>
-            <button type="button" data-nav="command">مركز التطوير الذكي</button>
-            <button type="button" data-nav="journey">رحلتي نحو المنحة</button>
+            <button type="button" data-nav="command">التقديم والمهام</button>
           </div>
           <div class="footer-col">
             <h4>الاستوديوهات والتحضير</h4>
@@ -552,47 +553,47 @@
   </div>
 
   <div class="sheet-section cat-emerald">
-    <div class="sheet-cat-head"><span class="cat-dot"></span>المتابعة والبحث</div>
+    <div class="sheet-cat-head"><span class="cat-dot"></span>الرئيسية</div>
     <div class="sheet-grid">
       <button data-page="dashboard" data-mnav="dashboard" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-home"></use></svg></span><span>لوحة التحكم</span></button>
-      <button data-page="search" data-mnav="search" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg></span><span>البحث العالمي</span></button>
-      <button data-page="opportunities" data-mnav="opportunities" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg></span><span>الفرص والرحلة</span></button>
-    </div>
-  </div>
-
-  <div class="sheet-section cat-blue">
-    <div class="sheet-cat-head"><span class="cat-dot"></span>استوديو المستندات</div>
-    <div class="sheet-grid">
-      <button data-page="cv" data-mnav="cv" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg></span><span>السيرة الذاتية</span></button>
-      <button data-page="motivation" data-mnav="motivation" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg></span><span>إنشاء الرسائل</span></button>
-      <button data-page="recommendation" data-mnav="recommendation" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg></span><span>رسالة التوصية</span></button>
-    </div>
-  </div>
-
-  <div class="sheet-section cat-amber">
-    <div class="sheet-cat-head"><span class="cat-dot"></span>الذكاء والتحضير</div>
-    <div class="sheet-grid">
-      <button data-page="matches" data-mnav="matches" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-check-circle"></use></svg></span><span>تحليل الأهلية</span></button>
-      <button data-page="assistant" data-mnav="assistant" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-bot"></use></svg></span><span>المساعد الذكي</span></button>
-      <button data-page="interview" data-mnav="interview" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-mic"></use></svg></span><span>مختبر المقابلات</span></button>
-      <button data-page="presentation" data-mnav="presentation" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-presentation"></use></svg></span><span>استوديو العروض</span></button>
-    </div>
-  </div>
-
-  <div class="sheet-section cat-indigo">
-    <div class="sheet-cat-head"><span class="cat-dot"></span>الملف والنظام</div>
-    <div class="sheet-grid">
-      <button data-page="profile" data-mnav="profile" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span>ملفي الشخصي</span></button>
-      <button data-page="documents" data-mnav="documents" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg></span><span>مستنداتي</span></button>
-      <button data-page="quality" data-mnav="quality" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></span><span>دليل الجودة</span></button>
-      <button data-page="account" data-mnav="account" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-shield"></use></svg></span><span>حسابي السحابي</span></button>
     </div>
   </div>
 
   <div class="sheet-section cat-emerald">
-    <div class="sheet-cat-head"><span class="cat-dot"></span>المصادر</div>
+    <div class="sheet-cat-head"><span class="cat-dot"></span>الفرص</div>
     <div class="sheet-grid">
+      <button data-page="search" data-mnav="search" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg></span><span>البحث العالمي</span></button>
       <button data-page="sources" data-mnav="sources" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-globe"></use></svg></span><span>مصادري الرسمية</span></button>
+      <button data-page="matches" data-mnav="matches" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-check-circle"></use></svg></span><span>تحليل الأهلية</span></button>
+      <button data-page="opportunities" data-mnav="opportunities" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg></span><span>متابعة الفرص</span></button>
+    </div>
+  </div>
+
+  <div class="sheet-section cat-blue">
+    <div class="sheet-cat-head"><span class="cat-dot"></span>المستندات</div>
+    <div class="sheet-grid">
+      <button data-page="documents" data-mnav="documents" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-folder-check"></use></svg></span><span>مستنداتي</span></button>
+      <button data-page="cv" data-mnav="cv" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg></span><span>السيرة الذاتية</span></button>
+      <button data-page="motivation" data-mnav="motivation" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg></span><span>إنشاء الرسائل</span></button>
+      <button data-page="recommendation" data-mnav="recommendation" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-mail"></use></svg></span><span>رسالة التوصية</span></button>
+      <button data-page="presentation" data-mnav="presentation" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-presentation"></use></svg></span><span>استوديو العروض</span></button>
+    </div>
+  </div>
+
+  <div class="sheet-section cat-amber">
+    <div class="sheet-cat-head"><span class="cat-dot"></span>التحضير</div>
+    <div class="sheet-grid">
+      <button data-page="interview" data-mnav="interview" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-mic"></use></svg></span><span>مختبر المقابلات</span></button>
+      <button data-page="assistant" data-mnav="assistant" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-bot"></use></svg></span><span>المساعد الذكي</span></button>
+      <button data-page="quality" data-mnav="quality" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></span><span>دليل الجودة</span></button>
+    </div>
+  </div>
+
+  <div class="sheet-section cat-indigo">
+    <div class="sheet-cat-head"><span class="cat-dot"></span>حسابي</div>
+    <div class="sheet-grid">
+      <button data-page="profile" data-mnav="profile" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-user"></use></svg></span><span>ملفي الشخصي</span></button>
+      <button data-page="account" data-mnav="account" type="button"><span class="tool-ico"><svg aria-hidden="true" class="icon"><use href="#ico-shield"></use></svg></span><span>حسابي السحابي</span></button>
     </div>
   </div>
 </div>
@@ -665,7 +666,7 @@
   window.setTimeout(openWorkspace, 9000);
 })();
 </script>
-<script src="html-sections-loader.js?v=5"></script>
+<script src="html-sections-loader.js?v=6"></script>
 
 
 

@@ -321,8 +321,7 @@ try {
 const PAGE_TITLES_AR = {
   dashboard: 'لوحة التحكم',
   opportunities: 'متابعة الفرص',
-  journey: 'رحلتي نحو المنحة',
-  command: 'مركز التطوير الذكي',
+  command: 'التقديم والمهام',
   search: 'البحث العالمي',
   cv: 'استوديو السيرة الذاتية',
   motivation: 'استوديو الرسائل',
@@ -368,8 +367,7 @@ function toggleAccountPasswordVisibility() {
 const PAGE_TITLES_EN = {
   dashboard: 'Dashboard',
   opportunities: 'Opportunities Tracker',
-  journey: 'My Journey',
-  command: 'Command Center',
+  command: 'Applications & Tasks',
   search: 'Global Search',
   cv: 'ATS CV Studio',
   motivation: 'Letters Studio',
@@ -631,7 +629,6 @@ function rerenderAllDynamicWidgets() {
   safeCall(() => { if (typeof syncOppImportDropdowns === 'function') syncOppImportDropdowns(); });
   safeCall(() => { if (typeof syncRecGenerateLabel === 'function') syncRecGenerateLabel(); });
   safeCall(() => { if (typeof commandRefresh === 'function') commandRefresh(); });
-  safeCall(() => { if (typeof journeyRefresh === 'function') journeyRefresh(); });
   safeCall(() => { if (typeof setCVType === 'function' && $('cvType')) setCVType($('cvType').value || 'bachelor'); });
   safeCall(() => { if (typeof setLetterType === 'function' && $('motType')) setLetterType($('motType').value || 'bachelor'); });
   safeCall(() => { if (typeof setRecType === 'function' && $('recType')) setRecType($('recType').value || 'scholarship'); });

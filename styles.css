@@ -449,17 +449,17 @@ body[data-theme="dark"] .cmd-section-heading > span { background: var(--surface-
 .support-ico { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0; }
 .cmd-support-card h4 { margin: 0 0 5px; font-size: 15px; color: var(--ink); }
 .cmd-support-card p { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
-#command .stack-list { display: grid; gap: 9px; margin-top: 12px; }
-#command .source { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-subtle); }
-#command .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 12px 0; }
-#command .check-grid label { display: flex; align-items: center; gap: 8px; padding: 10px; margin: 0; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-subtle); }
-#command .check-grid input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--teal); flex-shrink: 0; }
-#command .progress-track { height: 9px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0; }
-#command .progress-track > div { height: 100%; background: linear-gradient(90deg, var(--teal), var(--accent)); border-radius: 99px; }
-#command .table-wrap { overflow: auto; margin-top: 12px; }
-#command table { min-width: 560px; width: 100%; border-collapse: collapse; }
-#command td, #command th { padding: 10px; border-bottom: 1px solid var(--line); text-align: right; color: var(--ink); }
-#command th { background: var(--surface-alt); font-weight: 700; }
+:is(#command,.cmd-moved) .stack-list { display: grid; gap: 9px; margin-top: 12px; }
+:is(#command,.cmd-moved) .source { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-subtle); }
+:is(#command,.cmd-moved) .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 12px 0; }
+:is(#command,.cmd-moved) .check-grid label { display: flex; align-items: center; gap: 8px; padding: 10px; margin: 0; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-subtle); }
+:is(#command,.cmd-moved) .check-grid input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--teal); flex-shrink: 0; }
+:is(#command,.cmd-moved) .progress-track { height: 9px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0; }
+:is(#command,.cmd-moved) .progress-track > div { height: 100%; background: linear-gradient(90deg, var(--teal), var(--accent)); border-radius: 99px; }
+:is(#command,.cmd-moved) .table-wrap { overflow: auto; margin-top: 12px; }
+:is(#command,.cmd-moved) table { min-width: 560px; width: 100%; border-collapse: collapse; }
+:is(#command,.cmd-moved) td, :is(#command,.cmd-moved) th { padding: 10px; border-bottom: 1px solid var(--line); text-align: right; color: var(--ink); }
+:is(#command,.cmd-moved) th { background: var(--surface-alt); font-weight: 700; }
 .journey-hero { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; border-radius: var(--radius-xl); background: radial-gradient(ellipse 55% 80% at 10% 0%, rgba(217, 119, 6, 0.22), transparent 55%), linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #065F46 130%); color: #fff; box-shadow: var(--shadow-md); margin-bottom: 18px; }
 .journey-kicker, .journey-eyebrow { font-size: 11px; letter-spacing: 0.08em; font-weight: 700; color: #FBBF24; }
 .journey-eyebrow { color: var(--teal); }
@@ -850,8 +850,8 @@ html[dir="ltr"] .cv-type-btn { flex-direction: row; text-align: left; }
   .top-btn:not(.top-lang-btn):not(.top-btn-account) span { display: none; }
   .crumb-root, .crumb-sep { display: none; }
 }
-#command .cmd-tool-card .row { grid-template-columns: 1fr; gap: 10px; }
-#command .cmd-tool-card .row label { margin-top: 6px; }
+:is(#command,.cmd-moved) .cmd-tool-card .row { grid-template-columns: 1fr; gap: 10px; }
+:is(#command,.cmd-moved) .cmd-tool-card .row label { margin-top: 6px; }
 #cmdComparePick { max-height: 235px; overflow-y: auto; padding-inline-end: 4px; scrollbar-width: thin; }
 #cmdDocsReview ul, #cmdProgress ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
 #cmdDocsReview li, #cmdProgress li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 9px; background: var(--surface-subtle); border: 1px solid var(--line); font-size: 12.5px; color: var(--ink-soft); }
@@ -872,11 +872,11 @@ details.opp-form-fold > summary.opp-form-summary:hover { background: var(--surfa
 .opp-form-summary-hint { font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; }
 details.opp-form-fold[open] > summary.opp-form-summary { border-bottom: 1px solid var(--line); }
 .opp-form-body { padding: 16px; }
-#journey .journey-app-list { max-height: 490px; overflow-y: auto; padding-inline-end: 4px; scrollbar-width: thin; }
-#journey .journey-app-row { grid-template-columns: minmax(0, 1.25fr) minmax(96px, 0.75fr) auto; gap: 10px; padding: 11px 12px; }
-#journey .journey-app-row button { white-space: nowrap; flex-shrink: 0; }
-#journey .journey-action-row > span:nth-child(2) small, #journey .journey-deadline small { white-space: normal; overflow: visible; text-overflow: unset; line-height: 1.5; }
-#journey .journey-action-row em { white-space: nowrap; flex-shrink: 0; }
+.journey-moved .journey-app-list { max-height: 490px; overflow-y: auto; padding-inline-end: 4px; scrollbar-width: thin; }
+.journey-moved .journey-app-row { grid-template-columns: minmax(0, 1.25fr) minmax(96px, 0.75fr) auto; gap: 10px; padding: 11px 12px; }
+.journey-moved .journey-app-row button { white-space: nowrap; flex-shrink: 0; }
+.journey-moved .journey-action-row > span:nth-child(2) small, .journey-moved .journey-deadline small { white-space: normal; overflow: visible; text-overflow: unset; line-height: 1.5; }
+.journey-moved .journey-action-row em { white-space: nowrap; flex-shrink: 0; }
 .voice-controls-row { display: grid; align-items: center; gap: 8px; flex-wrap: wrap; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .voice-controls-row select { flex: 1 1 180px; min-width: 150px; grid-column: 1 / -1; min-height: 40px; }
 @media (min-width: 640px) and (max-width: 1180px) {
@@ -1215,9 +1215,9 @@ body[data-theme="dark"] .curated-pill-btn.active { background: var(--accent); co
   #assistant .chatbar { flex-direction: row !important; align-items: stretch; gap: 8px; }
   #assistant .chatbar input { flex: 1; min-width: 0; }
   #assistant .chatbar button { flex-shrink: 0; padding: 0 18px; min-height: 44px; }
-  #journey .journey-app-list { max-height: none; overflow-y: visible; }
-  #journey .journey-app-row { grid-template-columns: minmax(0, 1fr) auto; }
-  #journey .journey-app-progress { grid-column: 1 / -1; }
+  .journey-moved .journey-app-list { max-height: none; overflow-y: visible; }
+  .journey-moved .journey-app-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .journey-moved .journey-app-progress { grid-column: 1 / -1; }
   #quality .sticker-grid { grid-template-columns: 1fr; gap: 11px; }
   #quality .q-tab .q-ico .icon { width: 15px; height: 15px; }
   .search-mode-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

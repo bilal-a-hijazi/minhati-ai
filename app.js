@@ -222,7 +222,6 @@ function customConfirm(message, title = 'تأكيد الإجراء') {
 
 /* ---------- Navigation & Theme (Unified) ---------- */
 const SUBPAGE_PARENT_MAP = {
-  journey: 'opportunities',
   command: 'opportunities',
 };
 
@@ -298,9 +297,9 @@ function showPage(id, opts = {}) {
   if (typeof updateTopbarBreadcrumb === 'function') updateTopbarBreadcrumb(pageTitle);
 
   if (targetId === 'dashboard') { renderDashboardDeadlines(); renderStats(); }
-  else if (targetId === 'journey' && typeof renderJourney === 'function') renderJourney();
-  else if (targetId === 'command' && typeof commandRefresh === 'function') commandRefresh();
-  else if (targetId === 'search') {
+  if (['command', 'matches', 'search'].includes(targetId) && typeof commandRefresh === 'function') commandRefresh();
+  if (['dashboard', 'command'].includes(targetId) && typeof renderJourney === 'function') renderJourney();
+  if (targetId === 'search') {
     try {
       if (typeof renderSearchContextPreviews === 'function') renderSearchContextPreviews();
       if (typeof syncSearchModeTranslations === 'function') syncSearchModeTranslations();
@@ -317,24 +316,6 @@ function showPage(id, opts = {}) {
   if (!opts.silentScroll) {
     window.scrollTo({ top: 0, behavior: opts.instantScroll ? 'instant' : 'smooth' });
   }
-}
-
-function openDevelopmentFeature(pageId, targetId, qualityTabId) {
-  // Bring the existing course tools into clear view without duplicating their IDs or storage.
-  if (targetId === 'cvEvidenceGuide') {
-    const guide = $('cvEvidenceGuide');
-    const qualityPanel = $('q-cv');
-    const emailBuilder = $('professionalEmailBuilder');
-    if (guide && qualityPanel && emailBuilder && guide.parentElement !== qualityPanel) {
-      emailBuilder.insertAdjacentElement('afterend', guide);
-    }
-  }
-  showPage(pageId);
-  if (qualityTabId && typeof showQualityTab === 'function') showQualityTab(qualityTabId);
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const target = $(targetId);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }));
 }
 
 function getPersistedPageId() {
@@ -4724,32 +4705,12 @@ function restoreNewTools() {
 
 /* ---------- Minhati Navigator: unified view over existing local data ---------- */
 function renderJourney() {
-  const root = $('journey');
-  if (!root) return;
   const opps = getOpportunities();
   const docSum = getActiveDocsTrackSummary();
   const remainingDocs = Math.max(0, docSum.totalCount - docSum.doneCount);
   const tasks = cmdStore(CMD_TASK_KEY);
   const workspaces = appStore();
   const pending = tasks.filter(t => !t.done);
-  const doneTasks = tasks.length - pending.length;
-  const dated = opps
-    .filter(o => o.deadline && /^\d{4}-\d{2}-\d{2}$/.test(o.deadline) && !['Submitted', 'Result Out'].includes(o.status) && o.eligible !== 'no')
-    .map(o => ({ o, d: calcOppDates(o) }))
-    .sort((a, b) => opportunityDeadlineTimestamp(a.o) - opportunityDeadlineTimestamp(b.o));
-
-  const statIco = (a) => a === 'gold' ? '#ico-list-checks' : a === 'teal' ? '#ico-folder-check' : a === 'coral' ? '#ico-clock' : '#ico-bookmark';
-  const stat = (value, label, sub, accent) =>
-    `<div class="journey-stat"><span class="journey-stat-icon ${accent}"><svg aria-hidden="true" class="icon"><use href="${statIco(accent)}"></use></svg></span><div><b>${value}</b><span>${label}</span><small>${sub}</small></div></div>`;
-
-  if ($('journeyStats')) {
-    $('journeyStats').innerHTML =
-      stat(opps.length, 'فرصة محفوظة', 'في مسار المتابعة', 'purple') +
-      stat(`${docSum.doneCount}/${docSum.totalCount}`, 'مستندات مجهزة', `جاهزية ${docSum.pct}%`, 'teal') +
-      stat(pending.length, 'مهمة متبقية', `${doneTasks} مهمة مكتملة`, 'gold') +
-      stat(dated.length, 'موعد قادم', 'فرص بتاريخ مسجل', 'coral');
-  }
-
   const appEl = $('journeyApplications');
   if (appEl) {
     if (!opps.length) {
@@ -4794,19 +4755,6 @@ function renderJourney() {
     $('journeyActionsList').innerHTML = actions.length
       ? actions.slice(0, 5).map(a => `<button type="button" class="journey-action-row" onclick="showPage('${a.page}')"><span class="journey-action-dot"></span><span><b>${cmdEsc(a.title)}</b><small>${cmdEsc(a.sub)}</small></span><em>${a.label}</em></button>`).join('')
       : '<div class="journey-empty">ممتاز! لا توجد مهام عاجلة متبقية حالياً.</div>';
-  }
-
-  const dlEl = $('journeyDeadlines');
-  if (dlEl) {
-    dlEl.innerHTML = dated.length
-      ? dated.slice(0, 5).map(({ o, d }) => {
-          const dt = new Date(o.deadline + 'T00:00:00');
-          const day = Number.isNaN(dt.getTime()) ? '--' : String(dt.getDate()).padStart(2, '0');
-          const month = Number.isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('ar', { month: 'short' });
-          const daysText = d.days === null ? 'موعد مسجل' : d.days < 0 ? `انتهى منذ ${Math.abs(d.days)} يوم` : d.days === 0 ? 'آخر يوم للتقديم' : `متبقي ${d.days} يوم`;
-          return `<div class="journey-deadline"><div class="journey-date"><b>${day}</b><small>${cmdEsc(month)}</small></div><div><b>${cmdEsc(o.name)}</b><small>${cmdEsc(o.deadline)} · ${cmdEsc(daysText)}</small></div></div>`;
-        }).join('')
-      : '<div class="journey-empty">لا توجد مواعيد قادمة مسجلة حالياً.</div>';
   }
 }
 
