@@ -30,13 +30,14 @@ test('mobile startup opens the workspace and profile navigation works', async ()
     await page.waitForTimeout(7000);
     assert.equal(await page.locator('#minhatiSplash').evaluate(el => el.classList.contains('is-hidden')), true,
       'splash should automatically reveal the workspace');
-    await page.locator('[data-mpage="profile"]').click();
+    await page.locator('#topbarAccountBtn').click();
+    await page.locator('#mobileSheet [data-page="profile"]').click();
     await page.waitForFunction(() => document.querySelector('#profile')?.classList.contains('active'));
     assert.equal(await page.locator('.section.active').count(), 1, 'only one workspace section should be active');
     assert.equal(await page.locator('#profile').isVisible(), true);
     assert.doesNotMatch(await page.locator('#toast').textContent(), /خطأ أثناء تهيئة/, 'startup must finish without errors');
 
-    await page.locator('.mobile-nav button').last().click();
+    await page.locator('.mobile-nav [data-mgroup="papers"]').click();
     await page.locator('#mobileSheet [data-page="cv"]').click();
     await page.waitForFunction(() => document.querySelector('#cv')?.classList.contains('active'));
     assert.equal(await page.locator('#mobileSheet').evaluate(el => el.classList.contains('open')), false,

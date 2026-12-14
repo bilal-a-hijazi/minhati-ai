@@ -240,12 +240,10 @@ function syncNavigationState(targetId) {
     b.classList.toggle('active', isActive);
     b.setAttribute('aria-selected', isActive ? 'true' : 'false');
   });
-  const mainMobileTabs = new Set(['dashboard', 'opportunities', 'search', 'profile']);
-  document.querySelectorAll('.mobile-nav button').forEach(b => {
-    const mp = b.dataset.mpage;
-    if (mp) b.classList.toggle('active', mp === targetId);
-    else if (b.id === 'mobileMoreBtn') b.classList.toggle('active', !mainMobileTabs.has(targetId));
-  });
+  const activeGroup = targetId === 'dashboard' ? 'home'
+    : document.querySelector(`#mobileSheet [data-page="${parentId}"]`)?.closest('[data-group]')?.dataset.group;
+  document.querySelectorAll('.mobile-nav button').forEach(b => b.classList.toggle('active', b.dataset.mgroup === activeGroup));
+  document.body.dataset.page = targetId;
 }
 
 const MINHATI_PRIVATE_WORKSPACE_PAGES = new Set(['profile', 'documents']);
@@ -349,9 +347,25 @@ function getPersistedPageId() {
   } catch (err) { console.debug('[Minhati]', err); }
   return '';
 }
-function toggleMobileSheet(open) {
-  $('mobileSheet').classList.toggle('open', open);
+function toggleMobileSheet(open, group) {
+  const sheet = $('mobileSheet');
+  if (open) {
+    sheet.querySelectorAll('[data-group]').forEach(s => { s.hidden = !!group && s.dataset.group !== group; });
+    const head = group && sheet.querySelector(`[data-group="${group}"] .sheet-cat-head`);
+    $('sheetTitle').textContent = head ? head.textContent.trim() : 'جميع الأدوات';
+  }
+  sheet.classList.toggle('open', open);
   $('mobileSheetBackdrop').classList.toggle('open', open);
+}
+// A tab with a single tool opens it directly; otherwise it reveals only that group's tools.
+function openNavGroup(group) {
+  const tools = document.querySelectorAll(`#mobileSheet [data-group="${group}"] [data-page]`);
+  if (tools.length === 1) return mobileGo(tools[0].dataset.page);
+  toggleMobileSheet(true, group);
+}
+function openAccountMenu() {
+  if (window.matchMedia('(max-width: 900px)').matches) return toggleMobileSheet(true, 'me');
+  showPage('account');
 }
 function mobileGo(id) {
   toggleMobileSheet(false);

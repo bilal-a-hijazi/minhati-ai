@@ -21,7 +21,7 @@
   await loadFragments(document);
   const scripts = [
     'countries-data.js?v=1',
-    'app.js?v=35',
+    'app.js?v=35.1',
     'app-experience.js?v=2',
     'app-extended.js?v=5',
     'europass-studio.js?v=1',
