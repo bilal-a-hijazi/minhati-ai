@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=6.20"/>
+<link rel="stylesheet" href="styles.css?v=6.21"/>
 <link rel="stylesheet" href="styles-workspaces.css?v=3"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -67,10 +67,12 @@
 <!-- Intro screen: an acceptance letter. Same layout on phone and desktop (styles.css, intro.js) -->
 <div class="minhati-splash" id="minhatiSplash" role="dialog" aria-modal="true" aria-label="مرحباً بك في منحتي AI">
   <div class="env-rays" aria-hidden="true"></div>
+  <div class="env-deco" aria-hidden="true"></div>
+  <div class="env-orbits" aria-hidden="true"><i></i><i></i></div>
   <div class="env-stars" aria-hidden="true"></div>
   <div class="env-stage">
     <div class="env-scene">
-      <div class="env-flap"></div>
+      <svg class="env-flap" viewBox="0 0 400 122" aria-hidden="true"><defs><linearGradient id="envGoldA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B7791F"/><stop offset=".5" stop-color="#FDE68A"/><stop offset="1" stop-color="#B7791F"/></linearGradient><linearGradient id="envLining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#92610E"/></linearGradient></defs><path d="M2 121 L200 2 L398 121 Z" fill="url(#envLining)" stroke="url(#envGoldA)" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 119 L200 15 L374 119" fill="none" stroke="#FFF7D6" stroke-opacity=".5"/></svg>
       <div class="env-back"></div>
       <span class="env-doc is-cv"><svg aria-hidden="true" class="icon"><use href="#ico-file-text"></use></svg><span data-intro="doc">السيرة الذاتية</span></span>
       <span class="env-doc is-mot"><svg aria-hidden="true" class="icon"><use href="#ico-pen"></use></svg><span data-intro="doc">خطاب الدافع</span></span>
@@ -78,15 +80,19 @@
       <div class="env-letter">
         <div class="env-letter-brand"><span data-intro="brand">منحتي</span> <b>AI</b></div>
         <h2 data-intro="title">قبولك يبدأ من هنا</h2>
+        <div class="env-divider" aria-hidden="true"></div>
         <p data-intro="tag">منح · مستندات · مقابلات</p>
+        <div class="env-medal">
+        <svg class="env-laurel" viewBox="-100 -70 200 140" aria-hidden="true"></svg>
         <div class="env-seal"><svg aria-hidden="true" class="icon"><use href="#ico-award"></use></svg></div>
+        </div>
       </div>
-      <div class="env-front"></div>
+      <svg class="env-front" viewBox="0 0 400 224" aria-hidden="true"><defs><linearGradient id="envGoldB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B7791F"/><stop offset=".5" stop-color="#FDE68A"/><stop offset="1" stop-color="#B7791F"/></linearGradient><linearGradient id="envSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3A6B"/><stop offset="1" stop-color="#121A38"/></linearGradient><linearGradient id="envBottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34467D"/><stop offset="1" stop-color="#1A2450"/></linearGradient></defs><path d="M1 1 L200 117 L399 1 V206 Q399 223 382 223 H18 Q1 223 1 206 Z" fill="url(#envSide)"/><path d="M5 221 L200 104 L395 221 Z" fill="url(#envBottom)"/><path d="M5 221 L200 104 L395 221" fill="none" stroke="url(#envGoldB)" stroke-width="2"/><path d="M1 1 L200 117 L399 1" fill="none" stroke="url(#envGoldB)" stroke-width="4"/><path d="M1 12 L200 129 L399 12" fill="none" stroke="#FBBF24" stroke-opacity=".35"/><path d="M1 1 V206 Q1 223 18 223 H382 Q399 223 399 206 V1" fill="none" stroke="url(#envGoldB)" stroke-width="2.5"/></svg>
     </div>
     <button type="button" class="intro-enter" id="splashEnterBtn"><span data-intro="enter">ابدأ رحلتك</span></button>
   </div>
 </div>
-<script src="intro.js?v=2"></script>
+<script src="intro.js?v=3"></script>
 
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol fill="none" id="ico-sparkles" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>

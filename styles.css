@@ -1263,11 +1263,10 @@ body.splash-revealing-app .app-shell { transition: transform 0.82s cubic-bezier(
 .env-stars i { position: absolute; width: 7px; height: 7px; margin: -3px; border-radius: 2px; background: #FDE68A; box-shadow: 0 0 10px #FBBF24; opacity: 0; transform: rotate(45deg); }
 .env-stage { --w: min(88vw, 440px, calc((100vh - 150px) / 1.18)); position: relative; margin: auto; display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .env-scene { position: relative; width: var(--w); height: calc(var(--w) * 1.16); flex-shrink: 0; }
-.env-back, .env-front, .env-flap { position: absolute; left: 0; width: 100%; }
-.env-back { bottom: 0; height: calc(var(--w) * 0.56); border-radius: 0 0 18px 18px; background: #92400E; }
-.env-flap { bottom: calc(var(--w) * 0.56 - 1px); height: calc(var(--w) * 0.30); background: linear-gradient(#D97706, #92400E); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
-.env-front { bottom: 0; height: calc(var(--w) * 0.56); z-index: 3; border-radius: 0 0 18px 18px; background: linear-gradient(160deg, #FBBF24, #D97706); clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
-.env-front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to top, rgba(255, 255, 255, 0.22), transparent 60%); clip-path: polygon(0 100%, 50% 46%, 100% 100%); }
+.env-back, .env-front, .env-flap { position: absolute; left: 0; width: 100%; display: block; overflow: visible; }
+.env-back { bottom: 0; height: calc(var(--w) * 0.56); border-radius: 0 0 18px 18px; background: #0B1028; }
+.env-flap { bottom: calc(var(--w) * 0.56 - 1px); height: calc(var(--w) * 0.305); }
+.env-front { bottom: 0; height: calc(var(--w) * 0.56); z-index: 3; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.55)); }
 .env-letter { position: absolute; z-index: 2; top: 0; left: 6%; width: 88%; height: calc(var(--w) * 0.90); padding: calc(var(--w) * 0.06) 12px 0; border-radius: 16px; color: #0F172A; background: linear-gradient(#FFFFFF, #FEF6E4); box-shadow: 0 -10px 60px rgba(251, 191, 36, 0.45); }
 .env-letter-brand { font-size: calc(var(--w) * 0.05); font-weight: 800; color: #475569; }
 .env-letter-brand b { color: #D97706; }
@@ -1301,6 +1300,36 @@ body.splash-revealing-app .app-shell { transition: transform 0.82s cubic-bezier(
 @keyframes envFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes envSpin { to { transform: rotate(360deg); } }
 @keyframes envBurst { 0% { opacity: 0; transform: translate(0, 0) rotate(45deg); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(225deg); } }
+/* Letter ornaments */
+.env-letter::before { content: ''; position: absolute; inset: 8px; border: 1.5px solid #C9972F; border-radius: 10px; pointer-events: none; }
+.env-letter::after { content: ''; position: absolute; inset: 13px; border: 1px solid rgba(201, 151, 47, 0.4); border-radius: 7px; pointer-events: none; }
+.env-divider { position: relative; width: 46%; height: 1px; margin: calc(var(--w) * 0.028) auto 0; background: linear-gradient(90deg, transparent, #C9972F, transparent); }
+.env-divider::after { content: ''; position: absolute; top: -3px; left: calc(50% - 3.5px); width: 7px; height: 7px; background: #C9972F; transform: rotate(45deg); }
+.env-medal { position: relative; width: calc(var(--w) * 0.40); height: calc(var(--w) * 0.26); margin: calc(var(--w) * 0.02) auto 0; display: grid; place-items: center; }
+.env-laurel { position: absolute; inset: 0; width: 100%; height: 100%; fill: #C9972F; }
+.env-medal .env-seal { position: relative; width: calc(var(--w) * 0.17); height: calc(var(--w) * 0.17); margin: 0; border: 3px solid #FCD34D; }
+.env-medal .env-seal .icon { width: calc(var(--w) * 0.09); height: calc(var(--w) * 0.09); }
+.env-medal .env-seal::before, .env-medal .env-seal::after { content: ''; position: absolute; z-index: -1; top: 70%; width: 30%; height: 62%; background: #B91C1C; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+.env-medal .env-seal::before { left: 18%; transform: rotate(18deg); }
+.env-medal .env-seal::after { right: 18%; transform: rotate(-18deg); }
+/* Background ornaments */
+.env-deco, .env-orbits { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.env-deco span { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.35)); }
+.env-deco svg { display: block; width: 100%; height: 100%; }
+.env-deco .deco-globe { opacity: 0.6; }
+.env-deco b { position: absolute; top: -20px; width: 6px; height: 12px; border-radius: 2px; background: linear-gradient(#FEF3C7, #D97706); opacity: 0; }
+.env-deco b:nth-of-type(3n) { width: 8px; height: 8px; border-radius: 50%; }
+.env-orbits i { position: absolute; top: 42%; left: 50%; width: 112vmin; height: 46vmin; margin: -23vmin 0 0 -56vmin; border: 1px solid rgba(251, 191, 36, 0.28); border-radius: 50%; transform: rotate(-18deg); }
+.env-orbits i + i { border-style: dashed; border-color: rgba(125, 211, 252, 0.22); transform: rotate(22deg); }
+.env-orbits i::after { content: ''; position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; border-radius: 50%; background: #FDE68A; box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.6); }
+.env-orbits i + i::after { left: auto; right: -4px; background: #BAE6FD; box-shadow: 0 0 14px 4px rgba(125, 211, 252, 0.6); }
+.is-playing .env-deco span { animation: envFade 0.8s ease var(--delay) both, envFloat 3.2s ease-in-out var(--delay) infinite alternate; }
+.is-playing .env-deco .deco-spark { animation: envTwinkle 1.6s ease-in-out var(--delay) infinite both; }
+.is-playing .env-deco b { animation: envFall 2.1s linear var(--delay) both; }
+.is-playing .env-orbits { animation: envFade 1.4s ease 0.3s both; }
+@keyframes envFloat { from { transform: translateY(-7px) rotate(-8deg); } to { transform: translateY(9px) rotate(8deg); } }
+@keyframes envTwinkle { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@keyframes envFall { 0% { opacity: 0; transform: translateY(0) rotate(0); } 10%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(75vh) rotate(540deg); } }
 @media (prefers-reduced-motion: reduce) {
   .minhati-splash, .minhati-splash * { animation: none !important; transition: none !important; }
 }

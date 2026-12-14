@@ -35,6 +35,44 @@
     stars.appendChild(star);
   }
 
+  // Background ornaments: [shape, left %, top %, size px, delay s]
+  const SHAPES = {
+    cap: '<path d="M32 12 62 25 32 38 2 25Z" fill="#FBBF24"/><path d="M15 33v12c0 4 8 8 17 8s17-4 17-8V33L32 40Z" fill="#D97706"/><path d="M56 28v17" stroke="#FDE68A" stroke-width="2.5"/><circle cx="56" cy="48" r="4" fill="#FDE68A"/>',
+    spark: '<path d="M32 2C35 22 42 29 62 32 42 35 35 42 32 62 29 42 22 35 2 32 22 29 29 22 32 2Z" fill="#FDE68A"/>',
+    plane: '<path d="M4 30 60 6 44 56 30 40Z" fill="#F8FAFC"/><path d="M30 40 60 6 24 36 26 54Z" fill="#94A3B8"/>',
+    globe: '<g fill="none" stroke="#7DD3FC" stroke-width="2.5"><circle cx="32" cy="32" r="28"/><ellipse cx="32" cy="32" rx="12" ry="28"/><path d="M5 32h54M10 17h44M10 47h44"/></g>',
+    scroll: '<rect x="8" y="22" width="48" height="20" rx="4" fill="#FEF3C7"/><ellipse cx="8" cy="32" rx="5" ry="10" fill="#D6B36A"/><ellipse cx="56" cy="32" rx="5" ry="10" fill="#D6B36A"/><path d="M28 20h8v24h-8zM28 44l-4 14 8-5 8 5-4-14" fill="#B91C1C"/>'
+  };
+  const DECOR = [
+    ['cap', 9, 9, 64, 0.2], ['cap', 80, 15, 46, 1.1], ['globe', 84, 76, 52, 0.7], ['scroll', 6, 79, 58, 1.5],
+    ['plane', 14, 27, 38, 0.9], ['plane', 82, 46, 30, 1.8],
+    ['spark', 30, 6, 16, 0], ['spark', 68, 7, 22, 0.6], ['spark', 5, 48, 14, 1.2], ['spark', 93, 32, 18, 0.3],
+    ['spark', 90, 62, 12, 1.6], ['spark', 18, 66, 20, 0.8], ['spark', 22, 92, 14, 1.4], ['spark', 74, 93, 18, 0.1]
+  ];
+  const svg = (name) => `<svg viewBox="0 0 64 64">${SHAPES[name]}</svg>`;
+  const deco = splash.querySelector('.env-deco');
+  deco.innerHTML = DECOR.map(([name, x, y, size, delay]) =>
+    `<span class="deco-${name}" style="left:${x}%;top:${y}%;--s:${size}px;--delay:${delay}s">${svg(name)}</span>`).join('');
+  // Gold confetti that falls once the seal is stamped.
+  for (let i = 0; i < 30; i++) {
+    const bit = document.createElement('b');
+    bit.style.left = `${(i * 37) % 100}%`;
+    bit.style.setProperty('--delay', `${3.5 + (i % 10) * 0.12}s`);
+    deco.appendChild(bit);
+  }
+  // Laurel wreath: leaves placed along two arcs around the seal.
+  let leaves = '';
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 8; i++) {
+      const a = (25 + i * 17) * Math.PI / 180;
+      const x = side * Math.sin(a) * 56;
+      const y = Math.cos(a) * 54;
+      const turn = side * (90 - (25 + i * 17));
+      leaves += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="11" ry="4.6" transform="rotate(${turn - side * 24} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+  }
+  splash.querySelector('.env-laurel').innerHTML = leaves;
+
   function remember() {
     try { localStorage.setItem(SEEN_KEY, '1'); } catch (err) { console.debug('[Minhati]', err); }
   }
