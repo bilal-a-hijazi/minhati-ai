@@ -319,7 +319,7 @@ try {
 
 /* ---------- SaaS Workspace Shell Enhancements (Collapsible Sidebar & Smart Topbar) ---------- */
 const PAGE_TITLES_AR = {
-  dashboard: 'لوحة التحكم',
+  dashboard: 'الرئيسية',
   opportunities: 'متابعة الفرص',
   command: 'التقديم والمهام',
   search: 'البحث العالمي',

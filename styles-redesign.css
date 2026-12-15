@@ -285,3 +285,23 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); box-sh
   .top-btn-account .icon { display: none; }
   .nh-win-main .nh-match:last-of-type { display: none; }
 }
+
+/* ==========================================================================
+   تبويبات القسم (hub-tabs) + زر المساعد العائم
+   ========================================================================== */
+.workspace-subtabs { display: none !important; }
+.hub-tabs { display: flex; gap: 6px; padding: 5px; margin: 0 0 20px; background: rgba(255, 255, 255, 0.85); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 6px 20px rgba(31, 70, 224, 0.06); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.hub-tabs::-webkit-scrollbar { display: none; }
+.hub-tabs button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border-radius: 12px; border: 0; background: transparent; color: var(--ink-soft); font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
+.hub-tabs button:hover { background: #F1F4FD; color: var(--ink); }
+.hub-tabs button.active { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(47, 91, 255, 0.3); }
+#dashboard .hub-tabs { display: none; }
+
+.ai-fab { position: fixed; z-index: 140; left: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 9px; height: 52px; padding: 0 20px 0 18px; border: 0; border-radius: 999px; color: #fff; font-size: 14.5px; font-weight: 800; cursor: pointer; background: linear-gradient(135deg, #2F5BFF 0%, #14B8A6 100%); box-shadow: 0 16px 34px rgba(47, 91, 255, 0.38); transition: transform .18s, box-shadow .18s; }
+.ai-fab:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(47, 91, 255, 0.46); }
+body[data-page="assistant"] .ai-fab, body.splash-is-open .ai-fab { display: none; }
+@media (max-width: 900px) {
+  .ai-fab { left: 14px; bottom: calc(92px + env(safe-area-inset-bottom)); height: 48px; padding: 0 16px; }
+  .hub-tabs { margin-bottom: 14px; border-radius: 14px; }
+  .hub-tabs button { min-height: 38px; padding: 0 13px; font-size: 13.5px; }
+}

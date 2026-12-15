@@ -222,14 +222,19 @@ function customConfirm(message, title = 'تأكيد الإجراء') {
 
 /* ---------- Navigation & Theme (Unified) ---------- */
 const SUBPAGE_PARENT_MAP = {
+  // كل صفحة فرعية تتبع قسمها الرئيسي في القائمة (المنح، طلباتي، أوراقي، استعد، حسابي)
+  matches: 'search', sources: 'search',
   command: 'opportunities',
+  cv: 'documents', motivation: 'documents', recommendation: 'documents', presentation: 'documents',
+  quality: 'interview',
+  account: 'profile',
 };
 
 function syncNavigationState(targetId) {
   const parentId = SUBPAGE_PARENT_MAP[targetId] || targetId;
   // Keep every navigation representation in sync (sidebar, shortcuts and mobile sheet).
   document.querySelectorAll('.sidebar [data-page], #mobileSheet [data-page]').forEach(b => {
-    const isActive = b.dataset.page === parentId;
+    const isActive = b.dataset.page === targetId;
     b.classList.toggle('active', isActive);
     if (isActive) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -239,11 +244,11 @@ function syncNavigationState(targetId) {
     b.classList.toggle('active', isActive);
     b.setAttribute('aria-selected', isActive ? 'true' : 'false');
   });
-  const mainMobileTabs = new Set(['dashboard', 'opportunities', 'search', 'profile']);
+  const mainMobileTabs = new Set(['dashboard', 'opportunities', 'search', 'documents']);
   document.querySelectorAll('.mobile-nav button').forEach(b => {
     const mp = b.dataset.mpage;
-    if (mp) b.classList.toggle('active', mp === targetId);
-    else if (b.id === 'mobileMoreBtn') b.classList.toggle('active', !mainMobileTabs.has(targetId));
+    if (mp) b.classList.toggle('active', mp === parentId);
+    else if (b.id === 'mobileMoreBtn') b.classList.toggle('active', !mainMobileTabs.has(parentId));
   });
 }
 
