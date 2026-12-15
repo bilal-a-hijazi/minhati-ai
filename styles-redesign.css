@@ -305,3 +305,106 @@ body[data-page="assistant"] .ai-fab, body.splash-is-open .ai-fab { display: none
   .hub-tabs { margin-bottom: 14px; border-radius: 14px; }
   .hub-tabs button { min-height: 38px; padding: 0 13px; font-size: 13.5px; }
 }
+
+/* ==========================================================================
+   v4 — إعادة تصميم كاملة للصفحات الداخلية + ألوان الأقسام + رأس الصفحة + الخطوات
+   ========================================================================== */
+:is(.nav-group, .sheet-section).cat-home { --nav-group-accent: #2F5BFF; }
+:is(.nav-group, .sheet-section).cat-grants { --nav-group-accent: #0891B2; }
+:is(.nav-group, .sheet-section).cat-requests { --nav-group-accent: #0E9F6E; }
+:is(.nav-group, .sheet-section).cat-papers { --nav-group-accent: #7C3AED; }
+:is(.nav-group, .sheet-section).cat-prepare { --nav-group-accent: #D97706; }
+:is(.nav-group, .sheet-section).cat-account { --nav-group-accent: #475569; }
+.sidebar-scroll > .nav-group .nav-group-label { color: var(--nav-group-accent); border-inline-start-color: color-mix(in srgb, var(--nav-group-accent) 45%, transparent); font-weight: 800; }
+.sidebar-scroll > .nav-group .nav button .ico { color: var(--nav-group-accent) !important; background: color-mix(in srgb, var(--nav-group-accent) 11%, #fff) !important; border-radius: 10px; }
+.sidebar-scroll > .nav-group .nav button .ico .icon { width: 18px; height: 18px; }
+.sidebar-scroll > .nav-group .nav button.active { background: color-mix(in srgb, var(--nav-group-accent) 9%, #fff); color: var(--nav-group-accent); }
+.sidebar-scroll > .nav-group .nav button.active .ico { background: var(--nav-group-accent) !important; color: #fff !important; box-shadow: 0 5px 14px color-mix(in srgb, var(--nav-group-accent) 38%, transparent); }
+.sidebar-scroll > .nav-group .nav button:hover { background: color-mix(in srgb, var(--nav-group-accent) 6%, #fff); }
+.sheet-section .cat-dot { background: var(--nav-group-accent) !important; }
+.sheet-section .sheet-cat-head { color: var(--nav-group-accent); font-weight: 800; }
+.sheet-section .tool-ico { background: color-mix(in srgb, var(--nav-group-accent) 12%, #fff) !important; color: var(--nav-group-accent) !important; border-radius: 11px; }
+.mobile-sheet .sheet-grid button.active { border-color: var(--nav-group-accent); background: color-mix(in srgb, var(--nav-group-accent) 8%, #fff); }
+
+/* ---------- رأس الصفحة الموحّد ---------- */
+.page-hero { --hero-accent: #2F5BFF; display: flex; align-items: center; gap: 16px; padding: 4px 4px 22px; }
+.page-hero-ico { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(135deg, var(--hero-accent), color-mix(in srgb, var(--hero-accent) 55%, #14B8A6)); box-shadow: 0 14px 30px color-mix(in srgb, var(--hero-accent) 34%, transparent); }
+.page-hero-ico .icon { width: 28px; height: 28px; }
+.page-hero h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 900; letter-spacing: -0.01em; }
+.page-hero p { margin: 4px 0 0; color: #64708B; font-size: 14.5px; line-height: 1.7; }
+.hub-grants { --hero-accent: #0891B2; } .hub-requests { --hero-accent: #0E9F6E; } .hub-papers { --hero-accent: #7C3AED; } .hub-prepare { --hero-accent: #D97706; } .hub-account { --hero-accent: #475569; } .hub-assistant { --hero-accent: #2F5BFF; }
+.hub-tabs button.active { background: var(--hub-accent, var(--primary)); }
+@media (max-width: 900px) { .page-hero { gap: 12px; padding-bottom: 16px; } .page-hero-ico { width: 48px; height: 48px; border-radius: 15px; } .page-hero-ico .icon { width: 24px; height: 24px; } .page-hero p { font-size: 13.5px; } }
+
+/* ---------- البطاقات والعناوين داخل الصفحات ---------- */
+.section:not(#dashboard) .section-kicker, .section .cmd-mini-label, .section .output-kicker { display: none !important; }
+.section .card > h2.hero-dup { display: none; }
+.section .card { border-radius: 24px; padding: 26px 28px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 10px 34px rgba(31, 70, 224, 0.06); border: 1px solid rgba(214, 221, 240, 0.8); }
+.section .card h2, .section h2 { font-size: 20px; font-weight: 900; }
+.section .card h3 { font-size: 16px; font-weight: 800; border-top: 1px dashed var(--line-strong); padding-top: 20px; margin-top: 24px; }
+.title-with-icon > .icon { width: 38px; height: 38px; padding: 9px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); margin-top: 0; }
+.section .muted, .section .hint { color: #6B7792; }
+.section .notice { border-radius: 16px; border: 1px solid #D3DEFF; background: #F2F6FF; padding: 13px 16px; }
+
+/* ---------- الحقول ---------- */
+.section label { display: block; font-size: 13px; font-weight: 800; color: #2B3550; margin-bottom: 7px; }
+.section input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), .section select, .section textarea {
+  width: 100%; min-height: 48px; padding: 11px 15px; border-radius: 14px; border: 1.5px solid #DCE3F3; background: #FBFCFF; color: var(--ink);
+  font-size: 15px; font-weight: 500; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.section textarea { min-height: 96px; line-height: 1.8; resize: vertical; }
+.section input:hover, .section select:hover, .section textarea:hover { border-color: #BFCBEA; }
+.section input:focus, .section select:focus, .section textarea:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(47, 91, 255, 0.14); outline: none; }
+.section input::placeholder, .section textarea::placeholder { color: #A3ADC4; font-weight: 400; }
+.section .row, .section .row3 { gap: 16px 18px; margin-bottom: 14px; }
+.section .toolbar { gap: 10px; margin-top: 18px; }
+
+/* ---------- الأزرار ---------- */
+.section .light, .section .ghost { background: #fff; border: 1.5px solid #DCE3F3; color: var(--ink); border-radius: 13px; min-height: 44px; font-weight: 700; box-shadow: 0 2px 6px rgba(15, 23, 60, 0.04); }
+.section .light:hover, .section .ghost:hover { border-color: var(--primary); color: var(--primary); background: #F6F9FF; }
+.section .primary { min-height: 46px; border-radius: 13px; font-weight: 800; }
+.section .danger-btn { border-radius: 13px; }
+
+/* ---------- أزرار الأوضاع والتبويبات الداخلية كبطاقات ---------- */
+.search-mode-btn, .cv-input-mode-btn, .cv-scope-btn, .docs-filter-btn, .doc-studio-btn { border-radius: 16px !important; border: 1.5px solid #DCE3F3 !important; background: #fff !important; transition: border-color .15s, box-shadow .15s, transform .15s !important; }
+.search-mode-btn:hover, .doc-studio-btn:hover { border-color: #AFC2FF !important; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(47, 91, 255, 0.1); }
+.search-mode-btn.active, .cv-input-mode-btn.active, .cv-scope-btn.active, .docs-filter-btn.active, .doc-studio-btn.active { border-color: var(--primary) !important; background: #F2F6FF !important; box-shadow: 0 0 0 3px rgba(47, 91, 255, 0.12) !important; color: var(--primary) !important; }
+.q-tab { border-radius: 14px !important; }
+.q-tab.active { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+
+/* ---------- القوائم القابلة للطي (نموذج الفرصة) ---------- */
+.opp-form-fold { border: 0 !important; background: transparent !important; }
+details.opp-form-fold > summary.opp-form-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-radius: 20px; font-weight: 900; font-size: 17px; color: #fff; background: linear-gradient(135deg, #2F5BFF, #0E9F6E 150%); box-shadow: 0 14px 30px rgba(47, 91, 255, 0.28); }
+.opp-form-summary::-webkit-details-marker { display: none; }
+.opp-form-summary * { color: #fff !important; }
+details.opp-form-fold > summary.opp-form-summary:hover { background: linear-gradient(135deg, #1F46E0, #0E9F6E 150%); }
+details.opp-form-fold[open] > summary.opp-form-summary { border-bottom: 0; }
+.opp-form-summary .icon { width: 22px; height: 22px; }
+.opp-form-summary-hint { background: rgba(255,255,255,.2) !important; border-color: rgba(255,255,255,.35) !important; font-size: 12px; }
+details.opp-form-fold { margin-top: 18px; }
+.opp-form-fold[open] .opp-form-summary { margin-bottom: 18px; }
+.opp-form-body { padding: 4px 2px 0; }
+
+/* ---------- الخطوات (wizard) ---------- */
+.wz { margin-top: 4px; }
+.wz-steps { display: flex; gap: 8px; margin: 0 0 22px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.wz-steps::-webkit-scrollbar { display: none; }
+.wz-step { flex: 1 1 0; min-width: 120px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; text-align: right; color: #7A86A0; font-size: 13px; font-weight: 800; line-height: 1.35; }
+.wz-step b { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #EEF2FB; color: #7A86A0; font-size: 14px; }
+.wz-step.is-on { border-color: var(--primary); color: var(--ink); background: #F2F6FF; box-shadow: 0 6px 16px rgba(47, 91, 255, 0.12); }
+.wz-step.is-on b { background: var(--primary); color: #fff; }
+.wz-step.is-done b { background: #E6F8F0; color: #0E9F6E; }
+.wz-panel { display: none; animation: wzIn .25s ease; }
+.wz-panel.is-on { display: block; }
+.wz-panel > h3.wz-title { margin: 0 0 16px; padding: 0; border: 0; font-size: 19px; }
+@keyframes wzIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.wz-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--line-strong); }
+.wz-nav .wz-count { color: #7A86A0; font-size: 13px; font-weight: 700; }
+.wz-final { display: none; }
+.wz-final.is-on { display: block; }
+@media (max-width: 900px) {
+  .section .card { padding: 18px 16px; border-radius: 20px; }
+  .wz-step { min-width: 0; flex: 0 0 auto; padding: 8px 10px; } .wz-step span { display: none; } .wz-step.is-on span { display: inline; }
+  .section .row, .section .row3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) { .opp-form-summary-hint { display: none; } details.opp-form-fold > summary.opp-form-summary { font-size: 15px; padding: 16px 18px; } }
