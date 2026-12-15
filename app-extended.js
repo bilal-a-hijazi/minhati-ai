@@ -1408,6 +1408,9 @@ function guardField(elOrId, opts) {
         if (event.target === el && typeof closeCommandPalette === 'function') closeCommandPalette();
       } else if (action === 'scrollTop') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'scrollToId') {
+        const target = document.getElementById(el.dataset.target || '');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (action === 'downloadMotDocx') {
         if (typeof downloadLetterDocx === 'function' && typeof letterFilename === 'function') {
           downloadLetterDocx('motOutput', letterFilename().replace(/\.txt$/i, '.docx'), 'motLanguage');

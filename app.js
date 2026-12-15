@@ -349,11 +349,11 @@ function applyTheme(theme) {
     b.setAttribute('aria-pressed', dark ? 'true' : 'false');
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', dark ? '#090D16' : '#0F172A');
+  if (metaTheme) metaTheme.setAttribute('content', dark ? '#090D16' : '#F6F8FF');
   try { localStorage.setItem('minhati_theme_v1', dark ? 'dark' : 'light'); } catch (err) { console.debug('[Minhati]', err); }
 }
 function toggleTheme() { applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'); }
-try { applyTheme(localStorage.getItem('minhati_theme_v1') || 'light'); } catch { applyTheme('light'); }
+applyTheme('light'); // الوضع النهاري فقط
 document.querySelectorAll('.sidebar .nav button').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
 
 /* ---------- Profile Management ---------- */

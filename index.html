@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="#0F172A" name="theme-color"/>
+<meta content="#F6F8FF" name="theme-color"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="منحتي AI"/>
@@ -29,9 +29,10 @@
 <meta name="twitter:image" content="https://bilal-a-hijazi.github.io/og-cover.png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css?v=6.22"/>
 <link rel="stylesheet" href="styles-workspaces.css?v=4"/>
+<link rel="stylesheet" href="styles-redesign.css?v=1"/>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function minhatiEarlyLangBoot() {
@@ -246,7 +247,7 @@
           <button aria-label="Switch Language / تغيير اللغة" class="top-btn top-lang-btn" id="langToggle" data-click="toggleAppLanguage" title="تبديل لغة الواجهة (العربية / English)" type="button">
             <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-globe"></use></svg><span>EN</span>
           </button>
-          <button aria-label="تبديل المظهر" class="top-btn" id="themeToggle" data-click="toggleTheme" type="button">
+          <button aria-label="تبديل المظهر" class="top-btn" id="themeToggle" hidden data-click="toggleTheme" type="button">
             <svg aria-hidden="true" class="icon icon-sm"><use href="#ico-moon"></use></svg><span>ليلي</span>
           </button>
           <button class="top-btn top-btn-account" id="topbarAccountBtn" data-nav="account" title="حسابي والمزامنة السحابية" type="button">
