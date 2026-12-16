@@ -735,9 +735,8 @@ function clearSearchFilters() {
 function syncOppFormFold() {
   const fold = $('oppFormFold');
   if (!fold) return;
-  const hasOpps = (typeof getOpportunities === 'function' ? getOpportunities().length : 0) > 0;
-  if (!hasOpps) fold.open = true;
-  else if (!editingOpportunityId) fold.open = false;
+  // الدرج الجانبي يُفتح يدوياً (زر «فرصة جديدة» أو «تعديل») ولا يُفتح تلقائياً.
+  if (!editingOpportunityId) fold.open = false;
 }
 
 /* ==========================================================================

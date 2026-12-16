@@ -119,13 +119,15 @@
     Array.prototype.forEach.call(head.children, function (b, i) { b.addEventListener('click', function () { go(i); }); });
     nav.querySelector('.wz-prev').addEventListener('click', function () { go(cur - 1); });
     nav.querySelector('.wz-next').addEventListener('click', function () { go(cur + 1); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    var dd = container.closest && container.closest('details'); if (dd) dd.__wzGo = go;
     go(0);
   }
   function refresh(id) {
-    document.body.setAttribute('data-page', id);
+    document.body.setAttribute('data-current-page', id);
     render(id);
     hero(id);
     steps(document.querySelector('#oppFormFold .opp-form-body'));
+    if (typeof window.minhatiOnPage === 'function') { try { window.minhatiOnPage(id); } catch (e) { console.debug('[Minhati]', e); } }
   }
   function install() {
     if (typeof window.showPage !== 'function' || window.showPage.__hubs) return;
