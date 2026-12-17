@@ -1,5 +1,6 @@
 <section class="section" id="search">
-<div class="card">
+<div class="sr-shell">
+<div class="card sr-console">
 <div class="section-kicker">GLOBAL MULTILINGUAL SEARCH</div>
 <h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg>محرك البحث العالمي</h2>
 <p class="muted">اختر نمط البحث من الأعلى لتتحدث الحقول والأزرار تلقائياً حسب ما تريد: بحث عالمي مفتوح، أو من ملفك الشخصي، أو بفلاتر مخصصة، أو ضمن مصادرك فقط.</p>
@@ -75,7 +76,7 @@
 <div class="hint" id="searchStatus">ستظهر الفرص الفعلية هنا مع ملخصاتها وروابط مصادرها الرسمية.</div>
 </div>
 
-<div class="card">
+<div class="card sr-results">
 <div class="result-head">
   <h2>نتائج البحث</h2>
   <div class="search-res-badges">
@@ -86,6 +87,7 @@
 <div class="grid2" id="searchResults"><div class="empty">ستظهر هنا الفرص التي يعثر عليها البحث مع خيارات الحفظ والمتابعة والتحليل.</div></div>
 <div class="hint" id="searchSources" style="margin-top:12px"></div>
 <div id="searchAttribution" style="margin-top:12px"></div>
+</div>
 </div>
 <div class="cmd-moved"><div class="cmd-tool-grid">
 <article class="cmd-tool-card"><div class="cmd-tool-top"><span class="cmd-tool-icon tint-indigo"><svg aria-hidden="true" class="icon icon-lg"><use href="#ico-globe"></use></svg></span><span class="cmd-tool-tag">بحث وتخطيط</span></div><h4>مستكشف الجامعات والدول</h4><p>احتفظ بالجامعات والبرامج التي تبحث عنها وروابطها الرسمية وتفاصيلها.</p><div class="row"><div><label>الجامعة / البرنامج</label><input id="cmdUniName" placeholder="اسم الجامعة والبرنامج"/></div><div><label>الدولة</label><input id="cmdUniCountry" placeholder="الدولة"/></div></div><div class="row"><div><label>التخصص والتمويل</label><input id="cmdUniDetails" placeholder="التخصص، التمويل، اللغة..."/></div><div><label>الموقع الرسمي</label><input id="cmdUniUrl" placeholder="https://..."/></div></div><button class="primary" data-click="commandAddUni">حفظ الجامعة</button><div class="stack-list" id="cmdUniList"></div>

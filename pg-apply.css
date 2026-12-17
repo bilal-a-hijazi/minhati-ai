@@ -43,3 +43,20 @@
 #command .ap-shell>*,#command .ap-main>*{min-width:0}
 #command .ap-pane select,#command .ap-pane input,#command .ap-pane textarea{max-width:100%}
 #command .ap-pane{overflow:hidden}
+
+/* البحث العالمي — لوحة تحكم + نتائج */
+#search .sr-shell{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:22px;align-items:start}
+#search .sr-console{border-radius:26px;background:linear-gradient(180deg,#fff,#F6F8FF)}
+#search .search-mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#search .search-mode-btn{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:18px;border:1.5px solid #E4E9F7;background:#fff;text-align:start}
+#search .search-mode-btn.active{border-color:#2F5BFF;background:linear-gradient(145deg,#EEF3FF,#E6FBF7);box-shadow:0 10px 24px -14px rgba(47,91,255,.55)}
+#search .search-mode-btn .picker-ico{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#2F5BFF}
+#search .search-mode-btn small{display:block;color:#6B7794;font-size:11.5px}
+#search .search-action-bar{display:flex;gap:10px;margin-top:14px}
+#search .search-action-bar .primary{flex:1;min-height:50px;border-radius:16px}
+#search .sr-results{min-height:460px;border-radius:26px}
+#search #searchResults{grid-template-columns:1fr}
+#search .cmd-moved{margin-top:22px}
+#search .cmd-funding-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#search .cmd-funding-grid article{background:#fff;border:1px solid #E4E9F7;border-radius:18px;padding:14px}
+@media(max-width:1000px){#search .sr-shell{grid-template-columns:minmax(0,1fr)}#search .sr-console{position:static}#search .sr-results{min-height:0}}
