@@ -1,7 +1,7 @@
 /* الهيكل الجديد: قائمة علوية ضخمة (Mega menu) بدل الشريط الجانبي + شبكة Bento للرئيسية */
 (function(){
   var DESC={dashboard:'نظرة عامة على لوحتك',search:'ابحث في الويب والمصادر الرسمية',matches:'قارن شروط المنحة بملفك',sources:'مكتبة المصادر الموثوقة',opportunities:'لوحة كانبان لكل فرصك',command:'ملف التقديم والمهام',documents:'كل مستنداتك في مكان واحد',cv:'ATS أو Europass',motivation:'رسائل أكاديمية وبريد مهني',recommendation:'صياغة رسالة توصية',presentation:'عرض مقنع للقبول',interview:'تدرّب بصوتك وبـ STAR',quality:'قواعد وأمثلة الجودة',profile:'ملفك الأكاديمي',account:'الحساب والمزامنة'};
-  var ACC={'cat-home':'#2F5BFF','cat-grants':'#0EA5A4','cat-requests':'#16A34A','cat-papers':'#7C3AED','cat-prepare':'#F59E0B','cat-account':'#64748B'};
+  var ACC={'cat-home':'#0B6B50','cat-grants':'#0EA5A4','cat-requests':'#16A34A','cat-papers':'#8B5E34','cat-prepare':'#F59E0B','cat-account':'#6F7A72'};
   function ico(h){return h.querySelector('svg use')?h.querySelector('svg use').getAttribute('href'):'#ico-sparkles';}
   function groups(){return [].map.call(document.querySelectorAll('.sidebar-scroll > .nav-group'),function(g){
     var cls=[].find.call(g.classList,function(c){return /^cat-/.test(c)})||'cat-home';

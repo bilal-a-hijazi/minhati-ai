@@ -31,7 +31,7 @@
       bar.className = 'hub-tabs';
       bar.setAttribute('role', 'tablist');
       bar.setAttribute('aria-label', HUBS[hubKey].label);
-      bar.style.setProperty('--hub-accent', ({ grants: '#0891B2', requests: '#0E9F6E', papers: '#7C3AED', prepare: '#D97706', account: '#475569' })[hubKey]);
+      bar.style.setProperty('--hub-accent', ({ grants: '#0E7490', requests: '#0E9F6E', papers: '#8B5E34', prepare: '#D97706', account: '#4E5C52' })[hubKey]);
       bar.innerHTML = HUBS[hubKey].pages.map(function (p) {
         return '<button type="button" role="tab" data-nav="' + p + '" data-hubpage="' + p + '"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-' + PAGES[p][1] + '"></use></svg><span>' + PAGES[p][0] + '</span></button>';
       }).join('');
