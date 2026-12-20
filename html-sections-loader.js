@@ -25,7 +25,8 @@
     'app-experience.js?v=3',
     'app-extended.js?v=6',
     'europass-studio.js?v=1',
-    'startup-recovery.js?v=3'
+    'startup-recovery.js?v=3',
+    'pg-builder.js?v=1'
   ];
   for (const src of scripts) {
     await new Promise((resolve, reject) => {

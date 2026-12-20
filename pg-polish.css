@@ -1,0 +1,12 @@
+/* تحسينات على الموقع الرسمي: شريط علوي أنظف + رئيسية أخف على الجوال */
+@media(min-width:1000px){
+  .topbar-actions .top-btn:not(.top-lang-btn):not(#themeToggle):not(#accountBtn) span{display:none}
+  .topbar-actions .top-btn:not(.top-lang-btn):not(#themeToggle):not(#accountBtn){padding-inline:11px}
+}
+@media(max-width:700px){
+  #dashboard .hero-top-row .hero-badge{display:none}
+  #dashboard .hero-content h1{font-size:24px;line-height:1.4}
+  #dashboard .hero-content p{font-size:13.5px;line-height:1.8}
+  #dashboard .hero-cta-row .hero-primary-cta{padding:13px 16px;font-size:14px}
+  #dashboard .hero-mini-row, #dashboard .hero-chips{display:none}
+}
