@@ -23,10 +23,12 @@
     'countries-data.js?v=1',
     'app.js?v=36',
     'app-experience.js?v=3',
-    'app-extended.js?v=6',
+    'app-extended.js?v=7',
     'europass-studio.js?v=1',
     'startup-recovery.js?v=3',
-    'pg-builder.js?v=1'
+    'pg-builder.js?v=1',
+    'pipeline-board.js?v=1',
+    'pg-steps.js?v=1'
   ];
   for (const src of scripts) {
     await new Promise((resolve, reject) => {

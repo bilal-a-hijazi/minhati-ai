@@ -1,13 +1,55 @@
 <section class="section" id="opportunities">
 <div class="workspace-subtabs" role="tablist" aria-label="أقسام متابعة الفرص"><button type="button" class="active" data-subtab="opportunities" data-nav="opportunities"><svg aria-hidden="true" class="icon"><use href="#ico-clock"></use></svg><span>فرصي</span></button><button type="button" data-subtab="command" data-nav="command"><svg aria-hidden="true" class="icon"><use href="#ico-layers"></use></svg><span>التقديم والمهام</span></button></div>
 
-<div class="card">
-<div class="section-kicker">OPPORTUNITY PIPELINE</div>
-<h2>متابعة المنح والوظائف (التخطيط العكسي)</h2>
-<p class="muted">سجّل كل فرصة، افحص أهليتك خلال دقيقتين، وافصل المهام التي تعتمد على الآخرين عما تنجزه بنفسك.</p>
-<details class="opp-form-fold" id="oppFormFold">
-<summary class="opp-form-summary"><span class="opp-form-summary-left"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-plus"></use></svg><span>إضافة فرصة جديدة (فحص الأهلية والتخطيط العكسي)</span></span><span class="opp-form-summary-hint">اضغط للفتح / الطي</span></summary>
-<div class="opp-form-body">
+<!-- ===== طلباتي: لوحة متابعة الطلبات (تصميم جديد) ===== -->
+<div class="pl-kpis" id="plKpis" aria-live="polite"></div>
+
+<div class="pl-bar">
+  <label class="pl-search"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-search"></use></svg><input id="oppSearch" oninput="renderOpportunityTracker()" placeholder="ابحث بالاسم أو الجهة..." aria-label="بحث في فرصك"/></label>
+  <select id="oppFilter" onchange="renderOpportunityTracker()" aria-label="تصفية الحالة">
+    <option selected="" value="all">كل الفرص</option>
+    <option value="urgent">عاجل (≤ 7 أيام)</option>
+    <option value="active">قيد التنفيذ</option>
+    <option value="submitted">تم التقديم</option>
+    <option value="ineligible">غير مؤهل</option>
+  </select>
+  <select id="oppSort" onchange="renderOpportunityTracker()" aria-label="ترتيب الفرص">
+    <option selected="" value="deadline">الأقرب موعداً</option>
+    <option value="priority">الأولوية</option>
+    <option value="newest">الأحدث إضافة</option>
+  </select>
+  <div class="pl-views" role="tablist" aria-label="طريقة العرض">
+    <button type="button" class="is-on" data-plview="board" role="tab"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span>لوحة</span></button>
+    <button type="button" data-plview="timeline" role="tab"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-route"></use></svg><span>جدول زمني</span></button>
+    <button type="button" data-plview="list" role="tab"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-list-checks"></use></svg><span>تفاصيل</span></button>
+  </div>
+  <button type="button" class="primary pl-new" data-click="openOppDrawer"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-plus"></use></svg><span>فرصة جديدة</span></button>
+</div>
+
+<p aria-live="polite" class="pl-count" id="oppCountLabel">كل الفرص المحفوظة</p>
+<div class="notice info pl-alerts" id="oppAlerts">ستظهر هنا المواعيد والتنبيهات.</div>
+
+<div class="pl-view is-on" data-view="board"><div class="pl-board" id="plBoard"></div></div>
+<div class="pl-view" data-view="timeline"><div class="pl-timeline" id="plTimeline"></div></div>
+<div class="pl-view" data-view="list"><div id="opportunityList"><div class="empty">لم تسجّل فرصاً بعد. أضف أول فرصة بزر «فرصة جديدة».</div></div></div>
+
+<div class="pl-weekly">
+  <div class="pl-weekly-head"><h2>المراجعة الأسبوعية</h2><button class="light" data-click="renderOpportunityTracker" type="button"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-refresh"></use></svg><span>تحديث</span></button></div>
+  <p class="muted">تُحسب الأرقام تلقائياً من سجل فرصك.</p>
+  <div class="stats" id="oppWeekly"></div>
+  <div class="notice info" id="oppDiagnostic">أضف فرصك وحدّث حالتها لعرض التشخيص.</div>
+</div>
+
+<!-- نموذج الفرصة: درج جانبي (يفتح من «فرصة جديدة» أو «تعديل») -->
+<details class="opp-drawer" id="oppFormFold">
+<summary class="opp-form-summary" hidden><span>إضافة فرصة</span></summary>
+<div class="opp-drawer-panel" role="dialog" aria-modal="true" aria-label="نموذج الفرصة">
+  <div class="opp-drawer-head">
+    <span class="opp-drawer-ico"><svg aria-hidden="true" class="icon"><use href="#ico-plus"></use></svg></span>
+    <div><h2>فرصة جديدة</h2><p>أربع خطوات قصيرة: بياناتها، أهليتك، موعدها، ومن يعمل ماذا.</p></div>
+    <button type="button" class="opp-drawer-close" data-click="closeOppDrawer" aria-label="إغلاق"><svg aria-hidden="true" class="icon"><use href="#ico-x"></use></svg></button>
+  </div>
+  <div class="opp-form-body">
 <div class="notice info"><b>قاعدة ذهبية:</b> ابدأ دائماً بالمستندات المطلوبة من الآخرين (خطابات التوصية، كشوف العلامات، الترجمات، نتائج الاختبارات والأختام) قبل الموعد النهائي بوقت كافٍ.</div>
 <div class="row">
 <div><label>اسم الفرصة *</label><input id="oppName" placeholder="اسم المنحة أو الوظيفة"/></div>
@@ -70,46 +112,6 @@
 <button class="light" data-click="resetOpportunityForm">مسح الحقول</button>
 </div>
 </div>
+</div>
 </details>
-</div>
-<div class="card">
-<h2>لوحة الفرص والتنبيهات</h2>
-<p aria-live="polite" class="muted" id="oppCountLabel">كل الفرص المحفوظة</p>
-<div class="notice info" id="oppAlerts">ستظهر هنا المواعيد والتنبيهات.</div>
-<div class="opp-filter-bar">
-<div>
-<label for="oppSearch" style="margin-top:0">بحث في فرصك</label>
-<input id="oppSearch" oninput="renderOpportunityTracker()" placeholder="ابحث بالاسم أو الجهة..."/>
-</div>
-<div>
-<label for="oppFilter" style="margin-top:0">تصفية الحالة</label>
-<select id="oppFilter" onchange="renderOpportunityTracker()">
-<option selected="" value="all">الكل</option>
-<option value="urgent">عاجل (≤ 7 أيام)</option>
-<option value="active">قيد التنفيذ</option>
-<option value="submitted">تم التقديم</option>
-<option value="ineligible">غير مؤهل</option>
-</select>
-</div>
-<div>
-<label for="oppSort" style="margin-top:0">ترتيب الفرص</label>
-<select id="oppSort" onchange="renderOpportunityTracker()">
-<option selected="" value="deadline">الأقرب موعداً نهائياً</option>
-<option value="priority">الأولوية (1 إلى 5)</option>
-<option value="newest">الأحدث إضافة</option>
-</select>
-</div>
-</div>
-<div id="opportunityList"><div class="empty">لم تسجّل فرصاً بعد. أضف أول فرصة من النموذج أعلاه.</div></div>
-</div>
-<div class="card">
-<h2>المراجعة الأسبوعية: أرقامي</h2>
-<p class="muted">تُحسب الأرقام تلقائياً من سجل فرصك.</p>
-<div class="stats" id="oppWeekly" style="margin-top:12px"></div>
-<div class="notice info" id="oppDiagnostic">أضف فرصك وحدّث حالتها لعرض التشخيص.</div>
-<div class="toolbar">
-<button class="light" data-click="renderOpportunityTracker">تحديث الأرقام</button>
-
-</div>
-</div>
 </section>

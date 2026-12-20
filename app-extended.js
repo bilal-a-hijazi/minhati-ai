@@ -736,8 +736,7 @@ function syncOppFormFold() {
   const fold = $('oppFormFold');
   if (!fold) return;
   const hasOpps = (typeof getOpportunities === 'function' ? getOpportunities().length : 0) > 0;
-  if (!hasOpps) fold.open = true;
-  else if (!editingOpportunityId) fold.open = false;
+  if (!editingOpportunityId) fold.open = false;
 }
 
 /* ==========================================================================
