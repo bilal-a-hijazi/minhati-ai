@@ -4,13 +4,14 @@
   var PAGES={matches:1,interview:1,presentation:1,profile:1,assistant:1,sources:1};
   var ICONS=['sparkles','file-text','target','layers','list-checks','pen','shield','calendar'];
   function ico(n){return '<svg aria-hidden="true" class="icon icon-sm"><use href="#ico-'+n+'"></use></svg>';}
+  var LABELS={profile:['بياناتي الأكاديمية','خطة تحسين ملفي']};
   function title(b){var h=b.querySelector('h2,h3,h4');var t=h?h.textContent.replace(/\s+/g,' ').trim():'';return t.length>34?t.slice(0,32)+'…':t||'القسم';}
   function build(sec){
     if(sec.__st||SKIP[sec.id])return;
     var blocks=[].filter.call(sec.children,function(c){return /(^|\s)(card|cmd-moved)(\s|$)/.test(c.className)&&!/q-panel/.test(c.className);});
     if(blocks.length>=2){
       sec.__st=1;
-      var shell=document.createElement('div');shell.className='st-shell';
+      var shell=document.createElement('div');shell.className='st-shell'+(blocks.length<=3?' st-inline':'');
       var rail=document.createElement('nav');rail.className='st-rail';rail.setAttribute('aria-label','أقسام الصفحة');
       var stage=document.createElement('div');stage.className='st-stage';
       blocks[0].parentNode.insertBefore(shell,blocks[0]);
@@ -18,7 +19,7 @@
       blocks.forEach(function(b,i){
         b.classList.add('st-pane');var kk=b.querySelector('.section-kicker');if(kk&&kk.firstChild&&kk.firstChild.nodeType===3)kk.firstChild.nodeValue=kk.firstChild.nodeValue.replace(/^\s*\d+\s*\/\s*/,'');if(i===0)b.classList.add('is-on');b.dataset.stI=i;stage.appendChild(b);
         var btn=document.createElement('button');btn.type='button';btn.className='st-tab'+(i===0?' is-on':'');btn.dataset.stGo=i;
-        btn.innerHTML='<span class="st-n">'+(i+1)+'</span><span class="st-t">'+title(b)+'</span>';
+        btn.innerHTML='<span class="st-n">'+(i+1)+'</span><span class="st-t">'+((LABELS[sec.id]&&LABELS[sec.id][i])||title(b))+'</span>';
         rail.appendChild(btn);
       });
       rail.addEventListener('click',function(e){var t=e.target.closest('.st-tab');if(!t)return;var i=t.dataset.stGo;

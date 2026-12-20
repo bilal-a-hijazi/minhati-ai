@@ -21,3 +21,10 @@
 
 
 @keyframes apIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* صفحات بقسمين/ثلاثة: تبويبات أفقية فوق المحتوى بدل شريط جانبي */
+.st-shell.st-inline{grid-template-columns:minmax(0,1fr)}
+.st-inline .st-rail{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;border-radius:18px;padding:5px;gap:4px}
+.st-inline .st-tab{flex:1 1 0;justify-content:center;white-space:nowrap}
+.st-inline .st-tab{min-width:0}
+.st-inline .st-t{max-width:none!important;white-space:normal!important;text-align:center;line-height:1.35;font-size:13px}
+@media(max-width:600px){.st-inline .st-n{display:none}.st-inline .st-tab{padding:9px 6px!important;font-size:12.5px!important}}

@@ -21,3 +21,17 @@
 #search .search-mode-btn{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:16px}
 #search .search-action-bar{display:flex;gap:10px;margin-top:14px}
 #search .search-action-bar .primary{flex:1;min-height:50px}
+
+/* ===== مراجعة الجوال ===== */
+@media(max-width:900px){
+  .tool-hero{padding:18px 16px!important;border-radius:20px!important}
+  .tool-hero h1{font-size:21px!important;line-height:1.45!important;margin:6px 0!important}
+  .tool-hero p{font-size:13px!important;line-height:1.75!important}
+  .tool-hero .hero-chips{display:none!important}
+  .st-rail{top:62px!important;padding:6px!important}
+  .st-tab{padding:9px 12px!important;font-size:13px!important}
+  .st-tab .st-t{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* زر الإجراء الرئيسي أول عنصر (من جهة البداية) */
+#dashboard .hero-cta-row{flex-direction:row-reverse}
+@media(max-width:700px){#dashboard .hero-cta-row{flex-direction:column}}
