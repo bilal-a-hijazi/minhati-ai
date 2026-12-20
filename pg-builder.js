@@ -22,6 +22,7 @@
       var p=mk('bd-step'+(i===0?' is-on':''));p.dataset.i=i;
       if(i===0&&picker)p.appendChild(picker);
       g.forEach(function(k){p.appendChild(k);});
+      if(i>0){var em=mk('bd-empty','<b>أكمل الخطوة الأولى أولاً</b><span>اختر النوع والقالب في الخطوة 1 وبعدها بتظهر لك هذه الخطوة.</span>');var bk=document.createElement('button');bk.type='button';bk.className='bd-back';bk.textContent='← ارجع للخطوة 1';bk.dataset.i=0;em.appendChild(bk);p.appendChild(em);}
       panesEl.appendChild(p);
       var b=document.createElement('button');b.type='button';b.className='bd-chip'+(i===0?' is-on':'');b.dataset.i=i;
       b.innerHTML='<i>'+(i+1)+'</i><span>'+NAMES[i]+'</span>';bar.appendChild(b);
@@ -36,6 +37,7 @@
       nav.querySelector('.bd-prev').style.visibility=cur?'visible':'hidden';
       nav.querySelector('.bd-next').style.display=cur===3?'none':'';}
     bar.addEventListener('click',function(e){var c=e.target.closest('.bd-chip');if(c)go(+c.dataset.i);});
+    panesEl.addEventListener('click',function(e){var c=e.target.closest('.bd-back');if(c)go(0);});
     nav.addEventListener('click',function(e){if(e.target.closest('.bd-next'))go(cur+1);if(e.target.closest('.bd-prev'))go(cur-1);});
     go(0);
     var h=mk('bd-paper-head','<span>معاينة حيّة</span><small>تظهر هنا النتيجة أثناء الإنشاء</small>');out.insertBefore(h,out.firstChild);

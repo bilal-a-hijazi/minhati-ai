@@ -26,10 +26,10 @@
     'app-extended.js?v=7',
     'europass-studio.js?v=1',
     'startup-recovery.js?v=3',
-    'pg-builder.js?v=1',
+    'pg-builder.js?v=2',
     'pipeline-board.js?v=1',
     'pg-steps.js?v=1',
-    'pg-studio.js?v=1',
+    'pg-studio.js?v=2',
     'pg-apply.js?v=1'
   ];
   for (const src of scripts) {

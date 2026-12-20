@@ -17,3 +17,8 @@
 .bd-grid:has(.document-output-pane[hidden]){grid-template-columns:minmax(0,860px)!important;justify-content:center}
 .bd-grid .document-output-pane[hidden]{display:none!important}
 
+.bd-empty{display:none;text-align:center;padding:34px 18px;border:2px dashed var(--line-strong);border-radius:20px;background:var(--surface-subtle);color:var(--muted)}
+.bd-empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.bd-empty .bd-back{margin-top:14px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:800;padding:11px 20px;border-radius:99px;cursor:pointer}
+.bd-step:not(:has(> *:not([hidden]):not(.bd-empty))) > .bd-empty{display:block}
+.bd-empty span{display:block}

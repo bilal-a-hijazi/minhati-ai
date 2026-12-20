@@ -16,7 +16,7 @@
       blocks[0].parentNode.insertBefore(shell,blocks[0]);
       shell.appendChild(rail);shell.appendChild(stage);
       blocks.forEach(function(b,i){
-        b.classList.add('st-pane');if(i===0)b.classList.add('is-on');b.dataset.stI=i;stage.appendChild(b);
+        b.classList.add('st-pane');var kk=b.querySelector('.section-kicker');if(kk&&kk.firstChild&&kk.firstChild.nodeType===3)kk.firstChild.nodeValue=kk.firstChild.nodeValue.replace(/^\s*\d+\s*\/\s*/,'');if(i===0)b.classList.add('is-on');b.dataset.stI=i;stage.appendChild(b);
         var btn=document.createElement('button');btn.type='button';btn.className='st-tab'+(i===0?' is-on':'');btn.dataset.stGo=i;
         btn.innerHTML='<span class="st-n">'+(i+1)+'</span><span class="st-t">'+title(b)+'</span>';
         rail.appendChild(btn);
