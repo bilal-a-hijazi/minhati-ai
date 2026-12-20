@@ -30,7 +30,8 @@
     'pipeline-board.js?v=1',
     'pg-steps.js?v=1',
     'pg-studio.js?v=4',
-    'pg-apply.js?v=1'
+    'pg-apply.js?v=1',
+    'pg-select.js?v=1'
   ];
   for (const src of scripts) {
     await new Promise((resolve, reject) => {
