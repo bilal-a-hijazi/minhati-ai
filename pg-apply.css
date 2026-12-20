@@ -1,0 +1,48 @@
+/* التقديم والمهام — استوديو الطلب */
+#command .ap-shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+#command .ap-rail{position:sticky;top:92px;display:flex;flex-direction:column;gap:14px}
+#command .ap-card,#command .ap-stage-track,#command .ap-nav,#command .ap-actions,#command .ap-pane{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px -18px rgba(217,119,6,.28)}
+#command .ap-card{padding:16px}
+#command .ap-eyebrow{display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px;letter-spacing:.3px}
+#command .ap-stage-track{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+#command .ap-st{display:flex;align-items:center;gap:10px;font-size:13px;color:#8590AC;font-weight:600}
+#command .ap-st i{width:12px;height:12px;border-radius:50%;border:2px solid #CBD3EA;background:var(--surface);flex:none}
+#command .ap-st.done{color:var(--accent)}#command .ap-st.done i{background:var(--accent);border-color:var(--accent)}
+#command .ap-st.now{color:var(--accent)}#command .ap-st.now i{border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,119,6,.15)}
+#command .ap-nav{padding:8px;display:flex;flex-direction:column;gap:2px}
+#command .ap-nav-btn{display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;background:transparent;border-radius:14px;font:inherit;font-weight:700;font-size:14px;color:var(--ink-soft);cursor:pointer;text-align:start}
+#command .ap-nav-btn:hover{background:var(--surface-alt)}
+#command .ap-nav-btn.is-on{background:linear-gradient(135deg,var(--accent),#F59E0B);color:#fff}
+#command .ap-actions{padding:12px}#command .ap-actions .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+#command .ap-actions .toolbar button{flex:1 1 100%}
+#command .ap-kpis .app-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+#command .ap-kpis .app-metrics>*{background:linear-gradient(160deg,var(--surface),var(--surface-alt));border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+#command .ap-feedback:empty{display:none}
+#command .ap-pane{padding:20px;display:none;margin-top:14px}
+#command .ap-pane.is-on{display:block;animation:apIn .25s ease}
+@keyframes apIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#command .ap-pane-head{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+#command .ap-pane-head>span{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--gold-soft),#E3FAF6);display:grid;place-items:center;color:var(--accent)}
+#command .ap-pane-head h3{margin:0;font-size:18px}#command .ap-pane-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+#command .ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#command .ap-grid .app-field:last-child{grid-column:1/-1}
+#command .ap-pane .cmd-tool-card{border:0;box-shadow:none;padding:0;background:transparent}
+#command .ap-pane .cmd-tool-card>.cmd-tool-head,#command .ap-pane .cmd-tool-card>h4{display:none}
+@media(max-width:900px){
+ #command .ap-shell{grid-template-columns:minmax(0,1fr)}
+ #command .ap-rail{position:static}
+ #command .ap-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+ #command .ap-nav-btn{white-space:nowrap;flex:none}
+ #command .ap-stage-track{flex-direction:row;overflow-x:auto}
+ #command .ap-st{white-space:nowrap}
+ #command .ap-kpis .app-metrics{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ #command .ap-grid{grid-template-columns:1fr}
+ #command .ap-pane{padding:16px}
+}
+
+#command .ap-shell>*,#command .ap-main>*{min-width:0}
+#command .ap-pane select,#command .ap-pane input,#command .ap-pane textarea{max-width:100%}
+#command .ap-pane{overflow:hidden}
+
+
+@keyframes apIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
