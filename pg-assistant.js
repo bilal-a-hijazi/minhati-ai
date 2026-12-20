@@ -38,3 +38,35 @@
   }
   var tries=0,t=setInterval(function(){if(init()||++tries>40)clearInterval(t)},1000);
 })();
+
+/* Link the assistant to site data: profile, opportunities, tasks (sent only when the question relates to them) */
+(function(){
+  var REL=/(ملفي|بياناتي|فرصي|فرص|التقديم|مهام|مهامي|موعد|مواعيد|أولويات|اولويات|أولوياتي|ناقص|نواقص|مستندات|منح|متابعة|جاهز|خطة|أسبوع|my profile|deadline|tasks?|applications?)/i;
+  function ctx(){
+    var o={};
+    try{if(typeof profile==='function'){var p=profile(),f={};Object.keys(p).forEach(function(k){if(p[k])f[k]=p[k]});if(Object.keys(f).length)o['الملف الشخصي']=f}}catch(e){}
+    try{var list=(typeof getOpportunities==='function'?getOpportunities():[])||[];
+      if(list.length)o['الفرص المتابَعة']=list.slice(0,25).map(function(x){return{
+        الاسم:x.name,الجهة:x.provider,الموعد:x.deadline,الحالة:x.status,الأولوية:x.priority,
+        'مهامي':(x.mine||[]).map(function(t){return typeof t==='string'?t:(t.text||t.title||t.name||'')}).filter(Boolean).slice(0,8)}})}catch(e){}
+    return Object.keys(o).length?o:null;
+  }
+  var orig=window.aiCall;
+  if(typeof orig!=='function'){var n=0,w=setInterval(function(){if(typeof window.aiCall==='function'){clearInterval(w);hook()}else if(++n>40)clearInterval(w)},500);}else hook();
+  function hook(){
+    if(window.aiCall.__linked)return;var o=window.aiCall;
+    var f=function(messages,temp,history){
+      try{
+        var sys=messages&&messages[0]&&messages[0].role==='system'&&String(messages[0].content).indexOf('أنت مساعد منحتي AI')===0;
+        var last=messages&&messages[messages.length-1];
+        if(sys&&last&&last.role==='user'&&REL.test(String(last.content).slice(0,400))){
+          var c=ctx();
+          if(c){messages=messages.slice();
+            messages[0]={role:'system',content:messages[0].content+'\nبيانات المستخدم المسجلة في الموقع (استخدمها عند الحاجة فقط ولا تخترع ما ليس فيها؛ إن كان شيء ناقصاً فاذكر ذلك): '+JSON.stringify(c)};
+            var st=document.getElementById('chatStatus');if(st)setTimeout(function(){st.textContent='تم الرد بالاعتماد على ملفك وفرصك ومهامك المسجلة.'},800)}
+        }
+      }catch(e){}
+      return o.call(this,messages,temp,history)};
+    f.__linked=true;window.aiCall=f;
+  }
+})();

@@ -43,3 +43,6 @@
   .topbar-actions{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:4px}
   .topbar-actions .top-btn{flex:0 0 auto}
 }
+
+/* sub-tabs: fill the row evenly whatever the number of tabs (was fixed to 3 columns -> empty third) */
+.workspace-subtabs{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
