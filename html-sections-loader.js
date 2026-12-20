@@ -28,7 +28,8 @@
     'startup-recovery.js?v=3',
     'pg-builder.js?v=1',
     'pipeline-board.js?v=1',
-    'pg-steps.js?v=1'
+    'pg-steps.js?v=1',
+    'pg-studio.js?v=1'
   ];
   for (const src of scripts) {
     await new Promise((resolve, reject) => {
