@@ -1,0 +1,37 @@
+/* ===== خريطة الرحلة + Dock ===== */
+.nh-hero,.nh-stage,.bn-grid,.nh-block:not(.nh-personal-wrap):has(.nh-steps),.nh-block:has(.nh-sources),#dashboard .nh-sources{display:none!important}
+.jr{max-width:980px;margin:10px auto 40px}
+.jr-top{text-align:center;padding:28px 0 36px}
+.jr-eyebrow{display:inline-block;background:#E3F1EA;color:#0B6B50;font-weight:900;font-size:12px;letter-spacing:1px;padding:6px 14px;border-radius:99px}
+.jr-top h1{font-size:clamp(34px,6vw,60px);margin:14px 0 10px;line-height:1.15;color:#10241C}
+.jr-top p{color:#6F7A72;font-size:16px;max-width:520px;margin:0 auto 22px;line-height:1.9}
+.jr-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.jr-go{display:inline-flex;gap:8px;align-items:center;border:0;background:#0B6B50;color:#fff;font:inherit;font-weight:800;padding:15px 26px;border-radius:99px;cursor:pointer;box-shadow:0 16px 28px -14px #0B6B50}
+.jr-go.ghost{background:#fff;color:#0B6B50;box-shadow:inset 0 0 0 1.5px #CFE5D9}
+.jr-path{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:26px}
+.jr-path:before{content:"";position:absolute;top:30px;bottom:30px;inset-inline-start:30px;width:3px;background:repeating-linear-gradient(#CFE5D9 0 10px,transparent 10px 20px);border-radius:3px}
+.jr-st{display:grid;grid-template-columns:62px 1fr;gap:18px;position:relative}
+.jr-node{width:62px;height:62px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:'Reem Kufi',sans-serif;font-size:26px;box-shadow:0 0 0 8px #FAF6EC,0 14px 26px -12px var(--c);z-index:1}
+.jr-card{background:#fff;border-radius:30px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;box-shadow:0 24px 50px -34px rgba(30,60,40,.45);border:1px solid #EDE6D6}
+.jr-ic{width:58px;height:58px;border-radius:20px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center}
+.jr-ic .icon{width:28px;height:28px}
+.jr-tx h3{margin:0;font-size:22px;color:#10241C;font-family:'Reem Kufi',sans-serif}
+.jr-tx p{margin:4px 0 0;color:#6F7A72;font-size:14px;line-height:1.8}
+.jr-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.jr-tools button{display:inline-flex;align-items:center;gap:8px;border:0;background:color-mix(in srgb,var(--c) 9%,#fff);color:var(--c);font:inherit;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:99px;cursor:pointer;transition:.18s}
+.jr-tools button:hover{background:var(--c);color:#fff;transform:translateY(-2px)}
+.jr-tools .icon{width:17px;height:17px}
+@media(max-width:600px){.jr-st{grid-template-columns:44px 1fr;gap:10px}.jr-node{width:44px;height:44px;font-size:19px;box-shadow:0 0 0 5px #FAF6EC}.jr-path:before{inset-inline-start:21px}.jr-card{padding:16px;border-radius:24px}.jr-tx h3{font-size:18px}}
+/* Dock */
+@media(min-width:1000px){
+ .mx-dock{position:fixed!important;bottom:18px;left:50%;transform:translateX(-50%);z-index:300;background:rgba(16,36,28,.92);backdrop-filter:blur(14px);padding:8px;border-radius:26px;gap:6px;box-shadow:0 26px 50px -18px rgba(10,30,20,.65);display:flex!important}
+ .mx-dock .mx-top{flex-direction:column;gap:4px;padding:10px 16px;color:#D8E6DD;font-size:12px;min-width:78px;justify-content:center}
+ .mx-dock .mx-dic{width:24px;height:24px}
+ .mx-dock .mx-caret{display:none}
+ .mx-dock .mx-top:hover,.mx-dock .mx-g.open .mx-top{background:rgba(255,255,255,.12);color:#fff}
+ .mx-dock .mx-g.is-on .mx-top{background:#E0B254;color:#10241C;box-shadow:none}
+ .mx-dock .mx-panel{top:auto;bottom:calc(100% + 16px);inset-inline-start:50%;transform:translateX(50%);min-width:340px}
+ .main,.workspace-col{padding-bottom:110px}
+ .topbar .mx-brand{margin-inline-end:auto}
+}
+.mx-brand{white-space:nowrap}.mx-brand b{white-space:nowrap}

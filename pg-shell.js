@@ -7,7 +7,7 @@
     var cls=[].find.call(g.classList,function(c){return /^cat-/.test(c)})||'cat-home';
     return {cls:cls,label:g.querySelector('.nav-group-label').textContent.trim(),items:[].map.call(g.querySelectorAll('.nav button[data-page]'),function(b){return {id:b.dataset.page,t:b.querySelector('.nav-label').textContent.trim(),i:ico(b)};})};});}
   function build(){
-    var inner=document.querySelector('.topbar-inner');if(!inner||inner.querySelector('.mx-nav'))return;
+    var inner=document.querySelector('.topbar-inner');if(!inner||document.querySelector('.mx-nav'))return;
     var gs=groups();if(!gs.length)return;
     var nav=document.createElement('nav');nav.className='mx-nav';nav.setAttribute('aria-label','القائمة الرئيسية');
     var brand=document.createElement('button');brand.type='button';brand.className='mx-brand';brand.dataset.nav='dashboard';
