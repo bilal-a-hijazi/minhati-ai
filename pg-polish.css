@@ -10,3 +10,14 @@
   #dashboard .hero-cta-row .hero-primary-cta{padding:13px 16px;font-size:14px}
   #dashboard .hero-mini-row, #dashboard .hero-chips{display:none}
 }
+
+/* البحث العالمي: لوحة تحكم + نتائج بجانبها */
+@media(min-width:1000px){
+ #search .sr-shell{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start}
+ #search .sr-results{min-height:460px}
+ #search .cmd-moved{margin-top:20px}
+}
+#search .search-mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#search .search-mode-btn{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:16px}
+#search .search-action-bar{display:flex;gap:10px;margin-top:14px}
+#search .search-action-bar .primary{flex:1;min-height:50px}
