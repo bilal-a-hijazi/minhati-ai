@@ -2764,12 +2764,12 @@ async function downloadCVDocx() {
     const tgt = paper.querySelector('.cv-target');
     if (tgt) paras.push(new Paragraph({ children: [run(tgt.textContent.trim(), { bold: true, size: 21 })], alignment: AlignmentType.CENTER, bidirectional: rtl, spacing: { after: 65 } }));
     const cnt = paper.querySelector('.cv-contact');
-    if (cnt) paras.push(new Paragraph({ children: [run(cnt.textContent.trim(), { size: 17 })], alignment: AlignmentType.CENTER, bidirectional: rtl, spacing: { after: 180 } }));
+    if (cnt) paras.push(new Paragraph({ children: [run(([...cnt.querySelectorAll('span')].map(x => x.textContent.trim()).filter(Boolean).join(' | ') || cnt.textContent.trim()), { size: 17 })], alignment: AlignmentType.CENTER, bidirectional: rtl, spacing: { after: 180 } }));
 
     for (const sec of paper.querySelectorAll('.cv-section')) {
       const h2 = sec.querySelector(':scope > h2');
       if (h2) paras.push(new Paragraph({ children: [run(h2.textContent.trim(), { bold: true, size: 22, color: isEuro ? '003399' : '111111' })], alignment: align, bidirectional: rtl, spacing: { before: isOnePage ? 75 : 190, after: isOnePage ? 35 : 90 }, border: { bottom: { style: BorderStyle.SINGLE, size: 5, color: isEuro ? '003399' : '333333', space: 4 } } }));
-      for (const ch of [...sec.children]) {
+      for (const ch of [...(sec.querySelector(':scope > .cvx-secbody')?.children || sec.children)]) {
         if (ch.tagName === 'H2') continue;
         if (ch.classList.contains('cv-entry')) {
           const title = ch.querySelector('.cv-entry-title')?.textContent.trim() || '';

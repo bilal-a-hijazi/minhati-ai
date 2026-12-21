@@ -1,0 +1,211 @@
+/* Unified CV renderer: one template for live preview AND PDF (Europass layout + clean ATS layout)
+   + tolerant section parser so AI wording variations never scramble the sections. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- section aliases -> kind ---------- */
+  var ALIASES = {
+    summary: ['personal information', 'about me', 'summary', 'professional summary', 'academic summary', 'profile', 'personal statement', 'objective', 'career objective',
+      'البيانات الشخصية', 'نبذة عني', 'نبذة', 'المعلومات الشخصية', 'الملخص المهني', 'الملخص الأكاديمي', 'الملخص', 'الهدف المهني'],
+    education: ['education', 'education & training', 'education and training', 'academic background', 'qualifications', 'education & qualifications',
+      'التعليم', 'التعليم والتدريب', 'المؤهلات العلمية', 'المؤهلات', 'الخلفية الأكاديمية'],
+    experience: ['experience', 'work experience', 'professional experience', 'employment history', 'employment', 'work history', 'internships', 'internship',
+      'volunteering', 'volunteering & leadership', 'volunteering & activities', 'volunteering and activities', 'volunteer experience', 'leadership & activities', 'activities', 'extracurricular activities',
+      'work experience / volunteering & activities', 'work experience or volunteering & activities',
+      'الخبرات المهنية', 'الخبرة العملية', 'الخبرات', 'الخبرة', 'التطوع والقيادة', 'العمل التطوعي', 'التطوع', 'الأنشطة', 'التدريب العملي'],
+    projects: ['projects', 'academic projects', 'selected projects', 'research', 'research experience', 'المشاريع', 'المشاريع الأكاديمية', 'الأبحاث'],
+    list: ['skills', 'technical skills', 'personal skills', 'languages', 'language skills', 'digital skills', 'communication skills', 'organisational skills', 'organizational skills',
+      'job-related skills', 'soft skills', 'key skills', 'core skills', 'mother tongue', 'other languages', 'other language(s)', 'mother tongue(s)', 'interests', 'hobbies',
+      'awards', 'honours and awards', 'honors and awards', 'honours & awards', 'honors & awards', 'achievements', 'awards & achievements', 'awards and achievements',
+      'honours and awards / certifications', 'honours and awards/certifications', 'driving licence', 'driving license', 'references',
+      'المهارات', 'المهارات الرقمية', 'المهارات اللغوية', 'مهارات التواصل', 'المهارات التنظيمية', 'المهارات الشخصية', 'المهارات التقنية', 'اللغات', 'الجوائز والإنجازات', 'الجوائز', 'الإنجازات', 'الاهتمامات', 'الهوايات'],
+    entries: ['certifications', 'certifications & training', 'certificates', 'courses', 'courses & training', 'training', 'training & certifications', 'publications', 'conferences and seminars',
+      'conferences & seminars', 'additional information', 'الدورات والتدريب', 'الدورات', 'الشهادات', 'معلومات إضافية', 'المنشورات', 'المؤتمرات']
+  };
+  var KIND = {};
+  Object.keys(ALIASES).forEach(function (k) { ALIASES[k].forEach(function (a) { KIND[a] = k; }); });
+
+  function normHeading(line) {
+    var t = String(line || '').trim();
+    t = t.replace(/^#{1,6}\s*/, '').replace(/^\s*\d+[.)]\s+/, '').replace(/^[*_]{1,3}/, '').replace(/[*_]{1,3}$/, '').replace(/[:：]\s*$/, '').trim();
+    return t;
+  }
+  function headingKind(line) {
+    var t = normHeading(line), l = t.toLowerCase();
+    if (!t || t.length > 70) return null;
+    if (KIND[l]) return KIND[l];
+    var custom = (window.__MINHATI_EUROPASS_CUSTOM_HEADINGS || []).map(function (x) { return String(x).toLowerCase(); });
+    if (custom.indexOf(l) > -1) return 'entries';
+    // unknown but clearly a heading: markdown "## X" or ALL-CAPS latin phrase without digits/symbols
+    if (/^#{1,6}\s+\S/.test(String(line).trim())) return 'entries';
+    if (/^[A-Z][A-Z &/,'-]{3,50}$/.test(t) && t.split(/\s+/).length <= 6) return 'entries';
+    return null;
+  }
+
+  function inline(text) {
+    return esc(String(text || '').trim())
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(])\*([^*\n]+)\*(?=$|[\s).,;:])/g, '$1<em>$2</em>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+      .replace(/\*{2,}/g, '');
+  }
+  function strip(x) { return String(x || '').replace(/^[*_]{1,3}/, '').replace(/[*_]{1,3}$/, '').trim(); }
+  var BULLET = /^\s*(?:[-*•▪●◦–—]|\d+[.)])\s+/;
+  var DATE_RE = /((?:0?[1-9]|1[0-2])[\/.\-](?:19|20)\d{2}|(?:19|20)\d{2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(?:19|20)\d{2})/i;
+
+  /* ---------- parse ---------- */
+  function parse(raw) {
+    raw = String(raw || '').replace(/^\uFEFF/, '').replace(/```[a-z]*\n?/gi, '').replace(/```/g, '');
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.replace(/\uFEFF/g, '').trimEnd(); }).filter(function (l) { return l.trim() && !/^\s*(?:\*{3,}|_{3,}|-{3,})\s*$/.test(l); });
+    var header = [], sections = [], cur = null;
+    lines.forEach(function (line) {
+      var k = headingKind(line);
+      if (k && !BULLET.test(line)) { cur = { title: normHeading(line), kind: k, items: [] }; sections.push(cur); return; }
+      (cur ? cur.items : header).push(line.trim());
+    });
+    var name = strip(header[0] || 'Curriculum Vitae').replace(/^#+\s*/, '');
+    var rest = header.slice(1).map(strip);
+    var isContact = function (x) { return /@|https?:|www\.|linkedin|github|\+?\d[\d ()\-]{6,}/i.test(x); };
+    var target = rest.length && !isContact(rest[0]) && rest[0].length < 120 ? rest.shift() : '';
+    var contact = [];
+    rest.forEach(function (x) { x.split(/\s+[|•·]\s+|\s+\|\s+|\s*;\s+/).forEach(function (p) { p = p.trim(); if (p) contact.push(p); }); });
+    return { name: name, target: target, contact: contact, sections: sections };
+  }
+
+  function buildEntries(items) {
+    var out = [], cur = null;
+    function push() { if (cur) out.push(cur); cur = null; }
+    items.forEach(function (line) {
+      var isB = BULLET.test(line), body = line.replace(BULLET, '');
+      if (isB) { if (!cur) cur = { title: '', date: '', meta: [], bullets: [] }; cur.bullets.push(body); return; }
+      var bold = /^\*\*.+\*\*/.test(line);
+      if (!cur || (bold && (cur.bullets.length || cur.title)) || (cur.bullets.length && !bold)) {
+        if (cur && !bold && cur.bullets.length) { push(); }
+        else if (cur && bold) push();
+        if (!cur) cur = { title: '', date: '', meta: [], bullets: [] };
+      }
+      if (!cur.title) {
+        var first = strip(body), bits = first.split(/\s+\|\s+/);
+        if (bits.length > 1) { cur.title = strip(bits[0]); cur.date = bits.slice(1).join(' | '); }
+        else {
+          var m = first.match(/^(.*?)\s*[(\[]\s*(.*?(?:19|20)\d{2}.*?)\s*[)\]]\s*$/);
+          if (m) { cur.title = strip(m[1]); cur.date = m[2]; } else cur.title = first;
+        }
+      } else if (!cur.date && /^[\s\S]{0,40}?(?:19|20)\d{2}/.test(body) && body.length < 45 && DATE_RE.test(body)) cur.date = strip(body);
+      else cur.meta.push(strip(body));
+    });
+    push();
+    return out;
+  }
+
+  /* ---------- render ---------- */
+  function renderSection(sec) {
+    var inner = '';
+    if (sec.kind === 'summary') {
+      inner = sec.items.map(function (x) { return '<p>' + inline(x.replace(BULLET, '')) + '</p>'; }).join('');
+    } else if (sec.kind === 'list') {
+      inner = '<ul class="cvx-list">' + sec.items.map(function (x) { return '<li>' + inline(x.replace(BULLET, '')) + '</li>'; }).join('') + '</ul>';
+    } else {
+      inner = buildEntries(sec.items).map(function (e) {
+        var meta = e.meta.map(function (m) { return '<p class="cv-entry-meta">' + inline(m) + '</p>'; }).join('');
+        var bl = e.bullets.length ? '<ul>' + e.bullets.map(function (b) { return '<li>' + inline(b) + '</li>'; }).join('') + '</ul>' : '';
+        return '<div class="cv-entry"><div class="cv-entry-date">' + (e.date ? inline(e.date) : '') + '</div><div class="cv-entry-body"><p class="cv-entry-title">' + inline(e.title) + '</p>' + meta + bl + '</div></div>';
+      }).join('');
+    }
+    return inner ? '<section class="cv-section cvx-' + sec.kind + '"><h2>' + esc(sec.title.toUpperCase()) + '</h2><div class="cvx-secbody">' + inner + '</div></section>' : '';
+  }
+
+  function fontStack() {
+    var n = ($('cvFont') && $('cvFont').value) || 'Arial';
+    n = String(n).replace(/[^a-zA-Z0-9 -]/g, '');
+    return '"' + n + '", "Segoe UI", Tahoma, Arial, sans-serif';
+  }
+
+  function build(text, lang) {
+    var d = parse(text), raw = String(text || '');
+    lang = lang || ($('cvLanguage') && $('cvLanguage').value) || 'auto';
+    var rtl = lang === 'ar' || (lang === 'auto' && /[\u0600-\u06FF]/.test(raw));
+    var euro = (($('cvTemplate') && $('cvTemplate').value) || 'standard') === 'europass';
+    var contact = d.contact.map(function (c) { return '<span>' + inline(c) + '</span>'; }).join('');
+    var head = '<header class="cv-head">' + (euro ? '<div class="cvx-badge">Curriculum Vitae</div>' : '') + '<h1>' + inline(d.name) + '</h1>' +
+      (d.target ? '<p class="cv-target">' + inline(d.target) + '</p>' : '') + (contact ? '<div class="cv-contact">' + contact + '</div>' : '') + '</header>';
+    var onePage = $('cvLength') && $('cvLength').value === '1';
+    return '<article class="cv-paper cvx ' + (euro ? 'cvx-euro cv-paper-europass' : 'cvx-ats cv-paper-ats') + (onePage ? ' cvx-compact' : '') + (rtl ? ' cvx-rtl' : '') +
+      '" dir="' + (rtl ? 'rtl' : 'ltr') + '" style="font-family:' + esc(fontStack()) + '">' + head + d.sections.map(renderSection).join('') + '</article>';
+  }
+
+  /* ---------- styles (shared by preview + print) ---------- */
+  var CSS = [
+    '.cv-paper.cvx{box-sizing:border-box;max-width:820px;min-width:0;margin:0 auto;padding:36px 42px;background:#fff;color:#1b2433;border:1px solid #d5dce8;border-radius:6px;font-size:10pt;line-height:1.45;text-align:start;box-shadow:0 6px 24px rgba(15,23,42,.08)}',
+    '.cvx *{box-sizing:border-box}',
+    '.cvx .cv-head{text-align:start;margin:0 0 14pt;padding:0 0 10pt;border-bottom:1px solid #cfd7e4}',
+    '.cvx h1{font-size:22pt;line-height:1.15;margin:0 0 4pt;font-weight:800;color:#0f172a;overflow-wrap:anywhere}',
+    '.cvx .cv-target{font-size:11pt;font-weight:600;margin:0 0 6pt;color:#334155}',
+    '.cvx .cv-contact{display:flex;flex-wrap:wrap;gap:3pt 14pt;font-size:9pt;color:#334155;margin:0}',
+    '.cvx .cv-contact span{overflow-wrap:anywhere}',
+    '.cvx .cv-section{margin:14pt 0 0;padding:0}',
+    '.cvx .cv-section h2{font-size:10.5pt;font-weight:800;letter-spacing:.06em;margin:0 0 6pt;padding:0 0 3pt;color:#0f172a;border-bottom:1.2px solid #475569;break-after:avoid;page-break-after:avoid;text-transform:uppercase}',
+    '.cvx .cv-entry{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 8pt;break-inside:avoid;page-break-inside:avoid}',
+    '.cvx .cv-entry-date{font-size:8.8pt;color:#475569;font-weight:600;white-space:nowrap}',
+    '.cvx .cv-entry-date:empty{display:none}',
+    '.cvx .cv-entry-title{margin:0 0 1pt;font-weight:700;color:#0f172a}',
+    '.cvx .cv-entry-meta{margin:0 0 2pt;color:#475569;font-size:9.3pt}',
+    '.cvx p{margin:0 0 4pt;overflow-wrap:anywhere}',
+    '.cvx ul{margin:3pt 0 2pt;padding-inline-start:16pt}.cvx li{margin:0 0 2pt;padding-inline-start:2pt;overflow-wrap:anywhere}',
+    '.cvx a{color:inherit;text-decoration:none}',
+    /* ATS: single column, date on the title line */
+    '.cvx-ats .cv-entry{grid-template-columns:minmax(0,1fr) auto;column-gap:14pt}',
+    '.cvx-ats .cv-entry-date{grid-column:2;grid-row:1;padding-top:1pt}.cvx-ats .cv-entry-body{grid-column:1;grid-row:1}',
+    /* Europass: blue identity bar, date column on the side, label rows */
+    '.cv-paper.cvx-euro{border-top:6px solid #0e4194;padding-top:30px}',
+    '.cvx-euro .cvx-badge{display:inline-block;font-size:8pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0e4194;background:#eaf1fc;border:1px solid #c5d6f2;padding:2pt 8pt;border-radius:3pt;margin:0 0 7pt}',
+    '.cvx-euro .cv-head{border-bottom:2px solid #0e4194}',
+    '.cvx-euro h1{color:#0e4194}.cvx-euro .cv-target{color:#244b82}',
+    '.cvx-euro .cv-section h2{color:#0e4194;background:#eef3fb;border:0;border-inline-start:4px solid #0e4194;padding:4pt 8pt;border-radius:2pt}',
+    '.cvx-euro .cv-entry{grid-template-columns:112pt minmax(0,1fr);column-gap:12pt}',
+    '.cvx-euro .cv-entry-date{grid-column:1;grid-row:1;color:#0e4194;font-weight:700;white-space:normal;padding-top:1pt}',
+    '.cvx-euro .cv-entry-body{grid-column:2;grid-row:1}',
+    '.cvx-euro .cv-entry-date:empty{display:block}',
+    '.cvx-euro .cvx-summary .cvx-secbody,.cvx-euro .cvx-list{padding-inline-start:0}',
+    '.cvx-euro .cvx-list{list-style:none;padding:0;margin:0 0 6pt}.cvx-euro .cvx-list li{padding-inline-start:10pt;position:relative}',
+    '.cvx-euro .cvx-list li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:4pt;height:4pt;border-radius:50%;background:#0e4194}',
+    '.cvx-compact{font-size:9pt!important;line-height:1.3!important}.cvx-compact .cv-section{margin-top:8pt}.cvx-compact .cv-entry{margin-bottom:5pt}.cvx-compact h1{font-size:19pt}',
+    '@media (max-width:640px){.cv-paper.cvx{padding:20px 16px}.cvx-euro .cv-entry{grid-template-columns:minmax(0,1fr)}.cvx-euro .cv-entry-date,.cvx-euro .cv-entry-body{grid-column:1}.cvx-euro .cv-entry-date{grid-row:1}.cvx-euro .cv-entry-body{grid-row:2}.cvx-ats .cv-entry{grid-template-columns:minmax(0,1fr)}.cvx-ats .cv-entry-date,.cvx-ats .cv-entry-body{grid-column:1}.cvx-ats .cv-entry-date{grid-row:2}.cvx-ats .cv-entry-body{grid-row:1}}'
+  ].join('\n');
+
+  var st = document.createElement('style'); st.id = 'cvx-style'; st.textContent = CSS; document.head.appendChild(st);
+
+  /* ---------- print / PDF ---------- */
+  function printCVUnified() {
+    var text = ($('cvOutput') && $('cvOutput').value.trim()) || '';
+    if (!text) { if (typeof toast === 'function') toast('أنشئ السيرة أولاً'); return; }
+    var lang = ($('cvLanguage') && $('cvLanguage').value) || 'auto';
+    var markup = build(text, lang);
+    var rtl = /dir="rtl"/.test(markup.slice(0, 160));
+    var one = $('cvLength') && $('cvLength').value === '1';
+    var w = window.open('', '_blank');
+    if (!w) { if (typeof toast === 'function') toast('اسمح بالنوافذ المنبثقة لتجهيز PDF.'); return; }
+    var fnt = (($('cvFont') && $('cvFont').value) || 'Arial');
+    var gf = fnt === 'Cairo' ? '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">' : '';
+    var pageCss = '@page{size:A4 portrait;margin:' + (one ? '9mm 11mm' : '13mm 14mm') + '}' +
+      '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;padding:0;background:#fff}' +
+      '.cv-paper.cvx{max-width:none;width:100%;border:0!important;border-radius:0;box-shadow:none;padding:0!important}' +
+      '.cv-paper.cvx-euro{border-top:0!important}' +
+      '.cvx-euro .cv-head{border-top:6px solid #0e4194;padding-top:9pt}' +
+      '@media screen{body{background:#eef2f7;padding:20px}.cv-paper.cvx{max-width:210mm;min-height:297mm;background:#fff;padding:14mm!important;box-shadow:0 5px 28px rgba(15,23,42,.14)}}';
+    w.document.open();
+    w.document.write('<!doctype html><html lang="' + (rtl ? 'ar' : 'en') + '" dir="' + (rtl ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curriculum Vitae</title>' + gf +
+      '<style>' + CSS + pageCss + '</style></head><body>' + markup + '<script>window.onload=function(){setTimeout(function(){window.print()},500)}<\/script></body></html>');
+    w.document.close();
+    if (typeof toast === 'function') toast('تم تجهيز نسخة الطباعة؛ اختر «حفظ كملف PDF» من نافذة الطباعة.');
+  }
+
+  window.buildCVTemplate = build;
+  try { buildCVTemplate = build; } catch (e) { /* global binding */ }
+  window.printCV = printCVUnified;
+  try { printCV = printCVUnified; } catch (e) { /* global binding */ }
+  window.__cvx = { parse: parse, build: build };
+  if (typeof renderLiveCVPreview === 'function' && $('cvLivePreview') && $('cvLivePreview').classList.contains('open')) renderLiveCVPreview();
+})();

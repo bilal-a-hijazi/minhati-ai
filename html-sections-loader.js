@@ -21,7 +21,7 @@
   await loadFragments(document);
   const scripts = [
     'countries-data.js?v=1',
-    'app.js?v=36',
+    'app.js?v=37',
     'app-experience.js?v=3',
     'app-extended.js?v=7',
     'europass-studio.js?v=1',
@@ -31,7 +31,7 @@
     'pg-steps.js?v=1',
     'pg-studio.js?v=4',
     'pg-apply.js?v=1',
-    'pg-select.js?v=1','pg-assistant.js?v=2'
+    'pg-select.js?v=1','pg-assistant.js?v=2','pg-cv.js?v=2'
   ];
   for (const src of scripts) {
     await new Promise((resolve, reject) => {
