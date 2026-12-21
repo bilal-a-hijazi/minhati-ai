@@ -43,5 +43,5 @@
     var h=mk('bd-paper-head','<span>معاينة حيّة</span><small>تظهر هنا النتيجة أثناء الإنشاء</small>');out.insertBefore(h,out.firstChild);
   }
   function all(){['cv','motivation','recommendation'].forEach(function(id){var s=document.getElementById(id);if(s)build(s);});}
-  var n=0;var iv=setInterval(function(){all();if(++n>40)clearInterval(iv);},1000);
+  var n=0;var iv=setInterval(function(){all();if(++n>200)clearInterval(iv);},120);
 })();

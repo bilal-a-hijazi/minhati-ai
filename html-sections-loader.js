@@ -26,11 +26,11 @@
     'app-extended.js?v=7',
     'europass-studio.js?v=1',
     'startup-recovery.js?v=3',
-    'pg-builder.js?v=2',
+    'pg-builder.js?v=3',
     'pipeline-board.js?v=1',
-    'pg-steps.js?v=1',
-    'pg-studio.js?v=4',
-    'pg-apply.js?v=1',
+    'pg-steps.js?v=2',
+    'pg-studio.js?v=5',
+    'pg-apply.js?v=2',
     'pg-select.js?v=1','pg-assistant.js?v=4','pg-cv.js?v=6'
   ];
   for (const src of scripts) {
@@ -42,7 +42,10 @@
       document.body.appendChild(script);
     });
   }
+  // reveal the page once the layout enhancers have had a moment to run (avoids the old-layout flash)
+  setTimeout(() => document.documentElement.classList.remove('pg-boot'), 700);
 })().catch((error) => {
+  document.documentElement.classList.remove('pg-boot');
   console.error('[Minhati] Startup failed:', error);
   const notice = document.createElement('div');
   notice.setAttribute('role', 'alert');

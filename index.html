@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html dir="rtl" lang="ar" class="pg-boot">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
@@ -69,6 +69,7 @@
   }
 })();
 </script>
+<style>html.pg-boot main.main{visibility:hidden}@keyframes pgReveal{to{visibility:visible}}html.pg-boot main.main{animation:pgReveal 0s 3.5s forwards}</style>
 </head>
 <body>
 <!-- Intro screen: an acceptance letter. Same layout on phone and desktop (styles.css, intro.js) -->
@@ -673,11 +674,15 @@
   window.setTimeout(openWorkspace, 9000);
 })();
 </script>
-<script src="html-sections-loader.js?v=25"></script>
+<script src="html-sections-loader.js?v=26"></script>
 
 
 
 
 
+<script>
+/* freshness: if a cached index.html is older than the server copy, reload once */
+(function(){try{fetch(location.pathname,{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/html-sections-loader\.js\?v=(\d+)/),el=document.querySelector('script[src*="html-sections-loader"]'),c=el&&el.getAttribute('src').match(/v=(\d+)/);if(m&&c&&m[1]!==c[1]&&!sessionStorage.getItem('pgr'+m[1])){sessionStorage.setItem('pgr'+m[1],'1');location.reload()}}).catch(function(){})}catch(e){}})();
+</script>
 </body>
 </html>

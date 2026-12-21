@@ -10,6 +10,6 @@
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ap-go]');if(b)go(b.dataset.apGo);});
   document.addEventListener('change',function(e){if(e.target&&e.target.id==='appStage')track();});
   function init(){var r=root();if(!r)return;if(!r.querySelector('.ap-pane.is-on'))go('file');track();}
-  var n=0,iv=setInterval(function(){init();if(++n>60)clearInterval(iv);},1000);
+  var n=0,iv=setInterval(function(){init();if(++n>300)clearInterval(iv);},120);
   setInterval(function(){if(root()&&root().classList.contains('active'))track();},1500);
 })();

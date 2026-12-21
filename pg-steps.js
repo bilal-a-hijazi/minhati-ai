@@ -44,5 +44,5 @@
     var dd = container.closest && container.closest('details'); if (dd) dd.__wzGo = go;
     go(0);
   }
-  var n = 0, iv = setInterval(function () { steps(document.querySelector('#oppFormFold .opp-form-body')); if (++n > 40) clearInterval(iv); }, 1000);
+  var n = 0, iv = setInterval(function () { steps(document.querySelector('#oppFormFold .opp-form-body')); if (++n > 200) clearInterval(iv); }, 120);
 })();
