@@ -39,8 +39,9 @@
     var custom = (window.__MINHATI_EUROPASS_CUSTOM_HEADINGS || []).map(function (x) { return String(x).toLowerCase(); });
     if (custom.indexOf(l) > -1) return 'entries';
     // unknown but clearly a heading: markdown "## X" or ALL-CAPS latin phrase without digits/symbols
-    if (/^#{1,6}\s+\S/.test(String(line).trim())) return 'entries';
-    if (/^[A-Z][A-Z &/,'-]{3,50}$/.test(t) && t.split(/\s+/).length <= 6) return 'entries';
+    var guess = /skills|مهارات|languages|لغات|interests|hobbies|اهتمامات|هوايات|awards|جوائز/i.test(t) ? 'list' : (/summary|profile|about|ملخص|نبذة/i.test(t) ? 'summary' : 'entries');
+    if (/^#{1,6}\s+\S/.test(String(line).trim())) return guess;
+    if (/^[A-Z][A-Z &/,'-]{3,60}$/.test(t) && t.split(/\s+/).length <= 7) return guess;
     return null;
   }
 
@@ -88,7 +89,11 @@
       }
       if (!cur.title) {
         var first = strip(body), bits = first.split(/\s+\|\s+/);
-        if (bits.length > 1) { cur.title = strip(bits[0]); cur.date = bits.slice(1).join(' | '); }
+        var lastBit = bits[bits.length - 1];
+        if (bits.length > 1 && lastBit.length < 40 && /(?:19|20)\d{2}|present|current|now|حتى الآن|الحالي|حاليا|حالياً/i.test(lastBit)) {
+          cur.title = strip(bits.slice(0, -1).join(' – ')); cur.date = lastBit;
+        }
+        else if (bits.length > 1) { cur.title = strip(bits.join(' – ')); }
         else {
           var m = first.match(/^(.*?)\s*[(\[]\s*(.*?(?:19|20)\d{2}.*?)\s*[)\]]\s*$/);
           if (m) { cur.title = strip(m[1]); cur.date = m[2]; } else cur.title = first;
@@ -163,7 +168,7 @@
     '.cvx-ats .cv-contact{justify-content:center;gap:0;font-size:9.5pt;color:#111}',
     '.cvx-ats .cv-contact span+span::before{content:"|";margin:0 7pt;color:#555}',
     '.cvx-ats .cv-section{margin-top:11pt}.cvx-ats .cv-section h2{font-size:10.5pt;color:#000;border-bottom:1px solid #000;letter-spacing:.04em;padding-bottom:2pt;margin-bottom:5pt}',
-    '.cvx-ats .cv-entry{grid-template-columns:minmax(0,1fr) auto;column-gap:14pt;margin-bottom:6pt}',
+    '.cvx-ats .cv-entry{grid-template-columns:minmax(0,1fr) minmax(0,max-content);column-gap:14pt;margin-bottom:6pt}.cvx-ats .cv-entry-date{white-space:nowrap;text-align:end}',
     '.cvx-ats .cv-entry-date{grid-column:2;grid-row:1;padding-top:1pt;color:#111;font-weight:700;font-size:9.5pt}.cvx-ats .cv-entry-body{grid-column:1;grid-row:1}',
     '.cvx-ats .cv-entry-meta{font-style:italic;color:#222}',
     '.cvx-ats .cvx-list{list-style:none;padding:0;margin:0}.cvx-ats .cvx-list li{padding:0;margin:0 0 2pt}',
