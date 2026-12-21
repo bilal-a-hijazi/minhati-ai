@@ -225,3 +225,51 @@
   window.__cvx = { parse: parse, build: build };
   if (typeof renderLiveCVPreview === 'function' && $('cvLivePreview') && $('cvLivePreview').classList.contains('open')) renderLiveCVPreview();
 })();
+
+/* ---------- page-length notes + "what to emphasise" box next to the length selector ---------- */
+(function () {
+  var NOTES = {
+    '1': ['صفحة واحدة', ['كل بياناتك في صفحة واحدة: خط وهوامش أصغر وصياغة مختصرة.', 'يُقدَّم الأقوى والأحدث، ويُختصر الباقي دون حذف معلومة مهمة.', 'الأنسب لخريج ثانوية أو طالب بخبرة قليلة أو وظيفة مبتدئة.']],
+    '2': ['صفحتان', ['مساحة لتفصيل المشاريع والخبرات والأبحاث والدورات.', 'تبدأ الصفحة الثانية بقسم كامل لا بنصف سجل.', 'الأنسب للماجستير ولمن لديه خبرات ومشاريع متعددة.']]
+  };
+  function ensure() {
+    var sel = document.getElementById('cvLength'), help = document.getElementById('cvLengthHelp');
+    if (!sel || !help) return false;
+    if (document.getElementById('cvLenNote')) { paint(); return true; }
+    var box = document.createElement('div'); box.id = 'cvLenNote'; box.className = 'cv-len-note';
+    box.innerHTML = '<div class="cv-len-note-body" id="cvLenNoteBody"></div>' +
+      '<label class="cv-len-emph" for="cvEmphasis">ما الذي تريد إبرازه في هذا الطول؟ <span>(اختياري)</span></label>' +
+      '<input id="cvEmphasis" type="text" maxlength="160" placeholder="مثال: مشاريع الذكاء الاصطناعي، أو المعدل، أو العمل التطوعي"/>';
+    help.parentNode.insertBefore(box, help.nextSibling);
+    sel.addEventListener('change', paint);
+    var t = document.getElementById('cvType'); if (t) t.addEventListener('change', paint);
+    paint(); return true;
+  }
+  function paint() {
+    var sel = document.getElementById('cvLength'), body = document.getElementById('cvLenNoteBody'); if (!sel || !body) return;
+    var n = NOTES[sel.value] || NOTES['2'], type = (document.getElementById('cvType') || {}).value;
+    var tip = type === 'master' ? 'للماجستير: يُبرَز البحث والمعدل ومشروع التخرج.' : type === 'job' ? 'للوظائف: تُبرَز الخبرة والمهارات المطابقة للإعلان.' : 'للبكالوريوس: يُبرَز المعدل والمشاريع والأنشطة.';
+    body.innerHTML = '<strong>' + n[0] + '</strong><ul>' + n[1].concat([tip]).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  }
+  var o = window.aiCall;
+  function hook() {
+    if (typeof window.aiCall !== 'function' || window.aiCall.__emph) return;
+    var base = window.aiCall;
+    var f = function (messages, temp, history) {
+      try {
+        var e = (document.getElementById('cvEmphasis') || {}).value;
+        var one = (document.getElementById('cvLength') || {}).value;
+        if (messages && messages[0] && String(messages[0].content).indexOf('معايير ATS') > -1 && messages[1]) {
+          var extra = '\nالطول المختار: ' + (one === '1' ? 'صفحة واحدة (اجعل كل شيء يتسع فيها بصياغة مختصرة دون حذف مهم)' : 'صفحتان') + '.' + (e && e.trim() ? '\nالمستخدم يريد إبراز: ' + e.trim() + ' — أعطه موضعاً ومساحة أكبر دون اختلاق.' : '');
+          messages = messages.slice(); messages[1] = { role: messages[1].role, content: messages[1].content + extra };
+        }
+      } catch (err) { /* ignore */ }
+      return base.call(this, messages, temp, history);
+    };
+    f.__emph = true; window.aiCall = f;
+  }
+  var tries = 0, w = setInterval(function () { var a = ensure(); hook(); if ((a && window.aiCall && window.aiCall.__emph) || ++tries > 60) clearInterval(w); }, 800);
+  var st = document.createElement('style');
+  st.textContent = '.cv-len-note{margin:8px 0 12px;padding:12px 14px;border:1px solid var(--gold-soft,#fde7b6);background:var(--gold-soft,#fff7e6);border-radius:14px;font-size:13px}.cv-len-note ul{margin:6px 0 10px;padding-inline-start:18px}.cv-len-note li{margin:2px 0}.cv-len-emph{display:block;font-weight:700;font-size:12.5px;margin:4px 0}.cv-len-emph span{font-weight:400;color:var(--muted)}.cv-len-note input{width:100%}';
+  document.head.appendChild(st);
+})();
