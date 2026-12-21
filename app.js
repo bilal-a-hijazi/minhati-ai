@@ -2408,7 +2408,12 @@ async function generateSingle(kind) {
    - DIGITAL SKILLS (المهارات الرقمية والتقنية والأدوات الحقيقية التي أدخلها المستخدم).
    - HONOURS AND AWARDS / CERTIFICATIONS (الجوائز والدورات حسب حقيقتها دون تحويل دورة إلى اعتماد مهني).
 2) التنسيق: نص منظم وواضح بعناوين Europass القياسية، متوافق مع القراءة الآلية (ATS) والبشرية، خالٍ من الحشو والمبالغات، وبالتزام تام بالحقائق المدخلة فقط. الطول المستهدف: ${$('cvLength').value === '1' ? 'صفحة واحدة مفضلة عندما تسمح كمية المعلومات؛ لا يوجد سقف كلمات يبرر حذف حقيقة مهمة، ويمكن تجاوز الصفحة عند الحاجة للحفاظ على جميع البيانات ذات الصلة' : 'صفحتان مفضلتان كإرشاد بصري لا كحد قاطع؛ إذا احتاجت البيانات الصحيحة مساحة إضافية فاحتفظ بها ولا تحذف معلومات مهمة'}.`
-      : `قواعد إعداد السيرة الذاتية (النظام الدولي / الأمريكي المختصر ATS): خصّص المحتوى للفرصة، واستخدم عناوين واضحة وتنسيقاً بسيطاً يسهل قراءته. لنسخة ATS فضّل عموداً واحداً وتجنب الجداول ومربعات النص والصور والرسوم، لكن اتبع تعليمات الجهة بشأن نوع الملف. رتّب الأقسام بحسب صلتها، واستخدم الترتيب الزمني العكسي غالباً. اجعل الملخص اختيارياً وموجزاً إذا أضاف قيمة. صغ النقاط بفعل واضح + دورك وسياق العمل + نتيجة حقيقية؛ استخدم STAR داخلياً دون عناوينه. وضّح حجم الفريق ومساهمتك الفردية دون تضخيم. صنّف الدورات تدريباً والشهادات حسب حقيقتها، واختر ما هو ذو صلة دون حد عددي ثابت. اكتب مستوى اللغة بصدق ولا تستنتج CEFR أو تفرض عتبة عامة على Fluent/Proficient. احذف الأقسام الفارغة، ولا تخترع أي بيانات. الطول المستهدف: ${$('cvLength').value === '1' ? 'صفحة واحدة إذا كانت المعلومات تكفي دون حذف ما هو مهم' : 'حتى صفحتين عند الحاجة إلى محتوى ذي صلة'}.`);
+      : `قواعد إعداد السيرة الذاتية (النظام الدولي / الأمريكي المختصر ATS): التزم بهذا الهيكل بالضبط ونصاً عادياً بلا جداول:
+السطر 1: الاسم الكامل. السطر 2: المسمى أو المجال المستهدف. السطر 3: المدينة، الدولة | الهاتف | البريد | الروابط (مفصولة بـ | ).
+ثم الأقسام بهذا الترتيب وبعناوين بحروف كبيرة (احذف الفارغ منها فقط): SUMMARY (2–3 جمل: من أنت + أقوى دليل برقم + ما تتقدم له، بلا كليشيهات) ثم EDUCATION ثم EXPERIENCE ثم PROJECTS ثم VOLUNTEERING ثم SKILLS ثم CERTIFICATIONS & TRAINING ثم LANGUAGES.
+كل سجل: سطر **العنوان/الدرجة** | التاريخ (Mon YYYY – Mon YYYY) ثم سطر *الجهة، المدينة، الدولة* ثم نقاط تبدأ بـ - . في EDUCATION أضف نقطة المعدل إن وُجد. في EXPERIENCE نقاط من 2–5 لكل دور: فعل قوي + ما فعلته + نتيجة برقم إن كان حقيقياً.
+SKILLS سطر لكل تصنيف بالشكل: **التصنيف:** أداة، أداة (فقط ما يستطيع المستخدم الحديث عنه في مقابلة). LANGUAGES في سطر واحد: اللغة: المستوى | اللغة: المستوى. CERTIFICATIONS نقاط: الاسم – الجهة، السنة.
+بعد ذلك التزم بالقواعد: خصّص المحتوى للفرصة، واستخدم عناوين واضحة وتنسيقاً بسيطاً يسهل قراءته. لنسخة ATS فضّل عموداً واحداً وتجنب الجداول ومربعات النص والصور والرسوم، لكن اتبع تعليمات الجهة بشأن نوع الملف. رتّب الأقسام بحسب صلتها، واستخدم الترتيب الزمني العكسي غالباً. اجعل الملخص اختيارياً وموجزاً إذا أضاف قيمة. صغ النقاط بفعل واضح + دورك وسياق العمل + نتيجة حقيقية؛ استخدم STAR داخلياً دون عناوينه. وضّح حجم الفريق ومساهمتك الفردية دون تضخيم. صنّف الدورات تدريباً والشهادات حسب حقيقتها، واختر ما هو ذو صلة دون حد عددي ثابت. اكتب مستوى اللغة بصدق ولا تستنتج CEFR أو تفرض عتبة عامة على Fluent/Proficient. احذف الأقسام الفارغة، ولا تخترع أي بيانات. الطول المستهدف: ${$('cvLength').value === '1' ? 'صفحة واحدة إذا كانت المعلومات تكفي دون حذف ما هو مهم' : 'حتى صفحتين عند الحاجة إلى محتوى ذي صلة'}.`);
 
     const prompt = `${letterLanguageRule(language)}
 أنشئ ${kindText} باللغة ${letterLanguageName(language)}. أخرج المستند كنص عادي فقط دون JSON أو مقدمات.
@@ -2658,7 +2663,7 @@ function setCVFontOptions() {
   const options = CV_FONT_SETS[tpl], previous = select.value || '';
   select.innerHTML = options.map(([v,l]) => '<option value="' + esc(v) + '">' + esc(l) + '</option>').join('');
   let stored = ''; try { stored = localStorage.getItem('minhati_cv_font_' + tpl) || ''; } catch (err) { console.debug('[Minhati]', err); }
-  select.value = [previous,stored].find(v => options.some(o => o[0] === v)) || 'Arial';
+  select.value = [previous,stored].find(v => options.some(o => o[0] === v)) || (tpl === 'standard' ? 'Calibri' : 'Arial');
   const hint = $('cvFontHint'); if (hint) hint.textContent = tpl === 'europass' ? 'خطوط مناسبة لتنسيق Europass ودعم العربية' : 'خطوط شائعة وواضحة لمستندات ATS';
   if ($('cvLivePreview')?.classList.contains('open')) renderLiveCVPreview();
 }
@@ -2777,7 +2782,7 @@ async function downloadCVDocx() {
           const runs = [run(title, { bold: true })];
           if (date) { runs.push(run('\t')); runs.push(run(date, { bold: true, size: 18 })); }
           paras.push(para(runs, { spacing: { before: isOnePage ? 20 : 55, after: isOnePage ? 15 : 35 }, keepNext: true, tabStops: [{ type: rtl ? TabStopType.LEFT : TabStopType.RIGHT, position: 9000 }] }));
-          for (const m of ch.querySelectorAll('.cv-entry-meta')) paras.push(para(run(m.textContent.trim(), { size: 18 }), { spacing: { after: 25 } }));
+          for (const m of ch.querySelectorAll('.cv-entry-meta')) paras.push(para(run(m.textContent.trim(), { size: 18, italics: true }), { spacing: { after: 25 } }));
           for (const li of ch.querySelectorAll('ul > li')) paras.push(new Paragraph({ children: [run(li.textContent.trim())], alignment: align, bidirectional: rtl, bullet: { indent: 360 }, indent: { hanging: 180 }, spacing: { after: isOnePage ? 12 : 35, line: isOnePage ? 235 : 276 } }));
         } else if (ch.tagName === 'UL') {
           for (const li of ch.querySelectorAll(':scope > li')) paras.push(new Paragraph({ children: [run(li.textContent.trim())], alignment: align, bidirectional: rtl, bullet: { indent: 360 }, indent: { hanging: 180 }, spacing: { after: 35, line: 276 } }));
