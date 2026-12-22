@@ -274,7 +274,7 @@
   document.head.appendChild(st);
 })();
 
-/* ---------- Letters (motivation / recommendation): professional PDF layout ---------- */
+/* ---------- Letters (motivation / recommendation): one professional PDF template per stage ---------- */
 (function () {
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var SUBJ = /^(subject|re|الموضوع|بخصوص)\s*[:：]/i;
@@ -282,15 +282,29 @@
   var CLOSE = /^(sincerely|best regards|kind regards|regards|respectfully|yours|with appreciation|thank you|مع خالص|وتفضلوا|مع التقدير|بكل الاحترام|مع الشكر|وتقبلوا|شاكراً|شاكرا)/i;
   var DATE = /^(?:\d{1,2}[\/.\- ]\d{1,2}[\/.\- ]\d{2,4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{1,2}\s+\S+\s+\d{4})$/i;
   function strip(t) { return String(t).replace(/^\*+|\*+$/g, '').replace(/\*\*/g, '').trim(); }
-  function build(text) {
+
+  /* One design per stage. head: bar | center | band | split */
+  var THEMES = {
+    'mot:bachelor':     { name: 'قالب الدفء الأكاديمي', head: 'bar',    accent: '#d97706', soft: '#fff4e0', ink: '#1f2937', font: 'Calibri', serif: false, label: ['Motivation Letter', 'رسالة دافع'] },
+    'mot:master':       { name: 'قالب بيان الغرض الأكاديمي', head: 'center', accent: '#1e3a5f', soft: '#eef2f8', ink: '#111827', font: 'Times New Roman', serif: true, label: ['Statement of Purpose', 'بيان غرض'] },
+    'mot:job':          { name: 'قالب خطاب التغطية العصري', head: 'band',   accent: '#0f766e', soft: '#e6f4f2', ink: '#111827', font: 'Calibri', serif: false, label: ['Cover Letter', 'خطاب تغطية'] },
+    'rec:scholarship':  { name: 'قالب توصية المنحة', head: 'split',  accent: '#1d4ed8', soft: '#eaf1ff', ink: '#111827', font: 'Calibri', serif: false, label: ['Letter of Recommendation', 'رسالة توصية'] },
+    'rec:academic':     { name: 'قالب التوصية الأكاديمية الرسمي', head: 'center', accent: '#7f1d1d', soft: '#fbeeee', ink: '#111827', font: 'Times New Roman', serif: true, label: ['Letter of Recommendation', 'رسالة توصية'] },
+    'rec:professional': { name: 'قالب التوصية المهنية', head: 'bar',    accent: '#334155', soft: '#eef1f5', ink: '#0f172a', font: 'Calibri', serif: false, label: ['Professional Reference', 'توصية مهنية'] }
+  };
+  window.__letterThemes = THEMES;
+
+  function build(text, theme, rtl) {
     var blocks = String(text).replace(/\r/g, '').replace(/```[a-z]*/gi, '').split(/\n\s*\n/).map(function (b) { return b.split('\n').map(strip).filter(Boolean); }).filter(function (b) { return b.length; });
-    var html = '', i = 0, head = blocks[0];
+    var html = '', i = 0, head = blocks[0], label = theme.label[rtl ? 1 : 0];
     if (head && !SAL.test(head[0]) && !SUBJ.test(head[0]) && !(head.length === 1 && DATE.test(head[0])) && head.length <= 6 && head.join(' ').length < 400) {
       var contact = head.slice(1).filter(function (l) { return !DATE.test(l); });
       var dateLine = head.slice(1).filter(function (l) { return DATE.test(l); })[0];
-      html += '<header class="lt-head"><h1>' + e(head[0]) + '</h1>' + (contact.length ? '<div class="lt-contact">' + contact.map(function (l) { return '<span>' + e(l) + '</span>'; }).join('') + '</div>' : '') + '</header>';
+      html += '<header class="lt-head"><div class="lt-label">' + e(label) + '</div><div class="lt-id"><h1>' + e(head[0]) + '</h1></div>' + (contact.length ? '<div class="lt-contact">' + contact.map(function (l) { return '<span>' + e(l) + '</span>'; }).join('') + '</div>' : '') + '</header>';
       if (dateLine) html += '<p class="lt-date">' + e(dateLine) + '</p>';
       i = 1;
+    } else {
+      html += '<header class="lt-head lt-head-min"><div class="lt-label">' + e(label) + '</div></header>';
     }
     var closed = false;
     for (; i < blocks.length; i++) {
@@ -306,7 +320,6 @@
         html += '<div class="lt-close"><p>' + e(first) + '</p>' + (b.length > 1 ? '<div class="lt-sign">' + b.slice(1).map(function (l, k) { return k === 0 ? '<strong>' + e(l) + '</strong>' : '<span>' + e(l) + '</span>'; }).join('') + '</div>' : '') + '</div>';
         continue;
       }
-      // trailing short block after body that looks like a signature (name + lines) and no closing yet
       if (i === blocks.length - 1 && b.length <= 4 && b.join(' ').length < 140 && !/[.!؟?]$/.test(b[0]) && i > 1) {
         html += '<div class="lt-close"><div class="lt-sign">' + b.map(function (l, k) { return k === 0 ? '<strong>' + e(l) + '</strong>' : '<span>' + e(l) + '</span>'; }).join('') + '</div></div>'; continue;
       }
@@ -314,19 +327,31 @@
     }
     return html;
   }
-  function css(cfg, rtl, accent) {
-    var serif = /Times|Georgia/i.test(cfg.font);
-    return '@page{size:A4 portrait;margin:' + (cfg.tight ? '16mm 20mm 14mm' : '22mm 22mm 20mm') + '}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
-      'html,body{margin:0;padding:0;background:#fff}body{font-family:"' + cfg.font + '",' + (serif ? 'Georgia,serif' : 'Carlito,"Segoe UI",Tahoma,Arial,sans-serif') + ';color:#111;font-size:' + cfg.size + ';line-height:1.52;direction:' + (rtl ? 'rtl' : 'ltr') + ';text-align:' + (rtl ? 'right' : 'left') + '}' +
-      '.lt-head{padding:0 0 7pt;margin:0 0 14pt;border-bottom:1pt solid ' + accent + ';text-align:center}.lt-head h1{margin:0 0 3pt;text-align:center;font-size:' + cfg.header + ';line-height:1.2;color:#000;letter-spacing:.2pt}' +
-      '.lt-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:1pt 0;font-size:9.5pt;color:#111}.lt-contact span+span::before{content:"|";margin:0 7pt;color:#555}' +
-      '.lt-date{margin:0 0 12pt;color:#475569;text-align:' + (rtl ? 'left' : 'right') + ';font-size:10pt}' +
-      '.lt-subject{margin:0 0 12pt;font-weight:700;color:#0f172a;padding:0 0 2pt;border-bottom:.6pt solid #999}' +
-      '.lt-sal{margin:0 0 10pt;font-weight:600}' +
-      '.lt-body{margin:0 0 ' + (cfg.tight ? '6.5pt' : '9pt') + ';text-align:justify;text-justify:inter-word;hyphens:manual;orphans:3;widows:3;overflow-wrap:anywhere}' +
-      '.lt-body:has(+ .lt-close){break-after:avoid;page-break-after:avoid}.lt-close{margin-top:12pt;break-inside:avoid;page-break-inside:avoid}.lt-close p{margin:0 0 14pt}.lt-close2{margin-top:0}.lt-sign{display:flex;flex-direction:column;gap:1pt}.lt-sign strong{font-size:11pt;color:#0f172a}.lt-sign span{font-size:9.5pt;color:#475569}' +
-      '@media screen{body{background:#eef2f7;padding:20px}.lt-page{max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:22mm;box-shadow:0 5px 28px rgba(15,23,42,.14)}}';
+
+  function css(t, rtl, tight, size) {
+    var A = t.accent, S = t.soft, side = rtl ? 'right' : 'left', other = rtl ? 'left' : 'right';
+    var fam = '"' + t.font + '",' + (t.serif ? 'Georgia,"Times New Roman",serif' : 'Carlito,"Segoe UI",Tahoma,Arial,sans-serif');
+    var base = '@page{size:A4 portrait;margin:' + (tight ? '15mm 19mm 13mm' : '20mm 21mm 18mm') + '}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'html,body{margin:0;padding:0;background:#fff}body{font-family:' + fam + ';color:' + t.ink + ';font-size:' + size + ';line-height:' + (tight ? 1.4 : 1.5) + ';direction:' + (rtl ? 'rtl' : 'ltr') + ';text-align:' + side + '}' +
+      '.lt-label{font-size:8pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:' + A + ';margin:0 0 3pt}' +
+      '.lt-head h1{margin:0;font-size:' + (t.serif ? '20pt' : '21pt') + ';line-height:1.15;font-weight:800;letter-spacing:.2pt;color:' + (t.head === 'band' ? '#fff' : t.ink) + '}' +
+      '.lt-contact{display:flex;flex-wrap:wrap;gap:1pt 0;font-size:9.4pt;color:#475569;margin-top:3pt}.lt-contact span+span::before{content:"|";margin:0 7pt;color:#9aa5b5}' +
+      '.lt-date{margin:0 0 11pt;text-align:' + other + ';color:#475569;font-size:10pt}' +
+      '.lt-subject{margin:0 0 11pt;font-weight:700;color:' + A + ';padding:0 0 3pt;border-bottom:.8pt solid ' + A + '}' +
+      '.lt-sal{margin:0 0 9pt;font-weight:700}' +
+      '.lt-body{margin:0 0 ' + (tight ? '6.5pt' : '8.5pt') + ';text-align:justify;text-justify:inter-word;hyphens:manual;orphans:3;widows:3;overflow-wrap:anywhere}' +
+      '.lt-body:has(+ .lt-close),.lt-close:has(+ .lt-close2){break-after:avoid;page-break-after:avoid}' +
+      '.lt-close{margin-top:12pt;break-inside:avoid;page-break-inside:avoid}.lt-close2{margin-top:0}.lt-close p{margin:0 0 14pt}.lt-sign{display:flex;flex-direction:column;gap:1pt}.lt-sign strong{font-size:11.5pt;color:' + A + '}.lt-sign span{font-size:9.6pt;color:#475569}' +
+      '@media screen{body{background:#eef2f7;padding:20px}.lt-page{max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:20mm 21mm;box-shadow:0 5px 28px rgba(15,23,42,.14)}}';
+    var heads = {
+      bar: '.lt-head{padding:3pt 0 3pt 11pt;margin:0 0 14pt;border-' + side + ':5pt solid ' + A + ';background:linear-gradient(90deg,' + S + ',transparent)}',
+      center: '.lt-head{text-align:center;padding:9pt 0 8pt;margin:0 0 14pt;border-top:2.4pt solid ' + A + ';border-bottom:.8pt solid ' + A + '}.lt-head .lt-contact{justify-content:center}.lt-head h1{font-variant:small-caps;letter-spacing:.8pt}',
+      band: '.lt-head{background:' + A + ';color:#fff;padding:13pt 16pt;margin:0 0 15pt;border-radius:4pt}.lt-head .lt-label{color:#bff0e9;opacity:.95}.lt-head .lt-contact{color:#e6f4f2}.lt-head .lt-contact span+span::before{color:#7fd1c6}',
+      split: '.lt-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16pt;align-items:end;padding:0 0 9pt;margin:0 0 14pt;border-bottom:2.4pt solid ' + A + '}.lt-head .lt-label{grid-column:1/-1}.lt-head .lt-contact{grid-column:2;grid-row:2;flex-direction:column;align-items:flex-' + (rtl ? 'start' : 'end') + ';text-align:' + other + ';margin:0}.lt-head .lt-contact span+span::before{content:none}'
+    };
+    return base + (heads[t.head] || heads.bar) + '.lt-head-min{padding:0 0 4pt;margin:0 0 10pt;border:0;background:none}.lt-head-min .lt-label{border-bottom:.8pt solid ' + A + ';padding-bottom:3pt}';
   }
+
   function printLetterPro(outputId, fileTitle, languageId) {
     var el = document.getElementById(outputId), text = (el && el.value || '').trim();
     if (!text) { if (typeof toast === 'function') toast('أنشئ الرسالة أولاً'); return; }
@@ -335,19 +360,17 @@
     text = text.replace(/\n\s*(?:#{1,6}\s*)?\**\s*REVIEW_NOTES[\s\S]*$/i, '').replace(/\n\s*(?:#{1,6}\s*)?\**\s*FINAL_DOCUMENT\s*\**\s*:?\s*/i, '\n').trim();
     var today = new Date().toLocaleDateString(rtl ? 'ar' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     text = text.replace(/^\s*\[?\s*(?:date|التاريخ)\s*\]?\s*$/gim, today);
-    var words = text.split(/\s+/).length;
-    var cfg = typeof letterTypeConfig === 'function' ? letterTypeConfig(outputId === 'recOutput' ? 'rec' : 'mot') : { font: 'Arial', size: '11pt', header: '16pt' };
-    var accent = '#000';
-    if (!/Times|Georgia/i.test(cfg.font)) cfg = Object.assign({}, cfg, { font: 'Calibri' });
-    if (words > 430) { cfg = { font: cfg.font, size: words > 520 ? '10pt' : '10.5pt', header: cfg.header, line: 1.4, tight: true }; }
+    var words = text.split(/\s+/).length, rec = outputId === 'recOutput';
+    var type = (document.getElementById(rec ? 'recType' : 'motType') || {}).value || (rec ? 'scholarship' : 'bachelor');
+    var theme = THEMES[(rec ? 'rec:' : 'mot:') + type] || THEMES['mot:bachelor'];
+    var tight = words > (theme.serif ? 360 : 430), size = words > 520 ? '10pt' : tight ? '10.5pt' : (theme.serif ? '11pt' : '11pt');
     var w = window.open('', '_blank');
     if (!w) { if (typeof toast === 'function') toast('اسمح بالنوافذ المنبثقة للطباعة وحفظ PDF.'); return; }
     w.document.open();
-    w.document.write('<!doctype html><html lang="' + e(lang) + '" dir="' + (rtl ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(fileTitle) + '</title><style>' + css(cfg, rtl, accent) + '</style></head><body><div class="lt-page">' + build(text) + '</div><script>window.onload=function(){setTimeout(function(){window.print()},500)}<\/script></body></html>');
+    w.document.write('<!doctype html><html lang="' + e(lang) + '" dir="' + (rtl ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(fileTitle) + '</title><style>' + css(theme, rtl, tight, size) + '</style></head><body><div class="lt-page">' + build(text, theme, rtl) + '</div><script>window.onload=function(){setTimeout(function(){window.print()},500)}<\/script></body></html>');
     w.document.close();
-    if (typeof toast === 'function') toast('تم تجهيز نسخة الطباعة؛ اختر «حفظ كملف PDF» من نافذة الطباعة.');
+    if (typeof toast === 'function') toast('قالب PDF: ' + theme.name + ' — اختر «حفظ كملف PDF» من نافذة الطباعة.');
   }
   window.printLetter = printLetterPro;
   try { printLetter = printLetterPro; } catch (err) { /* global binding */ }
-  window.__letterBuild = build;
 })();
