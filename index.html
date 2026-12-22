@@ -69,7 +69,7 @@
   }
 })();
 </script>
-<style>html.pg-boot main.main{visibility:hidden}@keyframes pgReveal{to{visibility:visible}}html.pg-boot main.main{animation:pgReveal 0s 3.5s forwards}</style>
+<style>html.pg-boot main.main{visibility:hidden}@keyframes pgReveal{to{visibility:visible}}@keyframes pgBar{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}html.pg-boot body::before{content:"";position:fixed;top:0;inset-inline:0;height:3px;z-index:99999;background:linear-gradient(90deg,transparent,#D97706,transparent);animation:pgBar 1s linear infinite}html.pg-boot body::after{content:"جارٍ التحضير…";position:fixed;top:45%;inset-inline:0;text-align:center;color:#64748b;font:600 14px/1.6 system-ui,sans-serif;z-index:5;animation:pgHide 0s 2s forwards}@keyframes pgHide{to{opacity:0}}html.pg-boot main.main{animation:pgReveal 0s 2s forwards}</style>
 </head>
 <body>
 <!-- Intro screen: an acceptance letter. Same layout on phone and desktop (styles.css, intro.js) -->
@@ -674,7 +674,7 @@
   window.setTimeout(openWorkspace, 9000);
 })();
 </script>
-<script src="html-sections-loader.js?v=29"></script>
+<script src="html-sections-loader.js?v=31"></script>
 
 
 

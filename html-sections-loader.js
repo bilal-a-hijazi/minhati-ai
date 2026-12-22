@@ -33,17 +33,17 @@
     'pg-apply.js?v=2',
     'pg-select.js?v=1','pg-assistant.js?v=4','pg-cv.js?v=8','pg-stage.js?v=1'
   ];
-  for (const src of scripts) {
-    await new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.onload = resolve;
-      script.onerror = () => reject(new Error('Could not load ' + src));
-      document.body.appendChild(script);
-    });
-  }
+  // download in parallel, execute in order (async=false keeps dependency order)
+  await Promise.all(scripts.map((src) => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = false;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Could not load ' + src));
+    document.body.appendChild(script);
+  })));
   // reveal the page once the layout enhancers have had a moment to run (avoids the old-layout flash)
-  setTimeout(() => document.documentElement.classList.remove('pg-boot'), 700);
+  setTimeout(() => document.documentElement.classList.remove('pg-boot'), 120);
 })().catch((error) => {
   document.documentElement.classList.remove('pg-boot');
   console.error('[Minhati] Startup failed:', error);
