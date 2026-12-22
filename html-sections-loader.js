@@ -31,7 +31,7 @@
     'pg-steps.js?v=2',
     'pg-studio.js?v=5',
     'pg-apply.js?v=3',
-    'pg-select.js?v=2','pg-assistant.js?v=4','pg-cv.js?v=8','pg-stage.js?v=2'
+    'pg-select.js?v=2','pg-assistant.js?v=4','pg-cv.js?v=9','pg-stage.js?v=2'
   ];
   // download in parallel, execute in order (async=false keeps dependency order)
   await Promise.all(scripts.map((src) => new Promise((resolve, reject) => {

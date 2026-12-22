@@ -278,7 +278,7 @@
 (function () {
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var SUBJ = /^(subject|re|الموضوع|بخصوص)\s*[:：]/i;
-  var SAL = /^(dear|to the|to whom|السيد|السادة|حضرة|الأستاذ|الدكتور|عزيزي|عزيزتي|سعادة|إلى|الى)\b/i;
+  var SAL = /^(dear|to the|to whom|السيد|السادة|حضرة|الأستاذ|الدكتور|عزيزي|عزيزتي|سعادة|إلى|الى)(?=[\s,،:]|$)/i;
   var CLOSE = /^(sincerely|best regards|kind regards|regards|respectfully|yours|with appreciation|thank you|مع خالص|وتفضلوا|مع التقدير|بكل الاحترام|مع الشكر|وتقبلوا|شاكراً|شاكرا)/i;
   var DATE = /^(?:\d{1,2}[\/.\- ]\d{1,2}[\/.\- ]\d{2,4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{1,2}\s+\S+\s+\d{4})$/i;
   function strip(t) { return String(t).replace(/^\*+|\*+$/g, '').replace(/\*\*/g, '').trim(); }
