@@ -31,7 +31,7 @@
     'pg-steps.js?v=2',
     'pg-studio.js?v=5',
     'pg-apply.js?v=2',
-    'pg-select.js?v=1','pg-assistant.js?v=4','pg-cv.js?v=6','pg-stage.js?v=1'
+    'pg-select.js?v=1','pg-assistant.js?v=4','pg-cv.js?v=8','pg-stage.js?v=1'
   ];
   for (const src of scripts) {
     await new Promise((resolve, reject) => {

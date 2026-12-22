@@ -273,3 +273,74 @@
   st.textContent = '.cv-len-note{margin:8px 0 12px;padding:12px 14px;border:1px solid var(--gold-soft,#fde7b6);background:var(--gold-soft,#fff7e6);border-radius:14px;font-size:13px}.cv-len-note ul{margin:6px 0 10px;padding-inline-start:18px}.cv-len-note li{margin:2px 0}.cv-len-emph{display:block;font-weight:700;font-size:12.5px;margin:4px 0}.cv-len-emph span{font-weight:400;color:var(--muted)}.cv-len-note input{width:100%}';
   document.head.appendChild(st);
 })();
+
+/* ---------- Letters (motivation / recommendation): professional PDF layout ---------- */
+(function () {
+  function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var SUBJ = /^(subject|re|الموضوع|بخصوص)\s*[:：]/i;
+  var SAL = /^(dear|to the|to whom|السيد|السادة|حضرة|الأستاذ|الدكتور|عزيزي|عزيزتي|سعادة|إلى|الى)\b/i;
+  var CLOSE = /^(sincerely|best regards|kind regards|regards|respectfully|yours|with appreciation|thank you|مع خالص|وتفضلوا|مع التقدير|بكل الاحترام|مع الشكر|وتقبلوا|شاكراً|شاكرا)/i;
+  var DATE = /^(?:\d{1,2}[\/.\- ]\d{1,2}[\/.\- ]\d{2,4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{1,2}\s+\S+\s+\d{4})$/i;
+  function strip(t) { return String(t).replace(/^\*+|\*+$/g, '').replace(/\*\*/g, '').trim(); }
+  function build(text) {
+    var blocks = String(text).replace(/\r/g, '').replace(/```[a-z]*/gi, '').split(/\n\s*\n/).map(function (b) { return b.split('\n').map(strip).filter(Boolean); }).filter(function (b) { return b.length; });
+    var html = '', i = 0, head = blocks[0];
+    if (head && !SAL.test(head[0]) && !SUBJ.test(head[0]) && head.length <= 6 && head.join(' ').length < 400) {
+      var contact = head.slice(1).filter(function (l) { return !DATE.test(l); });
+      var dateLine = head.slice(1).filter(function (l) { return DATE.test(l); })[0];
+      html += '<header class="lt-head"><h1>' + e(head[0]) + '</h1>' + (contact.length ? '<div class="lt-contact">' + contact.map(function (l) { return '<span>' + e(l) + '</span>'; }).join('') + '</div>' : '') + '</header>';
+      if (dateLine) html += '<p class="lt-date">' + e(dateLine) + '</p>';
+      i = 1;
+    }
+    var closed = false;
+    for (; i < blocks.length; i++) {
+      var b = blocks[i], first = b[0];
+      if (b.length === 1 && DATE.test(first) && !closed) { html += '<p class="lt-date">' + e(first) + '</p>'; continue; }
+      if (SUBJ.test(first)) { html += '<p class="lt-subject">' + e(b.join(' ')) + '</p>'; continue; }
+      if (b.length <= 3 && SAL.test(first) && !CLOSE.test(first) && i < 4) { html += '<p class="lt-sal">' + e(b.join(' ')) + '</p>'; continue; }
+      if (closed && b.length <= 5) {
+        html += '<div class="lt-close lt-close2"><div class="lt-sign">' + b.map(function (l, k) { return k === 0 ? '<strong>' + e(l) + '</strong>' : '<span>' + e(l) + '</span>'; }).join('') + '</div></div>'; continue;
+      }
+      if (CLOSE.test(first)) {
+        closed = true;
+        html += '<div class="lt-close"><p>' + e(first) + '</p>' + (b.length > 1 ? '<div class="lt-sign">' + b.slice(1).map(function (l, k) { return k === 0 ? '<strong>' + e(l) + '</strong>' : '<span>' + e(l) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+        continue;
+      }
+      // trailing short block after body that looks like a signature (name + lines) and no closing yet
+      if (i === blocks.length - 1 && b.length <= 4 && b.join(' ').length < 140 && !/[.!؟?]$/.test(b[0]) && i > 1) {
+        html += '<div class="lt-close"><div class="lt-sign">' + b.map(function (l, k) { return k === 0 ? '<strong>' + e(l) + '</strong>' : '<span>' + e(l) + '</span>'; }).join('') + '</div></div>'; continue;
+      }
+      html += '<p class="lt-body">' + e(b.join(' ')) + '</p>';
+    }
+    return html;
+  }
+  function css(cfg, rtl, accent) {
+    var serif = /Times|Georgia/i.test(cfg.font);
+    return '@page{size:A4 portrait;margin:22mm 22mm 20mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'html,body{margin:0;padding:0;background:#fff}body{font-family:"' + cfg.font + '",' + (serif ? 'Georgia,serif' : '"Segoe UI",Tahoma,sans-serif') + ';color:#1a2230;font-size:' + cfg.size + ';line-height:1.52;direction:' + (rtl ? 'rtl' : 'ltr') + ';text-align:' + (rtl ? 'right' : 'left') + '}' +
+      '.lt-head{padding:0 0 9pt;margin:0 0 14pt;border-bottom:2.2pt solid ' + accent + '}.lt-head h1{margin:0 0 3pt;font-size:' + cfg.header + ';line-height:1.2;color:#0f172a;letter-spacing:.2pt}' +
+      '.lt-contact{display:flex;flex-wrap:wrap;gap:1pt 12pt;font-size:9.3pt;color:#475569}' +
+      '.lt-date{margin:0 0 12pt;color:#475569;text-align:' + (rtl ? 'left' : 'right') + ';font-size:10pt}' +
+      '.lt-subject{margin:0 0 12pt;font-weight:700;color:#0f172a;padding:5pt 9pt;border-' + (rtl ? 'right' : 'left') + ':3pt solid ' + accent + ';background:#f4f6fa}' +
+      '.lt-sal{margin:0 0 10pt;font-weight:600}' +
+      '.lt-body{margin:0 0 9pt;text-align:justify;text-justify:inter-word;hyphens:manual;orphans:3;widows:3;overflow-wrap:anywhere}' +
+      '.lt-close{margin-top:14pt;break-inside:avoid;page-break-inside:avoid}.lt-close p{margin:0 0 20pt}.lt-close2{margin-top:0}.lt-sign{display:flex;flex-direction:column;gap:1pt}.lt-sign strong{font-size:11pt;color:#0f172a}.lt-sign span{font-size:9.5pt;color:#475569}' +
+      '@media screen{body{background:#eef2f7;padding:20px}.lt-page{max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:22mm;box-shadow:0 5px 28px rgba(15,23,42,.14)}}';
+  }
+  function printLetterPro(outputId, fileTitle, languageId) {
+    var el = document.getElementById(outputId), text = (el && el.value || '').trim();
+    if (!text) { if (typeof toast === 'function') toast('أنشئ الرسالة أولاً'); return; }
+    var lang = (document.getElementById(languageId) || {}).value || 'en', rtl = lang === 'ar' || /[\u0600-\u06FF]/.test(text);
+    var cfg = typeof letterTypeConfig === 'function' ? letterTypeConfig(outputId === 'recOutput' ? 'rec' : 'mot') : { font: 'Arial', size: '11pt', header: '16pt' };
+    var accent = outputId === 'recOutput' ? '#0e4194' : '#b45309';
+    var w = window.open('', '_blank');
+    if (!w) { if (typeof toast === 'function') toast('اسمح بالنوافذ المنبثقة للطباعة وحفظ PDF.'); return; }
+    w.document.open();
+    w.document.write('<!doctype html><html lang="' + e(lang) + '" dir="' + (rtl ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(fileTitle) + '</title><style>' + css(cfg, rtl, accent) + '</style></head><body><div class="lt-page">' + build(text) + '</div><script>window.onload=function(){setTimeout(function(){window.print()},500)}<\/script></body></html>');
+    w.document.close();
+    if (typeof toast === 'function') toast('تم تجهيز نسخة الطباعة؛ اختر «حفظ كملف PDF» من نافذة الطباعة.');
+  }
+  window.printLetter = printLetterPro;
+  try { printLetter = printLetterPro; } catch (err) { /* global binding */ }
+  window.__letterBuild = build;
+})();
