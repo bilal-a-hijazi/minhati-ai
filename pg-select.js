@@ -85,6 +85,6 @@
   function scan() { document.querySelectorAll('select').forEach(enhance); regs.forEach(function (r) { if (!document.contains(r.sel)) return; if (r.txt.textContent !== (label(r.sel) || 'اختر…') || r.btn.disabled !== r.sel.disabled) paint(r); }); }
   function schedule() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; scan(); }); }
   new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
-  setInterval(scan, 1200);
+  setInterval(scan, 3000);
   scan();
 })();

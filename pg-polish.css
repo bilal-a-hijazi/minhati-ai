@@ -46,3 +46,7 @@
 
 /* sub-tabs: fill the row evenly whatever the number of tabs (was fixed to 3 columns -> empty third) */
 .workspace-subtabs{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+
+/* idle-CPU hygiene: decorative infinite animations run a few times, then stop; none when the user prefers reduced motion */
+.creator-signature,.creator-signature *{animation-iteration-count:3!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -2841,96 +2841,9 @@ async function downloadCVDocx() {
   } catch (e) { toast('تعذر إنشاء Word: ' + e.message); }
 }
 
-function printCV() {
-  const text = $('cvOutput')?.value.trim() || '';
-  if (!text) { toast('أنشئ السيرة أولاً'); return; }
-  const markup = buildCVTemplate(text, $('cvLanguage')?.value || 'auto');
-  const w = window.open('', '_blank');
-  if (!w) { toast('اسمح بالنوافذ المنبثقة لتجهيز PDF.'); return; }
-  const tpl = $('cvTemplate')?.value === 'europass' ? 'europass' : 'standard';
-  const font = getCVFontName(), isOnePage = $('cvLength')?.value === '1';
-  const rtl = $('cvLanguage')?.value === 'ar' || /[\u0600-\u06FF]/.test(text), euro = tpl === 'europass';
-  const css = `
-    @page { size:A4 portrait; margin:${isOnePage ? '10mm 12mm' : '14mm 15mm'}; }
-    * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    html,body { margin:0; padding:0; background:#fff; color:#172033; font-family:"${font}",Arial,Tahoma,sans-serif; font-size:${isOnePage ? '9pt' : '10pt'}; line-height:${isOnePage ? '1.24' : '1.38'}; direction:${rtl ? 'rtl' : 'ltr'}; }
-    .cv-paper { width:100%; max-width:none; min-width:0; margin:0 auto; padding:0; border:0; border-radius:0; box-shadow:none; background:#fff; color:#172033; font-family:"${font}",Arial,Tahoma,sans-serif; font-size:inherit; line-height:inherit; direction:${rtl ? 'rtl' : 'ltr'}; text-align:${rtl ? 'right' : 'left'}; }
-    .cv-head { text-align:${euro ? (rtl ? 'right':'left') : 'center'}; margin:0 0 10pt; padding:0 0 8pt; ${euro ? 'border-bottom:2px solid #d6e2f5;' : 'border-bottom:1px solid #d7dde5;'} }
-    .cv-paper h1 { font-size:21pt; line-height:1.2; margin:0 0 5pt; color:${euro ? '#003399':'#111827'}; font-weight:800; overflow-wrap:anywhere; }
-    .cv-target { font-size:10pt; margin:0 0 4pt; font-weight:600; color:${euro ? '#244b82':'#334155'}; }
-    .cv-contact { font-size:8.5pt; line-height:1.5; color:#334155; margin:0; overflow-wrap:anywhere; }
-    .cv-section { margin:10pt 0 0; break-inside:auto; page-break-inside:auto; }
-    .cv-section h2 { font-size:10.5pt; color:${euro ? '#003399':'#111827'}; border-bottom:1px solid ${euro ? '#8ba9d8':'#64748b'}; padding:0 0 3pt; margin:0 0 5pt; font-weight:800; text-transform:uppercase; letter-spacing:.15pt; break-after:avoid; page-break-after:avoid; }
-    .cv-entry { margin:0 0 7pt; break-inside:avoid; page-break-inside:avoid; }
-    .cv-entry-head { display:flex; justify-content:space-between; align-items:baseline; gap:10pt; }
-    .cv-entry-title { font-weight:700; color:#111827; margin:0; }
-    .cv-entry-date { font-size:8.5pt; white-space:nowrap; color:${euro ? '#315a91':'#334155'}; }
-    .cv-entry-meta { margin:2pt 0; color:#334155; font-size:9pt; }
-    p { margin:2pt 0 4pt; white-space:pre-wrap; overflow-wrap:anywhere; }
-    ul { margin:3pt 0 5pt; padding-inline-start:18pt; } li { margin:0 0 2pt; padding-inline-start:1pt; }
-    .cv-paper-europass { border-top:5pt solid #003399; padding-top:10pt; } .cv-paper-ats { border:0; }
-    @media screen { body { background:#eef2f7; padding:22px; } .cv-paper { max-width:210mm; min-height:297mm; padding:18mm 17mm; box-shadow:0 5px 28px rgba(15,23,42,.12); } }
-    @media print { html,body { width:auto; min-height:0; } .cv-paper { padding:0; box-shadow:none; } }
-  `;
-  const googleFont = font === 'Cairo' ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">' : '';
-  w.document.open();
-  w.document.write(`<!doctype html><html lang="${rtl ? 'ar' : 'en'}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curriculum Vitae</title>${googleFont}<style>${css}</style></head><body>${markup}<script>window.addEventListener('load',()=>{const go=()=>setTimeout(()=>{window.focus();window.print()},350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go()});</script></body></html>`);
-  w.document.close();
-  toast('تم تجهيز نسخة الطباعة؛ اختر «حفظ كملف PDF» من نافذة الطباعة.');
-}
+function printCV() { /* replaced by the unified implementation in pg-cv.js */ }
 
-function formatLetterHtml(text) {
-  const lines = String(text).replace(/\r/g, '').split('\n');
-  let seen = 0;
-  return lines.map((line, i) => {
-    const t = line.trim();
-    if (!t) return '<p class="blank"></p>';
-    let cls = 'body';
-    if (seen === 0) cls = 'name';
-    else if (/^(subject|الموضوع)\s*[:：]/i.test(t)) cls = 'subject';
-    else if (i < 5) cls = 'meta';
-    if (/^(sincerely|best regards|مع خالص التقدير|وتفضلوا بقبول)/i.test(t)) cls = 'closing';
-    seen++;
-    return `<p class="${cls}">${esc(line)}</p>`;
-  }).join('');
-}
-function printLetter(outputId, fileTitle, languageId) {
-  const text = $(outputId)?.value.trim() || '';
-  if (!text) { toast('أنشئ الرسالة أولاً'); return; }
-  const lang = $(languageId)?.value || 'en', rtl = lang === 'ar' || /[\u0600-\u06FF]/.test(text);
-  const w = window.open('', '_blank');
-  if (!w) { toast('اسمح بالنوافذ المنبثقة للطباعة وحفظ PDF.'); return; }
-  const cfg = outputId === 'recOutput' ? letterTypeConfig('rec') : letterTypeConfig('mot');
-  const css = `@page{size:A4;margin:25.4mm}body{margin:0;background:#fff;color:#111;font-family:${cfg.font},Arial,sans-serif;direction:${rtl ? 'rtl' : 'ltr'};text-align:${rtl ? 'right' : 'left'};font-size:${cfg.size};line-height:${cfg.line}}p{margin:0 0 7pt;white-space:pre-wrap}.blank{height:6pt}.name{font-size:${cfg.header};font-weight:700}.subject{font-weight:700;margin:9pt 0}.closing{margin-top:9pt}`;
-  w.document.open();
-  w.document.write(`<!doctype html><html lang="${esc(lang)}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${esc(fileTitle)}</title><style>${css}
-/* Opportunity tracker: unified premium card system */
-.opp-card{border:1px solid rgba(69,34,104,.13);border-radius:22px;padding:18px;background:linear-gradient(155deg,var(--surface) 0%,var(--surface) 72%,rgba(0,166,166,.035) 100%);box-shadow:0 7px 24px rgba(35,25,60,.055);margin:0 0 16px}
-.opp-card:before{content:"";position:absolute;inset:0 0 0 auto;width:4px;background:linear-gradient(180deg,#452268,#00A6A6);border-radius:0 22px 22px 0}
-.opp-card-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
-.opp-title-wrap{min-width:0}.opp-type-kicker{display:inline-flex;font-size:10px;font-weight:900;color:#00A6A6;background:rgba(0,166,166,.09);padding:4px 9px;border-radius:20px;margin-bottom:7px}
-.opp-card-head h3{font-size:clamp(16px,2.5vw,19px);line-height:1.45;margin:0;color:var(--navy);overflow-wrap:anywhere}
-.opp-card-head .opp-provider-line{margin-top:4px;font-size:11.5px}
-.opp-priority-control{display:flex;flex-direction:column;gap:4px;align-items:stretch;padding:7px 9px;border:1px solid rgba(69,34,104,.12);border-radius:13px;background:rgba(69,34,104,.045);font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
-.opp-priority-control select{width:100%;min-width:88px;border:0!important;background:transparent!important;color:var(--primary)!important;font-size:12px!important;font-weight:900;padding:2px!important;margin:0!important;min-height:26px}
-.opp-meta{gap:7px;margin:12px 0;align-items:center}.opp-pill{border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:850;line-height:1.35}
-.opp-date-panel{gap:10px;margin:12px 0}.opp-date-box{padding:12px 13px;border-radius:16px;gap:6px;min-height:112px;justify-content:space-between}
-.opp-date-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}.opp-date-label{flex:0 0 auto;font-size:10.5px;line-height:1.5}.opp-date-heading .opp-date-value{flex:1 1 auto;text-align:left;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
-.opp-date-sub{font-size:10px}.opp-countdown{font-size:10.5px;padding:5px 10px}
-.opp-small{background:var(--surface-alt);border:1px solid var(--line);border-radius:13px;padding:9px 11px;line-height:1.8;margin-top:9px}
-.opp-tasks{border-radius:16px;padding:12px;gap:10px}.opp-tasks>div{min-width:0}.opp-tasks>div+div{border-inline-start:1px solid var(--line);padding-inline-start:11px}
-.opp-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-.opp-actions button,.opp-actions select{width:100%;min-width:0;min-height:40px;border-radius:12px;font-size:11px;padding:7px 8px;justify-content:center}
-.opp-actions button.primary:first-child{grid-column:span 2;background:linear-gradient(110deg,#452268,#5141b8);box-shadow:0 5px 13px rgba(69,34,104,.15)}
-.opp-actions select{grid-column:span 2}
-@media(max-width:600px){.opp-card{padding:14px;border-radius:19px}.opp-card-head{grid-template-columns:minmax(0,1fr) 92px;gap:8px}.opp-card-head h3{font-size:15px}.opp-priority-control{padding:6px 7px}.opp-date-panel{grid-template-columns:1fr;gap:8px}.opp-date-box{min-height:0;padding:11px 12px}.opp-date-heading{align-items:center}.opp-date-heading .opp-date-value{font-size:12px}.opp-date-sub{padding-inline-start:2px}.opp-tasks{grid-template-columns:1fr;gap:10px}.opp-tasks>div+div{border-inline-start:0;border-top:1px solid var(--line);padding-inline-start:0;padding-top:10px}.opp-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.opp-actions button.primary:first-child,.opp-actions select{grid-column:span 2}.opp-actions button,.opp-actions select{min-height:42px;font-size:11px}}
-@media(min-width:601px) and (max-width:850px){.opp-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
-
-</head><body>${formatLetterHtml(text)}</body></html>`);
-  w.document.close(); w.focus();
-  setTimeout(() => { try { w.print(); } catch (err) { console.debug('[Minhati]', err); } }, 600);
-}
+function printLetter() { /* replaced by the unified implementation in pg-cv.js */ }
 async function downloadLetterDocx(outputId, filename, languageId) {
   try { await loadExternalLibrary('docx'); } catch (e) { toast(e.message); return; }
   const text = $(outputId)?.value.trim() || '';

@@ -35,7 +35,7 @@
   function all() { return CFG.map(render).some(Boolean); }
   document.addEventListener('click', function (e) { if (e.target.closest('.cv-type-btn,[data-letter-type]')) setTimeout(all, 30); });
   var n = 0, iv = setInterval(function () { all(); if (++n > 200) clearInterval(iv); }, 150);
-  setInterval(all, 2000);
+  setInterval(all, 5000);
   var st = document.createElement('style');
   st.textContent = '.stage-card{margin:12px 0;padding:14px 16px;border:1px solid var(--gold-soft,#fde7b6);background:linear-gradient(180deg,var(--gold-soft,#fff7e6),var(--surface,#fff));border-radius:16px}' +
     '.stage-card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.stage-card-head strong{font-size:14px}.stage-card-head span{display:flex;gap:6px;flex-wrap:wrap}.stage-card-head i{font-style:normal;font-size:11.5px;font-weight:700;background:var(--surface,#fff);border:1px solid var(--line-strong);border-radius:999px;padding:2px 10px;color:var(--accent,#D97706)}' +

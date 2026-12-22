@@ -11,5 +11,5 @@
   document.addEventListener('change',function(e){if(e.target&&e.target.id==='appStage')track();});
   function init(){var r=root();if(!r)return;if(!r.querySelector('.ap-pane.is-on'))go('file');track();}
   var n=0,iv=setInterval(function(){init();if(++n>300)clearInterval(iv);},120);
-  setInterval(function(){if(root()&&root().classList.contains('active'))track();},1500);
+  setInterval(function(){if(root()&&root().classList.contains('active'))track();},3000);
 })();
