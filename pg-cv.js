@@ -317,11 +317,11 @@
   function css(cfg, rtl, accent) {
     var serif = /Times|Georgia/i.test(cfg.font);
     return '@page{size:A4 portrait;margin:' + (cfg.tight ? '16mm 20mm 14mm' : '22mm 22mm 20mm') + '}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
-      'html,body{margin:0;padding:0;background:#fff}body{font-family:"' + cfg.font + '",' + (serif ? 'Georgia,serif' : '"Segoe UI",Tahoma,sans-serif') + ';color:#1a2230;font-size:' + cfg.size + ';line-height:1.52;direction:' + (rtl ? 'rtl' : 'ltr') + ';text-align:' + (rtl ? 'right' : 'left') + '}' +
-      '.lt-head{padding:0 0 9pt;margin:0 0 14pt;border-bottom:2.2pt solid ' + accent + '}.lt-head h1{margin:0 0 3pt;font-size:' + cfg.header + ';line-height:1.2;color:#0f172a;letter-spacing:.2pt}' +
-      '.lt-contact{display:flex;flex-wrap:wrap;gap:1pt 12pt;font-size:9.3pt;color:#475569}' +
+      'html,body{margin:0;padding:0;background:#fff}body{font-family:"' + cfg.font + '",' + (serif ? 'Georgia,serif' : 'Carlito,"Segoe UI",Tahoma,Arial,sans-serif') + ';color:#111;font-size:' + cfg.size + ';line-height:1.52;direction:' + (rtl ? 'rtl' : 'ltr') + ';text-align:' + (rtl ? 'right' : 'left') + '}' +
+      '.lt-head{padding:0 0 7pt;margin:0 0 14pt;border-bottom:1pt solid ' + accent + ';text-align:center}.lt-head h1{margin:0 0 3pt;text-align:center;font-size:' + cfg.header + ';line-height:1.2;color:#000;letter-spacing:.2pt}' +
+      '.lt-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:1pt 0;font-size:9.5pt;color:#111}.lt-contact span+span::before{content:"|";margin:0 7pt;color:#555}' +
       '.lt-date{margin:0 0 12pt;color:#475569;text-align:' + (rtl ? 'left' : 'right') + ';font-size:10pt}' +
-      '.lt-subject{margin:0 0 12pt;font-weight:700;color:#0f172a;padding:5pt 9pt;border-' + (rtl ? 'right' : 'left') + ':3pt solid ' + accent + ';background:#f4f6fa}' +
+      '.lt-subject{margin:0 0 12pt;font-weight:700;color:#0f172a;padding:0 0 2pt;border-bottom:.6pt solid #999}' +
       '.lt-sal{margin:0 0 10pt;font-weight:600}' +
       '.lt-body{margin:0 0 ' + (cfg.tight ? '6.5pt' : '9pt') + ';text-align:justify;text-justify:inter-word;hyphens:manual;orphans:3;widows:3;overflow-wrap:anywhere}' +
       '.lt-body:has(+ .lt-close){break-after:avoid;page-break-after:avoid}.lt-close{margin-top:12pt;break-inside:avoid;page-break-inside:avoid}.lt-close p{margin:0 0 14pt}.lt-close2{margin-top:0}.lt-sign{display:flex;flex-direction:column;gap:1pt}.lt-sign strong{font-size:11pt;color:#0f172a}.lt-sign span{font-size:9.5pt;color:#475569}' +
@@ -337,7 +337,8 @@
     text = text.replace(/^\s*\[?\s*(?:date|التاريخ)\s*\]?\s*$/gim, today);
     var words = text.split(/\s+/).length;
     var cfg = typeof letterTypeConfig === 'function' ? letterTypeConfig(outputId === 'recOutput' ? 'rec' : 'mot') : { font: 'Arial', size: '11pt', header: '16pt' };
-    var accent = outputId === 'recOutput' ? '#0e4194' : '#b45309';
+    var accent = '#000';
+    if (!/Times|Georgia/i.test(cfg.font)) cfg = Object.assign({}, cfg, { font: 'Calibri' });
     if (words > 430) { cfg = { font: cfg.font, size: words > 520 ? '10pt' : '10.5pt', header: cfg.header, line: 1.4, tight: true }; }
     var w = window.open('', '_blank');
     if (!w) { if (typeof toast === 'function') toast('اسمح بالنوافذ المنبثقة للطباعة وحفظ PDF.'); return; }
