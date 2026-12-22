@@ -21,7 +21,7 @@
   await loadFragments(document);
   const scripts = [
     'countries-data.js?v=1',
-    'app.js?v=40',
+    'app.js?v=41',
     'app-experience.js?v=3',
     'app-extended.js?v=7',
     'europass-studio.js?v=1',
@@ -31,7 +31,7 @@
     'pg-steps.js?v=2',
     'pg-studio.js?v=5',
     'pg-apply.js?v=3',
-    'pg-select.js?v=2','pg-assistant.js?v=4','pg-cv.js?v=9','pg-stage.js?v=2'
+    'pg-select.js?v=2','pg-assistant.js?v=4','pg-cv.js?v=10','pg-stage.js?v=2'
   ];
   // download in parallel, execute in order (async=false keeps dependency order)
   await Promise.all(scripts.map((src) => new Promise((resolve, reject) => {
@@ -46,7 +46,7 @@
   try {
     const stamp = document.createElement('div');
     stamp.className = 'pg-build-stamp';
-    stamp.innerHTML = '<span>إصدار الموقع: 2026-12-22 · 34</span> <a href="?refresh=' + Date.now() + '">تحديث النسخة</a>';
+    stamp.innerHTML = '<span>إصدار الموقع: 2026-12-22 · 35</span> <a href="?refresh=' + Date.now() + '">تحديث النسخة</a>';
     stamp.style.cssText = 'text-align:center;font:11px/1.6 system-ui,sans-serif;color:#94a3b8;padding:14px 10px 90px';
     stamp.querySelector('a').style.cssText = 'color:#D97706;font-weight:700;margin-inline-start:8px';
     (document.querySelector('main.main') || document.body).appendChild(stamp);

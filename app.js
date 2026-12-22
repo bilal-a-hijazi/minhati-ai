@@ -2230,7 +2230,7 @@ async function generateLetterInSelectedLanguage(prompt, language) {
   return result;
 }
 function splitReviewText(value) {
-  const text = String(value || ''), m = text.match(/(?:^|\n)\s*REVIEW_NOTES\s*:?\s*([\s\S]*)$/i);
+  const text = String(value || ''), m = text.match(/(?:^|\n)\s*(?:#{1,6}\s*)?\**\s*REVIEW_NOTES\s*\**\s*:?\s*([\s\S]*)$/i);
   return m ? { document: text.slice(0, m.index).trim(), notes: (m[1] || '').trim() } : { document: text.trim(), notes: '' };
 }
 async function auditGeneratedDocument(kind, language, sourceFacts, draft) {

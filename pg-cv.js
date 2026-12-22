@@ -285,7 +285,7 @@
   function build(text) {
     var blocks = String(text).replace(/\r/g, '').replace(/```[a-z]*/gi, '').split(/\n\s*\n/).map(function (b) { return b.split('\n').map(strip).filter(Boolean); }).filter(function (b) { return b.length; });
     var html = '', i = 0, head = blocks[0];
-    if (head && !SAL.test(head[0]) && !SUBJ.test(head[0]) && head.length <= 6 && head.join(' ').length < 400) {
+    if (head && !SAL.test(head[0]) && !SUBJ.test(head[0]) && !(head.length === 1 && DATE.test(head[0])) && head.length <= 6 && head.join(' ').length < 400) {
       var contact = head.slice(1).filter(function (l) { return !DATE.test(l); });
       var dateLine = head.slice(1).filter(function (l) { return DATE.test(l); })[0];
       html += '<header class="lt-head"><h1>' + e(head[0]) + '</h1>' + (contact.length ? '<div class="lt-contact">' + contact.map(function (l) { return '<span>' + e(l) + '</span>'; }).join('') + '</div>' : '') + '</header>';
@@ -316,23 +316,29 @@
   }
   function css(cfg, rtl, accent) {
     var serif = /Times|Georgia/i.test(cfg.font);
-    return '@page{size:A4 portrait;margin:22mm 22mm 20mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    return '@page{size:A4 portrait;margin:' + (cfg.tight ? '16mm 20mm 14mm' : '22mm 22mm 20mm') + '}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
       'html,body{margin:0;padding:0;background:#fff}body{font-family:"' + cfg.font + '",' + (serif ? 'Georgia,serif' : '"Segoe UI",Tahoma,sans-serif') + ';color:#1a2230;font-size:' + cfg.size + ';line-height:1.52;direction:' + (rtl ? 'rtl' : 'ltr') + ';text-align:' + (rtl ? 'right' : 'left') + '}' +
       '.lt-head{padding:0 0 9pt;margin:0 0 14pt;border-bottom:2.2pt solid ' + accent + '}.lt-head h1{margin:0 0 3pt;font-size:' + cfg.header + ';line-height:1.2;color:#0f172a;letter-spacing:.2pt}' +
       '.lt-contact{display:flex;flex-wrap:wrap;gap:1pt 12pt;font-size:9.3pt;color:#475569}' +
       '.lt-date{margin:0 0 12pt;color:#475569;text-align:' + (rtl ? 'left' : 'right') + ';font-size:10pt}' +
       '.lt-subject{margin:0 0 12pt;font-weight:700;color:#0f172a;padding:5pt 9pt;border-' + (rtl ? 'right' : 'left') + ':3pt solid ' + accent + ';background:#f4f6fa}' +
       '.lt-sal{margin:0 0 10pt;font-weight:600}' +
-      '.lt-body{margin:0 0 9pt;text-align:justify;text-justify:inter-word;hyphens:manual;orphans:3;widows:3;overflow-wrap:anywhere}' +
-      '.lt-close{margin-top:14pt;break-inside:avoid;page-break-inside:avoid}.lt-close p{margin:0 0 20pt}.lt-close2{margin-top:0}.lt-sign{display:flex;flex-direction:column;gap:1pt}.lt-sign strong{font-size:11pt;color:#0f172a}.lt-sign span{font-size:9.5pt;color:#475569}' +
+      '.lt-body{margin:0 0 ' + (cfg.tight ? '6.5pt' : '9pt') + ';text-align:justify;text-justify:inter-word;hyphens:manual;orphans:3;widows:3;overflow-wrap:anywhere}' +
+      '.lt-body:has(+ .lt-close){break-after:avoid;page-break-after:avoid}.lt-close{margin-top:12pt;break-inside:avoid;page-break-inside:avoid}.lt-close p{margin:0 0 14pt}.lt-close2{margin-top:0}.lt-sign{display:flex;flex-direction:column;gap:1pt}.lt-sign strong{font-size:11pt;color:#0f172a}.lt-sign span{font-size:9.5pt;color:#475569}' +
       '@media screen{body{background:#eef2f7;padding:20px}.lt-page{max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:22mm;box-shadow:0 5px 28px rgba(15,23,42,.14)}}';
   }
   function printLetterPro(outputId, fileTitle, languageId) {
     var el = document.getElementById(outputId), text = (el && el.value || '').trim();
     if (!text) { if (typeof toast === 'function') toast('أنشئ الرسالة أولاً'); return; }
     var lang = (document.getElementById(languageId) || {}).value || 'en', rtl = lang === 'ar' || /[\u0600-\u06FF]/.test(text);
+    // never print reviewer notes; fill empty date placeholders with today's date
+    text = text.replace(/\n\s*(?:#{1,6}\s*)?\**\s*REVIEW_NOTES[\s\S]*$/i, '').replace(/\n\s*(?:#{1,6}\s*)?\**\s*FINAL_DOCUMENT\s*\**\s*:?\s*/i, '\n').trim();
+    var today = new Date().toLocaleDateString(rtl ? 'ar' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    text = text.replace(/^\s*\[?\s*(?:date|التاريخ)\s*\]?\s*$/gim, today);
+    var words = text.split(/\s+/).length;
     var cfg = typeof letterTypeConfig === 'function' ? letterTypeConfig(outputId === 'recOutput' ? 'rec' : 'mot') : { font: 'Arial', size: '11pt', header: '16pt' };
     var accent = outputId === 'recOutput' ? '#0e4194' : '#b45309';
+    if (words > 430) { cfg = { font: cfg.font, size: words > 520 ? '10pt' : '10.5pt', header: cfg.header, line: 1.4, tight: true }; }
     var w = window.open('', '_blank');
     if (!w) { if (typeof toast === 'function') toast('اسمح بالنوافذ المنبثقة للطباعة وحفظ PDF.'); return; }
     w.document.open();
