@@ -39,21 +39,21 @@
 <div class="cv-mode-panel active" id="recPanelStructured">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-layers"></use></svg><span>بيانات رسالة التوصية المنظمة</span></div>
   <div class="row">
-    <div><label>اسم الطالب / المتقدم *</label><input id="recApplicant" placeholder="الاسم الكامل"/></div>
-    <div><label>اسم كاتب التوصية *</label><input id="recWriter" placeholder="اسم الأستاذ أو المدير"/></div>
+    <div><label for="recApplicant">اسم الطالب / المتقدم *</label><input id="recApplicant" placeholder="الاسم الكامل"/></div>
+    <div><label for="recWriter">اسم كاتب التوصية *</label><input id="recWriter" placeholder="اسم الأستاذ أو المدير"/></div>
   </div>
   <div class="row">
-    <div><label>المسمى الوظيفي والتخصص</label><input id="recWriterTitle" placeholder="مثال: مدرس رياضيات / مدير قسم"/></div>
-    <div><label>المؤسسة</label><input id="recInstitution" placeholder="اسم المدرسة أو الجامعة أو جهة العمل"/></div>
+    <div><label for="recWriterTitle">المسمى الوظيفي والتخصص</label><input id="recWriterTitle" placeholder="مثال: مدرس رياضيات / مدير قسم"/></div>
+    <div><label for="recInstitution">المؤسسة</label><input id="recInstitution" placeholder="اسم المدرسة أو الجامعة أو جهة العمل"/></div>
   </div>
   <div class="row">
-    <div><label>طبيعة العلاقة</label><input id="recRelationship" placeholder="مثال: درست لديه مادة الرياضيات"/></div>
-    <div><label>مدة المعرفة</label><input id="recDuration" placeholder="مثال: عام دراسي واحد"/></div>
+    <div><label for="recRelationship">طبيعة العلاقة</label><input id="recRelationship" placeholder="مثال: درست لديه مادة الرياضيات"/></div>
+    <div><label for="recDuration">مدة المعرفة</label><input id="recDuration" placeholder="مثال: عام دراسي واحد"/></div>
   </div>
-  <label>البريد الرسمي ورقم الهاتف / LinkedIn للموصي</label>
+  <label for="recWriterContact">البريد الرسمي ورقم الهاتف / LinkedIn للموصي</label>
   <input id="recWriterContact" placeholder="البريد الرسمي | الهاتف | LinkedIn"/>
   <div id="recApplicantRoleWrap" class="cv-field-block is-hidden">
-    <label>المسمى السابق للمتقدم / فترة العمل (للتوصية المهنية)</label>
+    <label for="recApplicantRole">المسمى السابق للمتقدم / فترة العمل (للتوصية المهنية)</label>
     <input id="recApplicantRole" placeholder="المسمى الوظيفي وتواريخ العمل"/>
   </div>
   <label id="recEvidenceLabel">السجل الأكاديمي / المهني والتفاصيل الخاصة بالنوع</label>
@@ -87,8 +87,8 @@
     </button>
   </div>
   <div class="row">
-    <div><label>لغة الرسالة</label><select id="recLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
-    <div><label>ملاحظات خاصة بالتوصية (اختياري)</label><input id="recNotes" placeholder="نبرة محددة أو نقاط تريد التأكيد عليها"/></div>
+    <div><label for="recLanguage">لغة الرسالة</label><select id="recLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
+    <div><label for="recNotes">ملاحظات خاصة بالتوصية (اختياري)</label><input id="recNotes" placeholder="نبرة محددة أو نقاط تريد التأكيد عليها"/></div>
   </div>
   <label for="recExtraInfo">شروط خاصة أو بيانات اختيارية إضافية (اختياري)</label>
   <textarea id="recExtraInfo" placeholder="أضف أي شروط خاصة، معلومات إضافية، أو تفاصيل اختيارية تريد تضمينها في رسالة التوصية..." rows="2"></textarea>
@@ -98,10 +98,10 @@
       <select id="recOppImport" onchange="importTrackedOppToStudio('rec', this.value)"><option value="">— اختر فرصة لتعبئة الحقول تلقائياً —</option></select>
     </div>
     <div class="row">
-      <div><label>البرنامج أو المنحة أو الوظيفة المستهدفة</label><input id="recTarget" placeholder="اسم البرنامج والتخصص أو الوظيفة إن عُرف"/></div>
-      <div><label>رابط الإعلان الرسمي (اختياري)</label><input id="recOfficialUrl" placeholder="https://..."/></div>
+      <div><label for="recTarget">البرنامج أو المنحة أو الوظيفة المستهدفة</label><input id="recTarget" placeholder="اسم البرنامج والتخصص أو الوظيفة إن عُرف"/></div>
+      <div><label for="recOfficialUrl">رابط الإعلان الرسمي (اختياري)</label><input id="recOfficialUrl" placeholder="https://..."/></div>
     </div>
-    <label>شروط التوصية أو متطلبات الجهة من المصدر الرسمي (اختياري)</label>
+    <label for="recRequirements">شروط التوصية أو متطلبات الجهة من المصدر الرسمي (اختياري)</label>
     <textarea id="recRequirements" placeholder="الصق هنا أي أسئلة أو معايير تطلبها الجهة في خطاب التوصية..." rows="3"></textarea>
   </div>
   <div class="notice info" id="recTypeGuide" style="margin-top:10px;margin-bottom:0">بكالوريوس / منح: 350–450 كلمة · صفحة واحدة. ركّز على الاستعداد الأكاديمي والشخصية والمبادرة مع مثال محدد.</div>

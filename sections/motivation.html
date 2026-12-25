@@ -36,9 +36,9 @@
 
 <div class="cv-mode-panel" id="motPanelUpload">
   <div class="cv-subblock-title"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-file-text"></use></svg><span>رفع أو لصق رسالتك الحالية للتطوير والتصحيح</span></div>
-  <label>ارفع مسودتك أو رسالتك السابقة (PDF / DOCX / TXT)</label><input accept=".pdf,.docx,.txt" id="motFile" type="file"/>
+  <label for="motFile">ارفع مسودتك أو رسالتك السابقة (PDF / DOCX / TXT)</label><input accept=".pdf,.docx,.txt" id="motFile" type="file"/>
 <div class="hint" id="motFileStatus">يمكنك أيضاً كتابة معلوماتك مباشرة في المربع أدناه.</div>
-<label>معلوماتك ومسودتك الأساسية</label><textarea id="motSource" placeholder="اكتب دوافعك وخلفيتك وأهدافك، أو الصق مسودتك السابقة..." rows="8"></textarea>
+<label for="motSource">معلوماتك ومسودتك الأساسية</label><textarea id="motSource" placeholder="اكتب دوافعك وخلفيتك وأهدافك، أو الصق مسودتك السابقة..." rows="8"></textarea>
 </div>
 
 <div class="cv-scope-box">
@@ -55,8 +55,8 @@
     </button>
   </div>
   <div class="row">
-    <div><label>لغة الرسالة</label><select id="motLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
-    <div><label>ملاحظات خاصة بالطلب (اختياري)</label><input id="motNotes" placeholder="نقاط تريد إبرازها"/></div>
+    <div><label for="motLanguage">لغة الرسالة</label><select id="motLanguage"><option value="en">English</option><option value="ar">العربية</option></select></div>
+    <div><label for="motNotes">ملاحظات خاصة بالطلب (اختياري)</label><input id="motNotes" placeholder="نقاط تريد إبرازها"/></div>
   </div>
   <label for="motExtraInfo">شروط خاصة أو بيانات اختيارية إضافية (اختياري)</label>
   <textarea id="motExtraInfo" placeholder="أضف أي شروط خاصة، تعليمات كتابة، أو بيانات اختيارية أخرى تريد تضمينها في الرسالة..." rows="2"></textarea>
@@ -67,13 +67,13 @@
     </div>
     <div class="row">
       <div><label id="motTargetLabel">اسم المنحة أو البرنامج *</label><input id="motScholarship" placeholder="اسم المنحة أو برنامج البكالوريوس"/></div>
-      <div><label>الجامعة / التخصص (إن عُرف)</label><input id="motUniversity" placeholder="اسم الجامعة والتخصص"/></div>
+      <div><label for="motUniversity">الجامعة / التخصص (إن عُرف)</label><input id="motUniversity" placeholder="اسم الجامعة والتخصص"/></div>
     </div>
     <div class="row">
-      <div><label>الدولة</label><input id="motCountry" placeholder="مثال: تركيا"/></div>
-      <div><label>رابط الإعلان الرسمي (إن وجد)</label><input id="motOfficialUrl" placeholder="https://..."/></div>
+      <div><label for="motCountry">الدولة</label><input id="motCountry" placeholder="مثال: تركيا"/></div>
+      <div><label for="motOfficialUrl">رابط الإعلان الرسمي (إن وجد)</label><input id="motOfficialUrl" placeholder="https://..."/></div>
     </div>
-    <label>شروط المنحة / البرنامج / الوظيفة من المصدر الرسمي</label>
+    <label for="motRequirements">شروط المنحة / البرنامج / الوظيفة من المصدر الرسمي</label>
     <textarea id="motRequirements" placeholder="الصق شروط القبول أو وصف البرنامج أو الوظيفة..." rows="4"></textarea>
   </div>
 </div>

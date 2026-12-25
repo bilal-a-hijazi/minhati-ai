@@ -603,15 +603,6 @@ async function translateSubtreeLive(root, sessionToken) {
   }
 }
 
-function translateSubtree(root, toEn) {
-  if (!root) return;
-  if (!toEn) {
-    i18nApplying = true;
-    try { restoreArabicDom(root); } finally { i18nApplying = false; }
-    return;
-  }
-  translateSubtreeLive(root, trSessionId);
-}
 
 function rerenderAllDynamicWidgets() {
   const safeCall = fn => { try { if (typeof fn === 'function') fn(); } catch (err) { console.debug('[Minhati]', err); } };
