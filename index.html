@@ -308,7 +308,7 @@
 <div class="bubble ai">أهلاً! أنا مساعد منحتي. أستطيع مساعدتك في تنظيم البحث وتحليل شروط الفرص، وسأوضح دائماً ما هو مؤكد وما يحتاج تحققاً.</div>
 </div>
 <div class="chatbar">
-<input id="chatInput" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing){event.preventDefault();sendChat()}" placeholder="اكتب سؤالك..."/>
+<input aria-label="سؤالك للمساعد" id="chatInput" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing){event.preventDefault();sendChat()}" placeholder="اكتب سؤالك..."/>
 <button class="primary" id="chatSend" data-click="sendChat">إرسال</button>
 </div>
 <div aria-live="polite" class="hint" id="chatStatus">إجابات المساعد لا تمثل قرار قبول رسمي.</div>
@@ -346,7 +346,7 @@
 <div class="card">
 <div class="section-kicker">02 / هيكل العرض</div>
 <div class="result-head"><h2>المخطط وملاحظات المتحدث</h2><button class="light" data-click="copyOutput" data-args="[&quot;presOutput&quot;]">نسخ المخطط</button></div>
-<div aria-live="polite" class="ai-output-preview" id="presOutputPreview"><div class="empty">سيظهر مخطط العرض هنا بتنسيق واضح بعد إنشائه.</div></div><details class="ai-raw-source"><summary>عرض النص الخام للتحرير والنسخ</summary><textarea id="presOutput" placeholder="سيظهر هنا تسلسل الشرائح، العناوين، النص المختصر، وملاحظات المتحدث..." rows="18"></textarea></details>
+<div aria-live="polite" class="ai-output-preview" id="presOutputPreview"><div class="empty">سيظهر مخطط العرض هنا بتنسيق واضح بعد إنشائه.</div></div><details class="ai-raw-source"><summary>عرض النص الخام للتحرير والنسخ</summary><textarea aria-label="تسلسل الشرائح" id="presOutput" placeholder="سيظهر هنا تسلسل الشرائح، العناوين، النص المختصر، وملاحظات المتحدث..." rows="18"></textarea></details>
 <div class="toolbar">
 <button class="light" data-click="saveToolOutput" data-args="[&quot;presentation&quot;, &quot;presOutput&quot;]">حفظ المخطط</button>
 <button class="primary" data-click="exportTextPDF" data-args="[&quot;presOutput&quot;, &quot;مخطط العرض التقديمي&quot;, &quot;منحتي AI · تخطيط العرض وملاحظات المتحدث&quot;]">تصدير المخطط PDF</button>
@@ -412,7 +412,7 @@
 </div>
 <div id="docs"></div>
 <div class="docs-add-bar">
-  <input id="customDocInput" type="text" placeholder="أضف مستنداً خاصاً بك (مثال: شهادة ميلاد، كشف حساب، شهادة خبرة)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomDoc()}"/>
+  <input aria-label="اسم المستند الخاص" id="customDocInput" type="text" placeholder="أضف مستنداً خاصاً بك (مثال: شهادة ميلاد، كشف حساب، شهادة خبرة)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomDoc()}"/>
   <button type="button" class="primary" data-click="addCustomDoc"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-plus"></use></svg><span>إضافة مستند</span></button>
 </div>
 </div>
@@ -613,7 +613,7 @@
   <div class="cmdk-dialog">
     <div class="cmdk-input-row">
       <svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg>
-      <input id="cmdkInput" type="text" autocomplete="off" placeholder="ابحث عن أداة أو فرصة محفوظة... (مثال: سيرة، مقابلة، منحة)" oninput="renderCommandPaletteList(this.value)"/>
+      <input aria-label="ابحث عن أداة أو فرصة" id="cmdkInput" type="text" autocomplete="off" placeholder="ابحث عن أداة أو فرصة محفوظة... (مثال: سيرة، مقابلة، منحة)" oninput="renderCommandPaletteList(this.value)"/>
       <button type="button" class="cmdk-esc" data-click="closeCommandPalette">ESC</button>
     </div>
     <div class="cmdk-list" id="cmdkList"></div>
@@ -624,7 +624,7 @@
 <h3 id="modalTitle">تأكيد</h3>
 <p id="modalMessage"></p>
 <div id="modalInputWrap" style="display:none">
-<input autocomplete="current-password" id="modalInput" placeholder="أدخل كلمة المرور..." type="password"/>
+<input aria-label="إدخال" autocomplete="current-password" id="modalInput" placeholder="أدخل كلمة المرور..." type="password"/>
 </div>
 <div class="modal-actions">
 <button class="light" id="modalCancel" type="button">إلغاء</button>
@@ -677,7 +677,7 @@
   window.setTimeout(openWorkspace, 9000);
 })();
 </script>
-<script src="html-sections-loader.js?v=39"></script>
+<script src="html-sections-loader.js?v=40"></script>
 
 
 

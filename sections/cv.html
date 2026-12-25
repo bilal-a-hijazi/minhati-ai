@@ -25,7 +25,7 @@
       <span class="cv-template-choice-mark">EU</span><strong>مسار Europass الأوروبي</strong><small>أقسام أوروبية منظمة، التعليم والتدريب، اللغات وفق CEFR، والمهارات الرقمية.</small><span class="cv-template-card-meta">محرر Europass · تحليل EU · التصدير</span>
     </button>
   </div>
-  <select id="cvTemplate" hidden aria-hidden="true"><option value="standard">ATS</option><option value="europass">Europass</option></select>
+  <select aria-label="قالب السيرة الذاتية" id="cvTemplate" hidden aria-hidden="true"><option value="standard">ATS</option><option value="europass">Europass</option></select>
   <div class="notice info" id="cvTemplateGuide">اختر ATS أو Europass للمتابعة.</div>
 </div>
 
@@ -126,7 +126,7 @@
       <select id="cvOppImport" onchange="importTrackedOppToStudio('cv', this.value)"><option value="">— اختر فرصة لتعبئة الحقول تلقائياً —</option></select>
     </div>
     <div class="row">
-      <div><label id="cvScholarshipLabel">اسم منحة أو برنامج البكالوريوس *</label><input id="cvScholarship" placeholder="مثال: Türkiye Scholarships 2027"/></div>
+      <div><label id="cvScholarshipLabel">اسم منحة أو برنامج البكالوريوس *</label><input aria-label="المنحة المستهدفة" id="cvScholarship" placeholder="مثال: Türkiye Scholarships 2027"/></div>
       <div><label for="cvUniversity">الجامعة / التخصص (إن عُرف)</label><input id="cvUniversity" placeholder="اسم الجامعة والتخصص"/></div>
     </div>
     <div class="row">

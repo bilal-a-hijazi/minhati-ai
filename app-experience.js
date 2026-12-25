@@ -499,7 +499,7 @@ function collectDomTargets(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const p = node.parentElement;
-      if (!p || skipTags.has(p.tagName) || p.closest('#langToggle') || p.closest('#minhatiSplash')) return NodeFilter.FILTER_REJECT;
+      if (!p || skipTags.has(p.tagName) || p.closest('#langToggle') || p.closest('#minhatiSplash') || p.closest('.bubble.user')) return NodeFilter.FILTER_REJECT;
       const val = node.nodeValue;
       if (!val || !val.trim()) return NodeFilter.FILTER_SKIP;
       if (node._arOriginal !== undefined || /[\u0600-\u06FF]/.test(val)) return NodeFilter.FILTER_ACCEPT;

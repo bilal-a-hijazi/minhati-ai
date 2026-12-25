@@ -22,9 +22,9 @@
   const scripts = [
     'countries-data.js?v=1',
     'app.js?v=42',
-    'app-experience.js?v=4',
+    'app-experience.js?v=5',
     'app-extended.js?v=8',
-    'europass-studio.js?v=1',
+    'europass-studio.js?v=2',
     'startup-recovery.js?v=4',
     'pg-builder.js?v=3',
     'pipeline-board.js?v=1',
