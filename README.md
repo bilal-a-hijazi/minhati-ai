@@ -6,11 +6,13 @@
 
 منصة ثنائية اللغة (العربية والإنجليزية) تساعد الطلاب والباحثين عن الفرص على اكتشاف المنح، فهم شروطها، وتنظيم رحلة التقديم من مساحة عمل واحدة.
 
-[فتح المنصة](https://bilal-a-hijazi.github.io/) · [الإبلاغ عن مشكلة](https://github.com/bilal-a-hijazi/minhati-ai/issues) · [سجل التغييرات](https://github.com/bilal-a-hijazi/minhati-ai/commits/main)
+[فتح المنصة](https://bilal-a-hijazi.github.io/minhati-ai/) · [الإبلاغ عن مشكلة](https://github.com/bilal-a-hijazi/minhati-ai/issues) · [الخصوصية](https://bilal-a-hijazi.github.io/minhati-ai/privacy.html)
 
 [![Validation](https://github.com/bilal-a-hijazi/minhati-ai/actions/workflows/validate-js.yml/badge.svg?branch=main)](https://github.com/bilal-a-hijazi/minhati-ai/actions/workflows/validate-js.yml)
 
 </div>
+
+![منحتي AI](og-cover.png)
 
 ---
 
@@ -20,6 +22,12 @@
 
 Minhati AI is a bilingual scholarship and opportunity workspace. It brings opportunity discovery, eligibility support, application-document tools, and an AI assistant together in one web application.
 
+## لقطات | Screenshots
+
+| سطح المكتب · Desktop | الهاتف · Mobile |
+| --- | --- |
+| <img src="docs/desktop.png" width="600" alt="لوحة التحكم على سطح المكتب"> | <img src="docs/mobile.png" width="220" alt="لوحة التحكم على الهاتف"> |
+
 ## المزايا الرئيسية | Core Features
 
 - **اكتشاف الفرص:** البحث عن المنح والفرص الأكاديمية والمهنية.
@@ -27,7 +35,7 @@ Minhati AI is a bilingual scholarship and opportunity workspace. It brings oppor
 - **مساحة المستندات:** أدوات مساعدة للسيرة الذاتية ورسائل الدافع والتوصية.
 - **مركز الجودة:** أدوات مراجعة وتحسين مستندات التقديم.
 - **المساعد الذكي:** مساعدة تفاعلية في فهم الفرص وتجهيز الطلبات.
-- **واجهة ثنائية اللغة:** العربية والإنجليزية مع دعم RTL وLTR.
+- **واجهة ثنائية اللغة:** العربية أصلية، والإنجليزية بترجمة آلية مباشرة، مع دعم RTL وLTR.
 - **تصميم متجاوب:** تجربة مهيأة للهاتف وسطح المكتب.
 
 > ملاحظة: نتائج البحث وتحليل الأهلية أدوات مساعدة وليست ضماناً للقبول أو بديلاً عن مراجعة شروط الجهة المانحة ومصدر الإعلان الأصلي.
@@ -39,7 +47,7 @@ Minhati AI is a bilingual scholarship and opportunity workspace. It brings oppor
 - HTML5 للأقسام والواجهات.
 - CSS للأنماط والتصميم المتجاوب.
 - JavaScript لوظائف التطبيق.
-- Cloudflare Worker لواجهات API الخلفية.
+- Cloudflare Worker لواجهات API الخلفية (كوده غير موجود في هذا المستودع).
 - GitHub Pages لاستضافة الواجهة.
 - GitHub Actions لفحوصات التحقق والاختبارات.
 
@@ -53,6 +61,10 @@ Minhati AI is a bilingual scholarship and opportunity workspace. It brings oppor
 ├── countries-data.js         # بيانات الدول والجنسيات
 ├── intro.js                  # شاشة الافتتاح
 ├── app.js
+├── pg-*.js / pg-*.css       # طبقات تحسين الواجهة والاستوديوهات
+├── pipeline-board.js        # لوحة متابعة الفرص
+├── privacy.html             # سياسة الخصوصية
+├── og-cover.png             # صورة المشاركة
 ├── app-experience.js
 ├── app-extended.js
 ├── europass-studio.js
@@ -98,10 +110,15 @@ Minhati AI is a bilingual scholarship and opportunity workspace. It brings oppor
 
 يتم تشغيلها عند الدفع إلى `main` وعند فتح Pull Request. راجع تبويب **Actions** لمعرفة نتيجة آخر تشغيل.
 
+## المطوّر | Author
+
+**بلال أيمن حجازي** · [LinkedIn](https://www.linkedin.com/in/bilal-a-hijazi) · [Portfolio](https://bilal-a-hijazi.github.io/bilal-portfolio/)
+
 ## الأمان والخصوصية | Security
 
 - لا تضع مفاتيح API أو كلمات المرور أو الرموز السرية داخل ملفات الواجهة أو المستودع.
 - تحفظ أسرار الخدمات الخلفية في إعدادات البيئة الآمنة لدى مزود الخدمة.
+- ماذا يُرسل إلى الخدمات الخارجية: [سياسة الخصوصية](privacy.html).
 - راجع [سياسة الإبلاغ عن الثغرات](SECURITY.md) قبل مشاركة تفاصيل مشكلة أمنية.
 
 ## المساهمة | Contributing

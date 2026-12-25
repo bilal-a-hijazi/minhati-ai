@@ -1678,10 +1678,6 @@ function runSearch() {
   return runSearchMode(activeSearchMode);
 }
 
-function quickSearch() {
-  setSearchMode('profile');
-  return runSearchMode('profile');
-}
 
 /* ---------- Opportunity Tracker + Cross-Studio Links ---------- */
 const OPP_STAGES = ['Found', 'Verified', 'In Progress', 'Waiting for Others', 'Submitted', 'Result Out'];
@@ -1860,14 +1856,6 @@ function createCVForOpportunity(id) {
   $('cvRequirements').value = oppSummaryText(o);
   showPage('cv');
   toast('تم تجهيز استوديو السيرة الذاتية لهذه الفرصة');
-}
-function prepInterviewForOpportunity(id) {
-  const o = getOpportunities().find(x => x.id === id); if (!o) return;
-  $('intType').value = o.kind === 'job' ? 'job' : o.kind === 'internship' ? 'internship' : 'scholarship';
-  $('intTarget').value = [o.name, o.provider].filter(Boolean).join(' — ');
-  $('intDescription').value = oppSummaryText(o);
-  showPage('interview');
-  toast('تم نقل الفرصة إلى مختبر المقابلات');
 }
 
 function taskMarkup(items, id, kind) {
@@ -4571,10 +4559,8 @@ function commandRenderProgress(){
   el.innerHTML=`<p>إنجاز المهام: <b>${done}/${tasks.length}</b></p><div class="progress-track"><div style="width:${tasks.length?done/tasks.length*100:0}%"></div></div><h4>أقرب المواعيد المسجلة</h4>${soon.length?`<ul>${soon.map(o=>`<li><span>${cmdEsc(o.name)}</span><span class="deadline-date-pill">${cmdEsc(o.deadline)}</span></li>`).join('')}</ul>`:'<p class="muted">لا توجد مواعيد مستقبلية مسجلة.</p>'}`;
 }
 function commandExportCalendar(){const a=getOpportunities().filter(o=>o.deadline);if(!a.length){toast('لا توجد مواعيد محفوظة لتصديرها');return;}const fmt=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Minhati AI//Scholarship Calendar//AR'];a.forEach(o=>{const dt=fmt(o.deadline+'T'+(o.deadlineTime||'23:59')+':00');lines.push('BEGIN:VEVENT','UID:'+String(o.id).replace(/[^a-zA-Z0-9_-]/g,'')+'@minhati-ai','DTSTAMP:'+fmt(new Date().toISOString()),'DTSTART:'+dt,'SUMMARY:'+String('موعد نهائي: '+o.name).replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n'),'DESCRIPTION:'+String(o.provider||'موعد تقديم من منحتي AI').replace(/[\\,;]/g,'\\$&'),'END:VEVENT')});lines.push('END:VCALENDAR');const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='Minhati-AI-Deadlines.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function commandSaveNote(){const value=$('cmdCommunityNote').value.trim();if(!value)return;const a=cmdStore(CMD_NOTE_KEY);a.unshift({id:'note_'+Date.now(),value,at:new Date().toISOString()});try{put(CMD_NOTE_KEY,a);$('cmdCommunityNote').value='';commandRenderNotes();toast('تم حفظ الملاحظة')}catch(e){toast(e.message)}}
 function commandRenderNotes(){const el=$('cmdCommunityList');if(!el)return;const a=cmdStore(CMD_NOTE_KEY);el.innerHTML=a.length?a.slice(0,20).map(n=>`<div class="source"><span>${cmdEsc(n.value)}</span><button class="danger-btn" onclick="commandDeleteNote(${jsArg(n.id)})">حذف</button></div>`).join(''):'<div class="empty">لا توجد ملاحظات محفوظة.</div>'}
 function commandDeleteNote(id){try{put(CMD_NOTE_KEY,cmdStore(CMD_NOTE_KEY).filter(n=>n.id!==id));commandRenderNotes()}catch(e){toast(e.message)}}
-async function commandEnableNotifications(){if(!('Notification'in window)){$('cmdNotifyStatus').textContent='هذا المتصفح لا يدعم إشعارات الويب.';return;}try{const p=await Notification.requestPermission();$('cmdNotifyStatus').textContent=p==='granted'?'تم السماح بالإشعارات أثناء عمل الصفحة.':'لم يتم منح إذن الإشعارات.';if(p==='granted')new Notification('منحتي AI',{body:'تم تفعيل إذن الإشعارات. تذكيرات الخلفية تحتاج إعداداً إضافياً.'});}catch(e){$('cmdNotifyStatus').textContent='تعذر طلب الإذن: '+e.message}}
 
 
 /* ---------- Professional Email Studio ---------- */

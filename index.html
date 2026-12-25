@@ -19,14 +19,16 @@
 <meta property="og:locale" content="ar_AR"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='100%25' stop-color='%231E1B4B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 13l4.6 13.4L50 31l-13.4 4.6L32 49l-4.6-13.4L14 31l13.4-4.6z' fill='%23F59E0B'/%3E%3Ccircle cx='48' cy='16' r='3' fill='%2310B981'/%3E%3C/svg%3E"/>
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='100%25' stop-color='%231E1B4B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 13l4.6 13.4L50 31l-13.4 4.6L32 49l-4.6-13.4L14 31l13.4-4.6z' fill='%23F59E0B'/%3E%3Ccircle cx='48' cy='16' r='3' fill='%2310B981'/%3E%3C/svg%3E"/>
+<link rel="canonical" href="https://bilal-a-hijazi.github.io/minhati-ai/"/>
+<meta property="og:url" content="https://bilal-a-hijazi.github.io/minhati-ai/"/>
 <meta property="og:site_name" content="منحتي AI"/>
-<meta property="og:image" content="https://bilal-a-hijazi.github.io/og-cover.png"/>
+<meta property="og:image" content="https://bilal-a-hijazi.github.io/minhati-ai/og-cover.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="منحتي AI | المنح الدراسية والفرص المهنية"/>
 <meta name="twitter:description" content="ابحث عن منح البكالوريوس والماجستير، ونظّم فرص التوظيف، وحلّل الأهلية، وأعد مستنداتك الأكاديمية والمهنية في منصة واحدة."/>
-<meta name="twitter:image" content="https://bilal-a-hijazi.github.io/og-cover.png"/>
+<meta name="twitter:image" content="https://bilal-a-hijazi.github.io/minhati-ai/og-cover.png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -287,7 +289,7 @@
 <p class="muted">الصق نص الإعلان أو الشروط الرسمية لمقارنته بدقة مع ملفك الأكاديمي المسجل.</p>
 <div id="analysisProfileGate" class="notice warning" style="display:none;margin-top:10px"></div>
 <label for="scholarshipUrl">رابط الإعلان الرسمي (اختياري)</label><input id="scholarshipUrl" type="url" inputmode="url" placeholder="https://..." aria-describedby="scholarshipUrlHint"/><div class="hint" id="scholarshipUrlHint">عند الضغط على «حلّل مقابل ملفي»، سيحاول النظام فتح الرابط واستخراج نص الإعلان تلقائياً ثم دمجه مع الشروط التي أدخلتها.</div>
-<label>نص شروط المنحة أو الإعلان</label><textarea id="scholarshipInput" placeholder="الصق هنا شروط الجنسية، المرحلة، التخصص، المعدل، اللغة، التمويل والمواعيد..." rows="7"></textarea>
+<label for="scholarshipInput">نص شروط المنحة أو الإعلان</label><textarea id="scholarshipInput" placeholder="الصق هنا شروط الجنسية، المرحلة، التخصص، المعدل، اللغة، التمويل والمواعيد..." rows="7"></textarea>
 <div class="toolbar"><button class="primary" data-click="analyzeScholarship">حلّل مقابل ملفي</button></div>
 <div id="analysisResult" style="margin-top:14px"><div class="empty">سيظهر تقييم كل شرط والنواقص والأسئلة المطلوب توجيهها للجهة.</div></div>
 </div>
@@ -306,7 +308,7 @@
 <div class="bubble ai">أهلاً! أنا مساعد منحتي. أستطيع مساعدتك في تنظيم البحث وتحليل شروط الفرص، وسأوضح دائماً ما هو مؤكد وما يحتاج تحققاً.</div>
 </div>
 <div class="chatbar">
-<input id="chatInput" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing){event.preventDefault();sendChat()}" placeholder="اكتب سؤالك..."/>
+<input aria-label="سؤالك للمساعد" id="chatInput" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing){event.preventDefault();sendChat()}" placeholder="اكتب سؤالك..."/>
 <button class="primary" id="chatSend" data-click="sendChat">إرسال</button>
 </div>
 <div aria-live="polite" class="hint" id="chatStatus">إجابات المساعد لا تمثل قرار قبول رسمي.</div>
@@ -344,7 +346,7 @@
 <div class="card">
 <div class="section-kicker">02 / هيكل العرض</div>
 <div class="result-head"><h2>المخطط وملاحظات المتحدث</h2><button class="light" data-click="copyOutput" data-args="[&quot;presOutput&quot;]">نسخ المخطط</button></div>
-<div aria-live="polite" class="ai-output-preview" id="presOutputPreview"><div class="empty">سيظهر مخطط العرض هنا بتنسيق واضح بعد إنشائه.</div></div><details class="ai-raw-source"><summary>عرض النص الخام للتحرير والنسخ</summary><textarea id="presOutput" placeholder="سيظهر هنا تسلسل الشرائح، العناوين، النص المختصر، وملاحظات المتحدث..." rows="18"></textarea></details>
+<div aria-live="polite" class="ai-output-preview" id="presOutputPreview"><div class="empty">سيظهر مخطط العرض هنا بتنسيق واضح بعد إنشائه.</div></div><details class="ai-raw-source"><summary>عرض النص الخام للتحرير والنسخ</summary><textarea aria-label="تسلسل الشرائح" id="presOutput" placeholder="سيظهر هنا تسلسل الشرائح، العناوين، النص المختصر، وملاحظات المتحدث..." rows="18"></textarea></details>
 <div class="toolbar">
 <button class="light" data-click="saveToolOutput" data-args="[&quot;presentation&quot;, &quot;presOutput&quot;]">حفظ المخطط</button>
 <button class="primary" data-click="exportTextPDF" data-args="[&quot;presOutput&quot;, &quot;مخطط العرض التقديمي&quot;, &quot;منحتي AI · تخطيط العرض وملاحظات المتحدث&quot;]">تصدير المخطط PDF</button>
@@ -410,7 +412,7 @@
 </div>
 <div id="docs"></div>
 <div class="docs-add-bar">
-  <input id="customDocInput" type="text" placeholder="أضف مستنداً خاصاً بك (مثال: شهادة ميلاد، كشف حساب، شهادة خبرة)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomDoc()}"/>
+  <input aria-label="اسم المستند الخاص" id="customDocInput" type="text" placeholder="أضف مستنداً خاصاً بك (مثال: شهادة ميلاد، كشف حساب، شهادة خبرة)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomDoc()}"/>
   <button type="button" class="primary" data-click="addCustomDoc"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-plus"></use></svg><span>إضافة مستند</span></button>
 </div>
 </div>
@@ -422,8 +424,8 @@
 <h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-globe"></use></svg>إدارة مصادر المنح</h2>
 <p class="muted">أضف مواقع الجامعات والجهات المانحة لتقييد نتائج البحث العالمي بنطاقاتها عند الحاجة.</p>
 <div class="row">
-<div><label>اسم المصدر</label><input id="sourceName" placeholder="مثلاً: DAAD"/></div>
-<div><label>رابط الموقع</label><input id="sourceUrl" placeholder="https://www.example.org"/></div>
+<div><label for="sourceName">اسم المصدر</label><input id="sourceName" placeholder="مثلاً: DAAD"/></div>
+<div><label for="sourceUrl">رابط الموقع</label><input id="sourceUrl" placeholder="https://www.example.org"/></div>
 </div>
 <div class="toolbar">
 <button class="primary" data-click="addSource"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-plus"></use></svg>أضف المصدر</button>
@@ -457,7 +459,7 @@
 <div class="section-kicker">CLOUDFLARE WORKER INTEGRATION</div>
 <h2 class="title-with-icon"><svg aria-hidden="true" class="icon"><use href="#ico-settings"></use></svg>ربط المساعد بـ Cloudflare وGemini</h2>
 <div class="notice info"><b>حماية المفتاح:</b> مفتاح Gemini محفوظ داخل Cloudflare Worker ولا يظهر في ملف الموقع. يمكنك استخدام المساعد والبحث مباشرة دون كلمة مرور مشتركة. يخضع الاستخدام العام لحدود الحماية ومكافحة الإساءة على الخادم.</div>
-<label>رابط Cloudflare Worker</label>
+<label for="workerUrl">رابط Cloudflare Worker</label>
 <input id="workerUrl" placeholder="https://your-worker.workers.dev" value="https://minhati-ai-worker-v2.bilal00un.workers.dev"/>
 <div class="toolbar">
 <button class="primary" data-click="saveAISettings">حفظ رابط Worker</button>
@@ -529,6 +531,7 @@
           <span class="creator-arrow-pill" aria-hidden="true"><svg class="icon icon-sm"><use href="#ico-external"></use></svg></span>
         </a>
         <div class="footer-meta-group">
+          <a class="footer-badge" href="privacy.html">الخصوصية · Privacy</a>
           <span class="footer-badge"><svg aria-hidden="true" class="icon icon-sm"><use href="#ico-shield"></use></svg>حفظ محلي ومزامنة سحابية آمنة</span>
           <span class="footer-copy-pill"><span class="footer-copy-brand">منحتي <bdi dir="ltr">AI</bdi></span><span class="footer-copy-sep" aria-hidden="true">·</span><bdi dir="ltr">© 2026</bdi></span>
         </div>
@@ -610,7 +613,7 @@
   <div class="cmdk-dialog">
     <div class="cmdk-input-row">
       <svg aria-hidden="true" class="icon"><use href="#ico-search"></use></svg>
-      <input id="cmdkInput" type="text" autocomplete="off" placeholder="ابحث عن أداة أو فرصة محفوظة... (مثال: سيرة، مقابلة، منحة)" oninput="renderCommandPaletteList(this.value)"/>
+      <input aria-label="ابحث عن أداة أو فرصة" id="cmdkInput" type="text" autocomplete="off" placeholder="ابحث عن أداة أو فرصة محفوظة... (مثال: سيرة، مقابلة، منحة)" oninput="renderCommandPaletteList(this.value)"/>
       <button type="button" class="cmdk-esc" data-click="closeCommandPalette">ESC</button>
     </div>
     <div class="cmdk-list" id="cmdkList"></div>
@@ -621,7 +624,7 @@
 <h3 id="modalTitle">تأكيد</h3>
 <p id="modalMessage"></p>
 <div id="modalInputWrap" style="display:none">
-<input autocomplete="current-password" id="modalInput" placeholder="أدخل كلمة المرور..." type="password"/>
+<input aria-label="إدخال" autocomplete="current-password" id="modalInput" placeholder="أدخل كلمة المرور..." type="password"/>
 </div>
 <div class="modal-actions">
 <button class="light" id="modalCancel" type="button">إلغاء</button>
@@ -674,7 +677,7 @@
   window.setTimeout(openWorkspace, 9000);
 })();
 </script>
-<script src="html-sections-loader.js?v=38"></script>
+<script src="html-sections-loader.js?v=40"></script>
 
 
 

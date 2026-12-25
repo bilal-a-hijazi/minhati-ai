@@ -607,10 +607,6 @@ async function initGoogleSignInButton() {
   }
 }
 
-function triggerGoogleSignIn() {
-  // Kept as a compatibility entry point for older cached markup.
-  return initGoogleSignInButton();
-}
 
 setTimeout(initGoogleSignInButton, 0);
 window.addEventListener('pageshow', () => {
