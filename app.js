@@ -264,6 +264,11 @@ function accountRestorePendingWorkspace() {
   return false;
 }
 
+window.addEventListener('popstate', () => {
+  const match = window.location.hash.match(/^#page=(.+)$/);
+  if (match) showPage(decodeURIComponent(match[1]), { skipHash: true });
+});
+
 function showPage(id, opts = {}) {
   const validIds = new Set(Array.from(document.querySelectorAll('.section[id]')).map(s => s.id));
   const requestedId = validIds.has(id) ? id : 'dashboard';
@@ -275,7 +280,11 @@ function showPage(id, opts = {}) {
   if (!opts.skipHash) {
     try {
       const nextHash = '#page=' + encodeURIComponent(targetId);
-      if (window.location.hash !== nextHash) history.replaceState(null, '', nextHash);
+      if (window.location.hash !== nextHash) {
+        // push a history entry between pages so the phone back button stays inside the site
+        const method = window.location.hash.startsWith('#page=') ? 'pushState' : 'replaceState';
+        history[method](null, '', nextHash);
+      }
     } catch (err) { console.debug('[Minhati]', err); }
   }
 
@@ -1029,7 +1038,7 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 65000) {
     return await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' });
   } catch (e) {
     if (e.name === 'AbortError') throw new Error('انتهت مهلة الاتصال بعد ' + Math.round(timeoutMs / 1000) + ' ثانية.');
-    if (e instanceof TypeError) throw new Error('تعذر الاتصال بـ Worker. افحص الإنترنت وتأكد من صحة الرابط وإعداد SITE_ORIGIN.');
+    if (e instanceof TypeError) throw new Error('تعذّر الاتصال بالخدمة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.');
     throw e;
   } finally { clearTimeout(timer); }
 }
