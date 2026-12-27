@@ -1402,3 +1402,35 @@ body .workspace-subtabs button.active .icon { color: #fff; }
 /* decorative English labels inside the Arabic interface */
 html[dir="rtl"] body .section-kicker, html[dir="rtl"] body .output-kicker, html[dir="rtl"] body .eyebrow, html[dir="rtl"] body .ats-eyebrow { display: none; }
 .home-hero h1 { max-width: 24ch; text-wrap: balance; }
+
+/* ---------- Dark luxe (default theme): glass surfaces over a soft aurora ---------- */
+body[data-theme="dark"] {
+  --bg: #070918; --surface: #101329; --surface-alt: #181C3A; --surface-subtle: #0C0F22; --surface-glass: rgba(10, 12, 30, 0.72);
+  --ink: #F5F6FF; --ink-soft: #CCD0F0; --muted: #969BC4; --line: rgba(160, 170, 255, 0.14); --line-strong: rgba(160, 170, 255, 0.28);
+  --navy: #F5F6FF; --accent: #A5ABFF; --accent-hover: #C2C6FF; --accent-soft: rgba(124, 130, 255, 0.16); --gold-soft: rgba(237, 190, 98, 0.12); --teal-soft: rgba(52, 211, 153, 0.12); --success-soft: rgba(52, 211, 153, 0.12); --blue-soft: rgba(96, 165, 250, 0.12); --danger-soft: rgba(248, 113, 113, 0.12);
+  background: radial-gradient(60% 45% at 85% 0%, rgba(99, 102, 241, 0.22), transparent 70%), radial-gradient(50% 40% at 0% 60%, rgba(168, 85, 247, 0.14), transparent 70%), var(--bg);
+  background-attachment: fixed;
+}
+body[data-theme="dark"] .card, body[data-theme="dark"] .stat, body[data-theme="dark"] .readiness-card, body[data-theme="dark"] .journey-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 48px -32px rgba(0, 0, 0, 0.8); backdrop-filter: blur(12px); }
+body[data-theme="dark"] .primary, body[data-theme="dark"] .teal-btn.readiness-cta { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff; }
+body[data-theme="dark"] .workspace-subtabs button.active, body[data-theme="dark"] .mobile-nav button.active { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff; }
+body[data-theme="dark"] .workspace-subtabs button.active .icon { color: #fff; }
+body[data-theme="dark"] .sidebar { background: rgba(9, 11, 28, 0.86); border-inline-end: 1px solid var(--line); }
+body[data-theme="dark"] .mobile-nav { background: rgba(16, 19, 41, 0.88); backdrop-filter: blur(16px); border-color: var(--line); }
+body[data-theme="dark"] .home-hero { border: 1px solid var(--line-strong); background: radial-gradient(70% 90% at 0% 100%, rgba(168, 85, 247, 0.42), transparent 60%), radial-gradient(80% 100% at 100% 0%, rgba(79, 70, 229, 0.75), transparent 62%), #0E1130; }
+
+/* bento dashboard */
+@media (min-width: 1000px) {
+  #dashboard.section.active { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  #dashboard > * { grid-column: 1 / -1; margin: 0; min-width: 0; }
+  #dashboard > .home-deadlines { grid-column: span 8; }
+  #dashboard > .readiness-card { grid-column: span 4; flex-direction: column; align-items: stretch; justify-content: space-between; }
+  #dashboard > .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #dashboard > .stats .stat { flex-direction: column; align-items: flex-start; }
+  #dashboard > .journey-moved { grid-column: span 7; }
+  #dashboard > .grid2 { grid-column: span 5; grid-template-columns: 1fr; }
+  #dashboard > .grid2 > .card { margin: 0; }
+}
+body[data-theme="dark"] .workspace-auth-action { background: linear-gradient(135deg, #6366F1, #8B5CF6); border-color: transparent; color: #fff; }
