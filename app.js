@@ -269,6 +269,15 @@ window.addEventListener('popstate', () => {
   if (match) showPage(decodeURIComponent(match[1]), { skipHash: true });
 });
 
+document.addEventListener('submit', (event) => {
+  if (event.target.id !== 'homeSearch') return;
+  event.preventDefault();
+  const term = $('homeSearchInput').value.trim();
+  showPage('search');
+  if (term && $('query')) $('query').value = term;
+  $('query')?.focus();
+});
+
 function showPage(id, opts = {}) {
   const validIds = new Set(Array.from(document.querySelectorAll('.section[id]')).map(s => s.id));
   const requestedId = validIds.has(id) ? id : 'dashboard';
